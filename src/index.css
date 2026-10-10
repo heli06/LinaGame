@@ -52,3 +52,19 @@ input:focus,
 textarea:focus {
   outline: none;
 }
+
+/* 雀得地图：搜索后跳转到区域地图（缩放淡入） */
+@keyframes mapJump {
+  0% {
+    transform: scale(1.25);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+.animate-mapJump {
+  animation: mapJump 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-origin: center;
+}
