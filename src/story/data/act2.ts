@@ -21,7 +21,8 @@ const orderOld: Trigger = {
       kind: 'sms',
       from: 'rider',
       text: '【淘了个宝】您好，您的奶茶订单已送达望春小区3栋2单元501。骑手反馈：房门大开，屋里空空如也，房门上还挂着"房屋出租中"的牌子。奶茶放在门把手上了，请联系收货人确认~',
-      delay: 22,
+      delay: 6,
+      flag: F.riderReported,
     },
   ],
 }
@@ -30,6 +31,7 @@ const orderOld: Trigger = {
 const askMoving: Trigger = {
   id: 'act2-askMoving',
   on: 'askMoving',
+  when: (flags) => flags.includes(F.riderReported),
   effects: [
     { kind: 'flags', set: [F.askedGroupMoving, F.knowsMoved] },
     {
@@ -56,12 +58,12 @@ const orderCorrect: Trigger = {
       kind: 'sms',
       from: 'rider',
       text: '【淘了个宝】您好，您的奶茶订单已送达永安社区7栋2单元1304。骑手反馈：敲门没人应，屋里没开灯，人好像不在家。奶茶放门口了，请及时联系收货人~',
-      delay: 22,
+      delay: 6,
     },
     {
       kind: 'push',
       msgs: [
-        g('tutu', '骑手怎么说？人在家吗？', 40),
+        g('tutu', '骑手怎么说？人在家吗？', 10),
         g('mianmian', '不在家？？大晚上的能跑哪儿去', 4),
         g('awei', '等等……周六晚上，她一个程序员，不会在加班吧', 4),
         g('laok', '程序员的世界我不懂', 3),

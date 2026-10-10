@@ -45,7 +45,7 @@ export function runEffects(effects: Effect[]) {
         story.schedule(e.msgs)
         break
       case 'sms':
-        story.scheduleSms(e.from, e.text, e.delay)
+        story.scheduleSms(e.from, e.text, e.delay, e.flag)
         break
       case 'install':
         phone.install(e.app)
@@ -108,5 +108,6 @@ export function deliver() {
     ])
     phone.bump(s.from)
     phone.setBanner({ title: '短信', body: s.text, app: 'sms' })
+    if (s.flag) story.addFlags([s.flag])
   }
 }

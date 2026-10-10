@@ -30,7 +30,7 @@ export function getPresets(conv: string, flags: string[]): Preset[] {
     if (has(flags, F.contactedLina) && !has(flags, F.orderSuggested)) {
       return [{ text: '尝试联系了，莉娜都没回' }]
     }
-    if (has(flags, F.orderOldDone) && !has(flags, F.askedGroupMoving)) {
+    if (has(flags, F.orderOldDone) && !has(flags, F.askedGroupMoving) && has(flags, F.riderReported)) {
       return [
         {
           text: "骑手说她家没人，门上还挂着'房屋出租中'的牌子？莉娜是不是搬家了？",

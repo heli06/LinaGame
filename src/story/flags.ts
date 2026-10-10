@@ -9,6 +9,7 @@ export const F = {
 
   orderOldPlaced: 'orderOldPlaced',
   orderOldDone: 'orderOldDone',
+  riderReported: 'riderReported',
   askedGroupMoving: 'askedGroupMoving',
   knowsMoved: 'knowsMoved',
   knowsPizza: 'knowsPizza',

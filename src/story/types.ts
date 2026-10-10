@@ -43,7 +43,7 @@ export interface ScheduledMsg extends Omit<ChatMsg, 'id' | 'time'> {
 
 export type Effect =
   | { kind: 'push'; msgs: PendingMsg[] }
-  | { kind: 'sms'; from: string; text: string; delay: number }
+  | { kind: 'sms'; from: string; text: string; delay: number; flag?: string }
   | { kind: 'flags'; set: string[] }
   | { kind: 'install'; app: string }
   | { kind: 'banner'; title: string; body: string }

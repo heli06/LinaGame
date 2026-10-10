@@ -40,7 +40,7 @@ export const MOMENTS: MomentPost[] = [
     text: '搬家第一阶段战报：断舍离失败，纸箱越理越多',
     media: 'boxes',
     time: '3天前',
-    location: '永安社区',
+    location: '杭州',
     likes: ['老K'],
   },
   {

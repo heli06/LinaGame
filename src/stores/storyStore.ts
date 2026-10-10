@@ -20,6 +20,7 @@ export interface SmsScheduled {
   from: string
   text: string
   dueAt: number
+  flag?: string
 }
 
 interface StoryState {
@@ -82,9 +83,9 @@ export const useStoryStore = create<StoryState>()(
         set((s) => ({ queue: [...s.queue, ...items] }))
       },
 
-      scheduleSms: (from, text, delaySec) =>
+      scheduleSms: (from, text, delaySec, flag) =>
         set((s) => ({
-          smsQueue: [...s.smsQueue, { id: uid(), from, text, dueAt: Date.now() + delaySec * 1000 }],
+          smsQueue: [...s.smsQueue, { id: uid(), from, text, dueAt: Date.now() + delaySec * 1000, flag }],
         })),
 
       /** 送达所有到期消息，并对消息盖虚拟时间戳 */

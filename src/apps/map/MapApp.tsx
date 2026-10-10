@@ -147,7 +147,7 @@ export default function MapApp() {
           <circle cx="100" cy="70" r="9" fill="#10AEFF" opacity="0.25" />
         </svg>
         <div className="absolute bottom-2 right-3 flex items-center gap-1 text-[10px] text-ink-2">
-          <Navigation size={10} /> 雀得地图 · 网商路
+          <Navigation size={10} /> 雀得地图
         </div>
       </div>
 
