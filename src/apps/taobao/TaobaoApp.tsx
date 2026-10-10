@@ -1,0 +1,288 @@
+import { useEffect, useState } from 'react'
+import { ChevronLeft, MapPin, Plus, Search, ShoppingCart, Timer } from 'lucide-react'
+import { useUiStore } from '../../stores/uiStore'
+import { useProfileStore } from '../../stores/profileStore'
+import { usePhoneStore } from '../../stores/phoneStore'
+import { useChatStore } from '../../stores/chatStore'
+import { dispatch } from '../../story/engine'
+import { OLD_ADDRESS } from '../../story/answers'
+import type { Order } from '../../stores/profileStore'
+
+/** 淘了个宝闪购：奶茶下单 → 骑手上门探望 */
+export default function TaobaoApp() {
+  const view = useUiStore((s) => s.taobaoView)
+  switch (view) {
+    case 'product':
+      return <ProductView />
+    case 'address':
+      return <AddressBook />
+    case 'newAddress':
+      return <NewAddress />
+    case 'order':
+      return <OrderView />
+    default:
+      return <Home />
+  }
+}
+
+function Head({ title, back }: { title: string; back?: () => void }) {
+  return (
+    <header className="flex h-12 shrink-0 items-center gap-1 bg-gradient-to-b from-[#FF7043] to-[#F4511E] px-2 text-white">
+      {back && (
+        <button onClick={back} className="p-1">
+          <ChevronLeft size={24} />
+        </button>
+      )}
+      <h1 className="flex-1 text-center text-[16px] font-semibold">{title}</h1>
+      <ShoppingCart size={19} />
+    </header>
+  )
+}
+
+function Home() {
+  const ui = useUiStore
+  const orders = useProfileStore((s) => s.orders)
+  return (
+    <div className="flex h-full flex-col bg-[#F5F5F5]">
+      <header className="flex h-14 shrink-0 items-center gap-2 bg-gradient-to-b from-[#FF7043] to-[#F4511E] px-4 text-white">
+        <span className="text-[17px] font-bold italic">淘了个宝</span>
+        <span className="rounded bg-white/20 px-1.5 py-0.5 text-[10px]">闪购</span>
+        <div className="ml-auto flex items-center gap-1.5 rounded-full bg-white/95 px-3 py-1.5 text-[12px] text-ink-1">
+          <Search size={12} className="text-ink-3" />
+          芋泥啵啵鲜奶茶
+        </div>
+      </header>
+      <div className="flex-1 overflow-y-auto no-scrollbar p-3">
+        <div className="mb-3 overflow-hidden rounded-xl bg-gradient-to-r from-[#FFB300] to-[#FF7043] p-4 text-white">
+          <p className="text-[15px] font-bold">闪购到家 · 最快30分钟</p>
+          <p className="mt-1 text-[11px] opacity-85">深夜奶茶续命专列，骑手为您探路</p>
+        </div>
+        {orders.length > 0 && (
+          <button
+            onClick={() => ui.getState().set({ taobaoView: 'order', taobaoOrderId: orders[0].id })}
+            className="mb-3 flex w-full items-center gap-2 rounded-xl bg-white p-3 text-left shadow-sm active:scale-[0.98]"
+          >
+            <Timer size={18} className="text-[#FF7043]" />
+            <span className="flex-1 text-[13px] text-ink-1">
+              {orders[0].status === 'done' ? '最近订单已送达' : '骑手正在配送：' + orders[0].addr.slice(0, 12) + '…'}
+            </span>
+            <span className="text-[11px] text-ink-3">查看</span>
+          </button>
+        )}
+        <div className="grid grid-cols-2 gap-3">
+          <ProductCard
+            name="芋泥啵啵鲜奶茶"
+            price="9.9"
+            tag="新品尝鲜"
+            emoji="🧋"
+            onClick={() => ui.getState().set({ taobaoView: 'product' })}
+          />
+          <ProductCard name="多肉葡萄冻冻" price="12.9" tag="第2杯半价" emoji="🍇" onClick={() => ui.getState().set({ taobaoView: 'product' })} />
+          <ProductCard name="深夜炸鸡全家桶" price="29.9" tag="买一送一" emoji="🍗" onClick={() => ui.getState().set({ taobaoView: 'product' })} />
+          <ProductCard name="达美茵披萨小份" price="19.9" tag="热销" emoji="🍕" onClick={() => ui.getState().set({ taobaoView: 'product' })} />
+        </div>
+      </div>
+    </div>
+  )
+}
+
+function ProductCard({ name, price, tag, emoji, onClick }: any) {
+  return (
+    <button onClick={onClick} className="overflow-hidden rounded-xl bg-white text-left shadow-sm transition active:scale-[0.97]">
+      <div className="flex h-28 items-center justify-center bg-gradient-to-br from-[#FFF3E0] to-[#FFE0B2] text-5xl">
+        {emoji}
+      </div>
+      <div className="p-2.5">
+        <p className="text-[13px] font-medium text-ink-1">{name}</p>
+        <p className="mt-1.5 flex items-center justify-between">
+          <span className="text-[15px] font-bold text-[#F4511E]">¥{price}</span>
+          <span className="rounded bg-[#FFF3E0] px-1 py-0.5 text-[10px] text-[#F4511E]">{tag}</span>
+        </p>
+      </div>
+    </button>
+  )
+}
+
+function ProductView() {
+  const ui = useUiStore
+  const [count, setCount] = useState(1)
+  return (
+    <div className="flex h-full flex-col bg-white">
+      <Head title="商品详情" back={() => ui.getState().set({ taobaoView: 'home' })} />
+      <div className="flex-1 overflow-y-auto no-scrollbar">
+        <div className="flex h-52 items-center justify-center bg-gradient-to-br from-[#FFF3E0] to-[#FFCC80] text-[110px]">🧋</div>
+        <div className="p-4">
+          <p className="flex items-baseline gap-2">
+            <span className="text-[22px] font-bold text-[#F4511E]">¥9.9</span>
+            <span className="text-[11px] text-ink-3">已售10w+ · 好评率99%</span>
+          </p>
+          <p className="mt-1 text-[16px] font-medium text-ink-1">芋泥啵啵鲜奶茶（大杯·标准糖·去冰）</p>
+          <p className="mt-2 text-[12px] leading-5 text-ink-2">
+            绵密芋泥×Q弹啵啵×鲜奶顶流组合。深夜加班、跑团补给、失联抢救必备饮品。
+          </p>
+          <div className="mt-4 flex items-center justify-between rounded-lg bg-[#F7F7F7] px-4 py-3">
+            <span className="text-[14px] text-ink-1">购买数量</span>
+            <span className="flex items-center gap-3">
+              <button onClick={() => setCount(Math.max(1, count - 1))} className="h-7 w-7 rounded-full bg-white text-[16px] text-ink-1 shadow active:scale-90">-</button>
+              <span className="w-6 text-center text-[15px] font-semibold text-ink-1">{count}</span>
+              <button onClick={() => setCount(count + 1)} className="h-7 w-7 rounded-full bg-white text-[16px] text-ink-1 shadow active:scale-90">+</button>
+            </span>
+          </div>
+        </div>
+      </div>
+      <div className="flex shrink-0 items-center gap-3 border-t border-black/5 px-4 py-3">
+        <span className="text-[12px] text-ink-3">合计 ¥{(9.9 * count).toFixed(1)}</span>
+        <button
+          onClick={() => ui.getState().set({ taobaoView: 'address' })}
+          className="flex-1 rounded-full bg-gradient-to-r from-[#FF7043] to-[#F4511E] py-3 text-[15px] font-semibold text-white shadow-md shadow-orange-300 active:scale-[0.98]"
+        >
+          选择地址下单
+        </button>
+      </div>
+    </div>
+  )
+}
+
+function AddressBook() {
+  const ui = useUiStore
+  const custom = useUiStore((s) => s.taobaoCustomAddr)
+  return (
+    <div className="flex h-full flex-col bg-[#F5F5F5]">
+      <Head title="收货地址" back={() => ui.getState().set({ taobaoView: 'product' })} />
+      <div className="flex-1 overflow-y-auto no-scrollbar p-3">
+        <AddressRow
+          title="莉娜（默认）"
+          detail={OLD_ADDRESS}
+          note="上次给她寄桌游时存的"
+          onClick={() => confirmOrder(OLD_ADDRESS, 'old')}
+        />
+        {custom && (
+          <AddressRow title="新地址" detail={custom} note="手动填写" onClick={() => confirmOrder(custom, 'custom')} />
+        )}
+        <button
+          onClick={() => ui.getState().set({ taobaoView: 'newAddress' })}
+          className="mt-2 flex w-full items-center justify-center gap-1.5 rounded-xl bg-white py-3 text-[14px] text-[#FF7043] shadow-sm active:scale-[0.98]"
+        >
+          <Plus size={16} /> 新建收货地址
+        </button>
+      </div>
+    </div>
+  )
+}
+
+function AddressRow({ title, detail, note, onClick }: any) {
+  return (
+    <button onClick={onClick} className="mb-2 block w-full rounded-xl bg-white p-4 text-left shadow-sm transition active:scale-[0.98]">
+      <p className="flex items-center gap-2 text-[15px] font-medium text-ink-1">
+        {title}
+        <span className="rounded bg-[#FFF3E0] px-1.5 py-0.5 text-[10px] text-[#F4511E]">{note}</span>
+      </p>
+      <p className="mt-1 flex items-center gap-1 text-[13px] leading-5 text-ink-2">
+        <MapPin size={13} className="shrink-0 text-[#FF7043]" />
+        {detail}
+      </p>
+    </button>
+  )
+}
+
+function NewAddress() {
+  const ui = useUiStore
+  const showToast = usePhoneStore((s) => s.showToast)
+  const [v0, setV0] = useState('')
+  const [v1, setV1] = useState('')
+
+  const save = () => {
+    const addr = `${v0.trim()} ${v1.trim()}`.trim()
+    if (!addr || v0.trim().length < 2) {
+      showToast('请填写完整的小区与门牌信息')
+      return
+    }
+    ui.getState().set({ taobaoCustomAddr: addr })
+    showToast('新地址已保存')
+    confirmOrder(addr, 'custom')
+  }
+
+  return (
+    <div className="flex h-full flex-col bg-[#F5F5F5]">
+      <Head title="新建收货地址" back={() => ui.getState().set({ taobaoView: 'address' })} />
+      <div className="flex-1 p-4">
+        <div className="rounded-xl bg-white p-4 shadow-sm">
+          <input
+            value={v0}
+            onChange={(e) => setV0(e.target.value)}
+            placeholder="小区 / 园区名称，如：永安社区"
+            className="mb-3 h-11 w-full border-b border-black/10 pb-2 text-[15px] text-ink-1 placeholder:text-ink-3"
+          />
+          <input
+            value={v1}
+            onChange={(e) => setV1(e.target.value)}
+            placeholder="楼栋 / 单元 / 房号，如：7栋2单元1304"
+            className="mb-3 h-11 w-full border-b border-black/10 pb-2 text-[15px] text-ink-1 placeholder:text-ink-3"
+          />
+          <p className="text-[11px] leading-4 text-ink-3">收货人：莉娜 · 电话：138****8842（代她收货）</p>
+        </div>
+        <button
+          onClick={save}
+          className="mt-4 w-full rounded-full bg-gradient-to-r from-[#FF7043] to-[#F4511E] py-3 text-[15px] font-semibold text-white shadow-md active:scale-[0.98]"
+        >
+          保存并下单
+        </button>
+      </div>
+    </div>
+  )
+}
+
+function confirmOrder(addr: string, tag: string) {
+  const ui = useUiStore
+  const order = useProfileStore.getState().placeOrder(addr, tag)
+  dispatch({ type: 'placeOrder', payload: { addr, tag, orderId: order.id } })
+  ui.getState().set({ taobaoView: 'order', taobaoOrderId: order.id })
+}
+
+function OrderView() {
+  const ui = useUiStore
+  const orderId = useUiStore((s) => s.taobaoOrderId)
+  const orders = useProfileStore((s) => s.orders)
+  const riderMsgs = useChatStore((s) => s.msgs.filter((m) => m.conv === 'rider'))
+  const order: Order | undefined = orders.find((o) => o.id === orderId) ?? orders[0]
+  const finishOrder = useProfileStore((s) => s.finishOrder)
+
+  // 骑手短信到达后，订单状态置为完成（副作用移入 effect，避免渲染期更新）
+  useEffect(() => {
+    if (order && order.status === 'delivering' && riderMsgs.length > 0) {
+      finishOrder(order.id)
+    }
+  }, [order?.status, riderMsgs.length])
+
+  const done = order?.status === 'done'
+
+  return (
+    <div className="flex h-full flex-col bg-[#F5F5F5]">
+      <Head title="订单详情" back={() => ui.getState().set({ taobaoView: 'home' })} />
+      <div className="flex-1 overflow-y-auto no-scrollbar p-4">
+        <div className="rounded-xl bg-white p-4 shadow-sm">
+          <p className={`text-[16px] font-semibold ${done ? 'text-wechat-green' : 'text-[#FF7043]'}`}>
+            {done ? '订单已完成' : '🛵 骑手接单中，马上出发'}
+          </p>
+          <p className="mt-2 flex items-center gap-1 text-[13px] leading-5 text-ink-2">
+            <MapPin size={13} className="shrink-0 text-[#FF7043]" />
+            {order?.addr}
+          </p>
+          <div className="mt-3 flex items-center gap-3 border-t border-black/5 pt-3">
+            <span className="text-4xl">🧋</span>
+            <span className="flex-1 text-[13px] text-ink-1">
+              芋泥啵啵鲜奶茶 ×1
+              <span className="block text-[11px] text-ink-3">大杯·标准糖·去冰</span>
+            </span>
+            <span className="text-[14px] font-bold text-[#F4511E]">¥9.9</span>
+          </div>
+        </div>
+        <p className="mt-4 px-2 text-[12px] leading-5 text-ink-3">
+          {done
+            ? '骑手已回传配送结果，请留意短信。'
+            : '配送结果将以短信形式发送至你的手机，请保持通讯畅通。'}
+        </p>
+      </div>
+    </div>
+  )
+}

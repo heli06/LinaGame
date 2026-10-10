@@ -1,0 +1,132 @@
+import { create } from 'zustand'
+import { persist } from 'zustand/middleware'
+import type { ChatMsg, PendingMsg, ScheduledMsg } from '../story/types'
+import { F } from '../story/flags'
+
+let uid = () => Math.random().toString(36).slice(2, 10)
+
+/** 游戏内虚拟时钟：从 19:55 起，每条送达消息推进 45 秒 */
+const CLOCK_START = 19 * 3600 + 55 * 60
+
+export function fmtClock(sec: number) {
+  const total = Math.floor(sec / 60) % (24 * 60)
+  const h = Math.floor(total / 60)
+  const mm = total % 60
+  return `${h}:${String(mm).padStart(2, '0')}`
+}
+
+export interface SmsScheduled {
+  id: string
+  from: string
+  text: string
+  dueAt: number
+}
+
+interface StoryState {
+  started: boolean
+  flags: string[]
+  queue: ScheduledMsg[]
+  smsQueue: SmsScheduled[]
+  fired: string[]
+  clockSec: number
+  testRound: number
+  start: () => void
+  restart: () => void
+  addFlags: (fs: string[]) => void
+  has: (f: string) => boolean
+  markFired: (id: string) => void
+  schedule: (msgs: PendingMsg[]) => void
+  scheduleSms: (from: string, text: string, delaySec: number) => void
+  tick: () => { chat: ChatMsg[]; sms: SmsScheduled[] }
+  setTestRound: (n: number) => void
+}
+
+/** 清空所有持久化数据并重开 */
+export function hardRestart() {
+  for (const k of Object.keys(localStorage)) {
+    if (k.startsWith('lina-')) localStorage.removeItem(k)
+  }
+  window.location.reload()
+}
+
+export const useStoryStore = create<StoryState>()(
+  persist(
+    (set, get) => ({
+      started: false,
+      flags: [],
+      queue: [],
+      smsQueue: [],
+      fired: [],
+      clockSec: CLOCK_START,
+      testRound: 0,
+
+      start: () => set({ started: true, flags: [...get().flags, F.gameStarted] }),
+      restart: () => hardRestart(),
+      addFlags: (fs) => set((s) => ({ flags: [...new Set([...s.flags, ...fs])] })),
+      has: (f) => get().flags.includes(f),
+      markFired: (id) => set((s) => ({ fired: [...s.fired, id] })),
+
+      schedule: (msgs) => {
+        const now = Date.now()
+        const items: ScheduledMsg[] = msgs.map((m) => ({
+          id: uid(),
+          conv: m.conv,
+          from: m.from,
+          type: m.type ?? 'text',
+          text: m.text,
+          media: m.media,
+          link: m.link,
+          at: m.at,
+          dueAt: now + m.delay * 1000,
+        }))
+        set((s) => ({ queue: [...s.queue, ...items] }))
+      },
+
+      scheduleSms: (from, text, delaySec) =>
+        set((s) => ({
+          smsQueue: [...s.smsQueue, { id: uid(), from, text, dueAt: Date.now() + delaySec * 1000 }],
+        })),
+
+      /** 送达所有到期消息，并对消息盖虚拟时间戳 */
+      tick: () => {
+        const now = Date.now()
+        const due = get().queue.filter((m) => m.dueAt <= now).sort((a, b) => a.dueAt - b.dueAt)
+        const dueSms = get().smsQueue.filter((m) => m.dueAt <= now)
+        if (!due.length && !dueSms.length) return { chat: [] as ChatMsg[], sms: [] as SmsScheduled[] }
+        let clock = get().clockSec
+        const chat: ChatMsg[] = due.map((m) => ({
+          id: m.id,
+          conv: m.conv,
+          from: m.from,
+          type: m.type,
+          text: m.text,
+          media: m.media,
+          link: m.link,
+          at: m.at,
+          time: fmtClock((clock += 45)),
+        }))
+        set((s) => ({
+          queue: s.queue.filter((m) => m.dueAt > now),
+          smsQueue: s.smsQueue.filter((m) => m.dueAt > now),
+          clockSec: clock,
+        }))
+        return { chat, sms: dueSms }
+      },
+
+      setTestRound: (n) => set({ testRound: n }),
+    }),
+    {
+      name: 'lina-story',
+      version: 1,
+      partialize: (s) => ({
+        started: s.started,
+        flags: s.flags,
+        queue: s.queue,
+        smsQueue: s.smsQueue,
+        fired: s.fired,
+        clockSec: s.clockSec,
+        testRound: s.testRound,
+      }),
+    },
+  ),
+)

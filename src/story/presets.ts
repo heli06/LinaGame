@@ -1,0 +1,61 @@
+import { F } from './flags'
+import type { PlayerAction } from './types'
+
+export interface Preset {
+  text: string
+  /** 点击发送后额外上报的剧情动作（不填则仅当普通消息发送） */
+  action?: PlayerAction
+}
+
+const has = (flags: string[], f: string) => flags.includes(f)
+
+/** 各会话在不同剧情阶段的预设快捷回复（点击即发送） */
+export function getPresets(conv: string, flags: string[]): Preset[] {
+  // —— 私聊莉娜 ——
+  if (conv === 'lina') {
+    if (!has(flags, F.contactedLina) && !has(flags, F.linaReturned)) {
+      return [{ text: '莉娜？跑团马上开始了' }, { text: '在吗？看到回一下' }]
+    }
+    if (has(flags, F.linaReturned) && !has(flags, F.linaExplained)) {
+      return [{ text: '你就是那个专属客服？？' }]
+    }
+    if (has(flags, F.linaExplained) && !has(flags, F.testStarted)) {
+      return [{ text: '行吧，怎么测？我配合你' }]
+    }
+    return []
+  }
+
+  // —— 群聊 ——
+  if (conv === 'group') {
+    if (has(flags, F.orderOldDone) && !has(flags, F.askedGroupMoving)) {
+      return [
+        {
+          text: "骑手说她家没人，门上还挂着'房屋出租中'的牌子？莉娜是不是搬家了？",
+          action: { type: 'askMoving' },
+        },
+      ]
+    }
+    return []
+  }
+
+  // —— 私聊兔兔 ——
+  if (conv === 'tutu') {
+    if (has(flags, F.tutuVolunteers) && !has(flags, F.sentCampusToTutu)) {
+      return [
+        { text: '兔兔，莉娜在音浪科技的云栖园区上班，麻烦你跑一趟' },
+        { text: '地址发你了：音浪科技（云栖园区），辛苦啦' },
+      ]
+    }
+    if (has(flags, F.tutuAtGate) && has(flags, F.loggedIn) && !has(flags, F.visitorSent)) {
+      return [
+        {
+          text: '访客申请给你发过去了，你收一下，快进去找她！',
+          action: { type: 'visitorApply' },
+        },
+      ]
+    }
+    return []
+  }
+
+  return []
+}
