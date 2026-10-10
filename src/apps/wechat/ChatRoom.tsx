@@ -15,6 +15,7 @@ import type { ChatMsg } from '../../story/types'
 
 export default function ChatRoom() {
   const conv = useUiStore((s) => s.wechatConv)
+  const scrollTo = useUiStore((s) => s.wechatScrollTo)
   const ui = useUiStore
   const allMsgs = useChatStore((s) => s.msgs)
   const flags = useStoryStore((s) => s.flags)
@@ -22,14 +23,42 @@ export default function ChatRoom() {
   const queue = useStoryStore((s) => s.queue)
   const [, force] = useState(0)
   const [input, setInput] = useState('')
+  const [highlight, setHighlight] = useState<string | null>(null)
   const bottomRef = useRef<HTMLDivElement>(null)
+  const listRef = useRef<HTMLDivElement>(null)
+  const locatedRef = useRef(false)
 
   const msgs = useMemo(() => allMsgs.filter((m) => m.conv === conv), [allMsgs, conv])
   const presets = useMemo(() => getPresets(conv, flags), [conv, flags])
 
+  // 进入新会话时，重置"已定位"标记
   useEffect(() => {
+    locatedRef.current = false
+  }, [conv])
+
+  // 自动滚到底部：新消息到达时；但若本次会话已通过搜索定位过则不打断
+  useEffect(() => {
+    if (scrollTo) {
+      locatedRef.current = true
+      return
+    }
+    if (locatedRef.current) return
     bottomRef.current?.scrollIntoView({ behavior: 'smooth' })
-  }, [msgs.length, queue.length])
+  }, [msgs.length, queue.length, scrollTo])
+
+  // 搜索结果点击后，滚动到对应消息并高亮一下，结束后仅清高亮（不滚底）
+  useEffect(() => {
+    if (!scrollTo) return
+    const el = listRef.current?.querySelector<HTMLElement>(`[data-mid="${scrollTo}"]`)
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' })
+      setHighlight(scrollTo)
+      const t = setTimeout(() => setHighlight(null), 1800)
+      locatedRef.current = true
+      ui.getState().set({ wechatScrollTo: null })
+      return () => clearTimeout(t)
+    }
+  }, [scrollTo, msgs.length])
 
   // 轮询驱动"正在输入"气泡的出现/消失
   useEffect(() => {
@@ -80,9 +109,9 @@ export default function ChatRoom() {
         {conv !== 'lina' && <span className="w-8" />}
       </header>
 
-      <div className="flex-1 overflow-y-auto no-scrollbar px-3 py-2">
+      <div ref={listRef} className="flex-1 overflow-y-auto no-scrollbar px-3 py-2">
         {msgs.map((m) => (
-          <MsgRow key={m.id} msg={m} conv={conv} />
+          <MsgRow key={m.id} msg={m} conv={conv} highlight={highlight === m.id} />
         ))}
         {typing && <TypingBubble />}
         {testActive && <TestPanel round={testRound} />}
@@ -143,17 +172,26 @@ function AtText({ text }: { text: string }) {
   )
 }
 
-function MsgRow({ msg, conv }: { msg: ChatMsg; conv: string }) {
+function MsgRow({ msg, conv, highlight }: { msg: ChatMsg; conv: string; highlight?: boolean }) {
   const ui = useUiStore
 
   if (msg.type === 'system') {
-    return <p className="my-2 text-center text-[11px] text-ink-3">{msg.text}</p>
+    return (
+      <p data-mid={msg.id} className="my-2 text-center text-[11px] text-ink-3">
+        {msg.text}
+      </p>
+    )
   }
 
   const mine = msg.from === 'me'
 
   return (
-    <div className={`mb-3 flex items-end gap-2 ${mine ? 'flex-row-reverse' : ''}`}>
+    <div
+      data-mid={msg.id}
+      className={`mb-3 flex items-end gap-2 rounded-xl transition-colors ${
+        highlight ? 'bg-wechat-green/15 ring-2 ring-wechat-green/70 p-1' : ''
+      } ${mine ? 'flex-row-reverse' : ''}`}
+    >
       <Avatar id={msg.from} size={36} radius={5} />
       <div className={`max-w-[74%] ${mine ? 'items-end' : 'items-start'} flex flex-col`}>
         {!mine && conv === 'group' && (

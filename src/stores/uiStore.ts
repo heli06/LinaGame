@@ -15,6 +15,7 @@ export type WechatView =
 interface UiState {
   wechatView: WechatView
   wechatConv: string
+  wechatScrollTo: string | null
   wechatMedia: string
   wechatMediaBack: 'moments' | 'chat' | 'article' | 'official'
   wechatArticle: string
@@ -33,6 +34,7 @@ interface UiState {
 const initial = {
   wechatView: 'list' as WechatView,
   wechatConv: 'group',
+  wechatScrollTo: null,
   wechatMedia: '',
   wechatMediaBack: 'moments' as UiState['wechatMediaBack'],
   wechatArticle: '',

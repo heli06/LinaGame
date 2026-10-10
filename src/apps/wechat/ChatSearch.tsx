@@ -71,7 +71,7 @@ export default function ChatSearch() {
             key={m.id}
             onClick={() => {
               clearUnread(m.conv)
-              ui.getState().set({ wechatView: 'chat', wechatConv: m.conv })
+              ui.getState().set({ wechatView: 'chat', wechatConv: m.conv, wechatScrollTo: m.id })
             }}
             className="flex w-full items-center gap-3 border-b border-black/5 bg-white px-4 py-3 text-left active:bg-black/5"
           >
