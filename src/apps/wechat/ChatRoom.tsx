@@ -67,9 +67,10 @@ export default function ChatRoom() {
   }, [])
 
   const now = Date.now()
-  const typing = queue.some(
-    (m) => m.conv === conv && m.from !== 'system' && m.dueAt - now < 6500 && m.dueAt - now > -400 && m.type !== 'system',
+  const typingMsg = queue.find(
+    (m) => m.conv === conv && m.from !== 'me' && m.from !== 'system' && m.dueAt - now < 6500 && m.dueAt - now > -400 && m.type !== 'system',
   )
+  const typing = !!typingMsg
 
   const last = msgs[msgs.length - 1]
   const testActive =
@@ -113,7 +114,7 @@ export default function ChatRoom() {
         {msgs.map((m) => (
           <MsgRow key={m.id} msg={m} conv={conv} highlight={highlight === m.id} />
         ))}
-        {typing && <TypingBubble />}
+        {typing && <TypingBubble from={typingMsg!.from} conv={conv} />}
         {testActive && <TestPanel round={testRound} />}
         <div ref={bottomRef} />
       </div>
@@ -240,18 +241,24 @@ function MsgRow({ msg, conv, highlight }: { msg: ChatMsg; conv: string; highligh
   )
 }
 
-function TypingBubble() {
+function TypingBubble({ from, conv }: { from: string; conv: string }) {
+  const showName = conv === 'group' && from !== 'me'
   return (
     <div className="mb-3 flex items-end gap-2">
-      <Avatar id="lina" size={36} radius={5} />
-      <div className="flex items-center gap-1 rounded-lg bg-white px-3 py-2.5 shadow-sm">
-        {[0, 1, 2].map((i) => (
-          <span
-            key={i}
-            className="h-1.5 w-1.5 animate-breathe rounded-full bg-ink-3"
-            style={{ animationDelay: `${i * 0.35}s` }}
-          />
-        ))}
+      <Avatar id={from} size={36} radius={5} />
+      <div className="flex flex-col">
+        {showName && (
+          <span className="mb-0.5 px-1 text-[11px] text-ink-3">{senderName(conv, from)}</span>
+        )}
+        <div className="flex items-center gap-1 rounded-lg bg-white px-3 py-2.5 shadow-sm">
+          {[0, 1, 2].map((i) => (
+            <span
+              key={i}
+              className="h-1.5 w-1.5 animate-breathe rounded-full bg-ink-3"
+              style={{ animationDelay: `${i * 0.35}s` }}
+            />
+          ))}
+        </div>
       </div>
     </div>
   )

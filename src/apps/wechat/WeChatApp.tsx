@@ -144,7 +144,6 @@ function ChatTab() {
           </button>
         )
       })}
-      <p className="py-6 text-center text-[11px] text-ink-3">群聊 · 6人</p>
     </div>
   )
 }
