@@ -5,8 +5,8 @@ import { useStoryStore } from '../stores/storyStore'
 const PARAGRAPHS = [
   '我叫许温泽，是一个微信桌游群的群主。',
   '群里都是读研时打桌游认识的朋友，如今大家都工作三四年了。',
-  '这个周末，大家约好来一场久违的线上跑团——我当DM。',
-  '晚上八点，跑团准时开桌。可是有个名叫莉娜的群友，到点了都没有出现。',
+  '这个周末，大家约好来一场久违的线上跑团，我当DM。',
+  '跑团时间约在晚上八点。可是有个名叫莉娜的群友，到点了都没有出现。',
   '莉娜平时很守时，从来不会轻易放鸽子。',
   '心里隐约有些不安的我，决定开始调查莉娜的动向……',
 ]
@@ -31,7 +31,7 @@ export default function IntroPage() {
 
       <div className="relative z-10">
         <div className="mb-10 text-center">
-          <p className="mb-2 text-[11px] tracking-[0.4em] text-white/40">WEB MYSTERY GAME</p>
+          <p className="mb-2 text-[11px] tracking-[0.4em] text-white/40">WEB INTERACTIVE GAME</p>
           <h1 className="text-[34px] font-bold leading-tight text-white drop-shadow-lg">
             莉娜去哪儿了
           </h1>
@@ -58,7 +58,7 @@ export default function IntroPage() {
             开始调查
           </button>
           <p className="mt-4 text-center text-[11px] text-white/35">
-            进度将自动保存在本地浏览器 · 建议使用手机或竖屏窗口游玩
+            进度将自动保存在本地浏览器 · 手机或电脑均可游玩
           </p>
         </div>
       </div>

@@ -9,7 +9,7 @@ import {
   Settings,
 } from 'lucide-react'
 import { usePhoneStore } from '../stores/phoneStore'
-import { APPS } from '../story/flags'
+import { APPS, CONV_APP } from '../story/flags'
 import type { AppId } from '../story/flags'
 
 const ICONS: Record<string, typeof MessageCircle> = {
@@ -25,10 +25,17 @@ const ICONS: Record<string, typeof MessageCircle> = {
 export default function HomeScreen() {
   const installed = usePhoneStore((s) => s.installed)
   const openApp = usePhoneStore((s) => s.openApp)
-  const appUnread = usePhoneStore((s) => s.appUnread)
+  // 直接订阅 unread，保证红点数量变化时能触发重渲染
+  const unread = usePhoneStore((s) => s.unread)
   const goSettings = usePhoneStore.getState().openApp
 
   const apps = installed as AppId[]
+
+  const appUnread = (app: AppId) =>
+    Object.entries(unread).reduce(
+      (n, [conv, c]) => (CONV_APP[conv] === app ? n + c : n),
+      0,
+    )
 
   return (
     <div className="relative flex h-full flex-col px-5 pb-6 pt-3 text-white">
