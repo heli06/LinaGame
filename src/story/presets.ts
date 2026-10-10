@@ -27,6 +27,9 @@ export function getPresets(conv: string, flags: string[]): Preset[] {
 
   // —— 群聊 ——
   if (conv === 'group') {
+    if (has(flags, F.contactedLina) && !has(flags, F.orderSuggested)) {
+      return [{ text: '尝试联系了，莉娜都没回' }]
+    }
     if (has(flags, F.orderOldDone) && !has(flags, F.askedGroupMoving)) {
       return [
         {

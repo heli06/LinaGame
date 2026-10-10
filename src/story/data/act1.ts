@@ -51,19 +51,18 @@ const openGroup: Trigger = {
   ],
 }
 
-/** 第一幕：私聊莉娜 / 打语音电话，都没人接 */
+/** 第一幕：私聊莉娜 / 打语音电话，都没人接（仅标记已联系，不直接更新群聊） */
 const contactedByMsg: Trigger = {
   id: 'act1-msgLina',
   on: 'sendMsg',
   match: (p) => p.conv === 'lina',
   when: (flags) => !flags.includes(F.contactedLina),
   effects: [
-    { kind: 'flags', set: [F.contactedLina, F.orderSuggested] },
+    { kind: 'flags', set: [F.contactedLina] },
     {
       kind: 'push',
       msgs: [
         { conv: 'lina', from: 'system', type: 'system', text: '消息已发出，但对方一直没有回复', delay: 3 },
-        ...groupReaction(),
       ],
     },
   ],
@@ -74,14 +73,31 @@ const contactedByCall: Trigger = {
   on: 'callLina',
   when: (flags) => !flags.includes(F.contactedLina),
   effects: [
-    { kind: 'flags', set: [F.contactedLina, F.orderSuggested] },
+    { kind: 'flags', set: [F.contactedLina] },
     {
       kind: 'push',
       msgs: [
         { conv: 'lina', from: 'system', type: 'system', text: '对方暂时无法接听，已响铃 12 秒', delay: 2 },
-        ...groupReaction(),
       ],
     },
+  ],
+}
+
+/**
+ * 玩家回到群里"说一声"联系结果后，群聊才更新：
+ * 群友追问、阿伟提出奶茶骑手探家妙计。
+ */
+const reportContact: Trigger = {
+  id: 'act1-reportContact',
+  on: 'sendMsg',
+  match: (p) =>
+    p.conv === 'group' &&
+    /莉娜/.test(p.text ?? '') &&
+    /(没回|没人|没接|不回|联系)/.test(p.text ?? ''),
+  when: (flags) => flags.includes(F.contactedLina) && !flags.includes(F.orderSuggested),
+  effects: [
+    { kind: 'flags', set: [F.orderSuggested] },
+    { kind: 'push', msgs: groupReaction() },
   ],
 }
 
@@ -98,4 +114,4 @@ function groupReaction(): PendingMsg[] {
   ]
 }
 
-export const act1Triggers: Trigger[] = [gameStart, openGroup, contactedByMsg, contactedByCall]
+export const act1Triggers: Trigger[] = [gameStart, openGroup, contactedByMsg, contactedByCall, reportContact]
