@@ -38,6 +38,14 @@ export function getPresets(conv: string, flags: string[]): Preset[] {
         },
       ]
     }
+    if (has(flags, F.orderNewDone) && !has(flags, F.act2Reported) && has(flags, F.riderReportedNew)) {
+      return [
+        {
+          text: '骑手说莉娜家里没人',
+          action: { type: 'reportRider' },
+        },
+      ]
+    }
     return []
   }
 

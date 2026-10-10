@@ -18,6 +18,7 @@ export const F = {
   knowsCampusHint: 'knowsCampusHint',
   orderNewPlaced: 'orderNewPlaced',
   orderNewDone: 'orderNewDone',
+  riderReportedNew: 'riderReportedNew',
   act2Reported: 'act2Reported',
 
   suspectsOvertime: 'suspectsOvertime',

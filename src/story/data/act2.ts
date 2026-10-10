@@ -59,11 +59,22 @@ const orderCorrect: Trigger = {
       from: 'rider',
       text: '【淘了个宝】您好，您的奶茶订单已送达永安社区7栋2单元1304。骑手反馈：敲门没人应，屋里没开灯，人好像不在家。奶茶放门口了，请及时联系收货人~',
       delay: 6,
+      flag: F.riderReportedNew,
     },
+  ],
+}
+
+/** 玩家在群里回"骑手说莉娜家里没人"后，群友才继续追问 */
+const reportRider: Trigger = {
+  id: 'act2-reportRider',
+  on: 'reportRider',
+  when: (flags) => flags.includes(F.riderReportedNew) && !flags.includes(F.act2Reported),
+  effects: [
+    { kind: 'flags', set: [F.act2Reported, F.suspectsOvertime, F.tutuVolunteers] },
     {
       kind: 'push',
       msgs: [
-        g('tutu', '骑手怎么说？人在家吗？', 10),
+        g('tutu', '骑手怎么说？人在家吗？', 2),
         g('mianmian', '不在家？？大晚上的能跑哪儿去', 4),
         g('awei', '等等……周六晚上，她一个程序员，不会在加班吧', 4),
         g('laok', '程序员的世界我不懂', 3),
@@ -73,7 +84,6 @@ const orderCorrect: Trigger = {
         g('awei', '她朋友圈好像发过入职的合照，DM你去看看是在哪个公司', 4),
       ],
     },
-    { kind: 'flags', set: [F.suspectsOvertime, F.tutuVolunteers] },
   ],
 }
 
@@ -174,6 +184,7 @@ export const act2Triggers: Trigger[] = [
   orderOld,
   askMoving,
   orderCorrect,
+  reportRider,
   orderUnknown,
   viewMoments,
   searchMoved,
