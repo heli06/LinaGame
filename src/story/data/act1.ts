@@ -57,30 +57,14 @@ const contactedByMsg: Trigger = {
   on: 'sendMsg',
   match: (p) => p.conv === 'lina',
   when: (flags) => !flags.includes(F.contactedLina),
-  effects: [
-    { kind: 'flags', set: [F.contactedLina] },
-    {
-      kind: 'push',
-      msgs: [
-        { conv: 'lina', from: 'system', type: 'system', text: '消息已发出，但对方一直没有回复', delay: 3 },
-      ],
-    },
-  ],
+  effects: [{ kind: 'flags', set: [F.contactedLina] }],
 }
 
 const contactedByCall: Trigger = {
   id: 'act1-callLina',
   on: 'callLina',
   when: (flags) => !flags.includes(F.contactedLina),
-  effects: [
-    { kind: 'flags', set: [F.contactedLina] },
-    {
-      kind: 'push',
-      msgs: [
-        { conv: 'lina', from: 'system', type: 'system', text: '对方暂时无法接听，已响铃 12 秒', delay: 2 },
-      ],
-    },
-  ],
+  effects: [{ kind: 'flags', set: [F.contactedLina] }],
 }
 
 /**

@@ -151,9 +151,8 @@ function AddressBook() {
       <Head title="收货地址" back={() => ui.getState().set({ taobaoView: 'product' })} />
       <div className="flex-1 overflow-y-auto no-scrollbar p-3">
         <AddressRow
-          title="莉娜（默认）"
+          title="莉娜"
           detail={OLD_ADDRESS}
-          note="上次给她寄桌游时存的"
           onClick={() => confirmOrder(OLD_ADDRESS, 'old')}
         />
         {custom && (
@@ -175,7 +174,7 @@ function AddressRow({ title, detail, note, onClick }: any) {
     <button onClick={onClick} className="mb-2 block w-full rounded-xl bg-white p-4 text-left shadow-sm transition active:scale-[0.98]">
       <p className="flex items-center gap-2 text-[15px] font-medium text-ink-1">
         {title}
-        <span className="rounded bg-[#FFF3E0] px-1.5 py-0.5 text-[10px] text-[#F4511E]">{note}</span>
+        {note && (<span className="rounded bg-[#FFF3E0] px-1.5 py-0.5 text-[10px] text-[#F4511E]">{note}</span>)}
       </p>
       <p className="mt-1 flex items-center gap-1 text-[13px] leading-5 text-ink-2">
         <MapPin size={13} className="shrink-0 text-[#FF7043]" />

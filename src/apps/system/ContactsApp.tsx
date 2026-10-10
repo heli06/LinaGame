@@ -78,7 +78,7 @@ export default function ContactsApp() {
             <span className="flex-1">
               <span className="block text-[15px] font-medium text-ink-1">{CHAR[id]?.name ?? id}</span>
               <span className="block text-[11px] text-ink-3">
-                {id === 'lina' ? '183****8842 · 微鸟好友' : id === '10086' ? '官方服务热线' : '13x****' + (100 + id.length)}
+                {id === 'lina' ? '183****8842' : id === '10086' ? '官方服务热线' : '13x****' + (100 + id.length)}
               </span>
             </span>
             <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#E8F5E9] text-[#4CAF50]">
