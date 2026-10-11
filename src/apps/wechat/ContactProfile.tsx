@@ -28,8 +28,8 @@ export default function ContactProfile() {
       <div className="flex items-center gap-4 bg-white px-5 py-6">
         <Avatar id={id} size={62} radius={9} />
         <div className="flex-1">
-          <p className="text-[11px] text-ink-3">昵称</p>
-          <p className="text-[17px] font-semibold text-ink-1">{c.nickname}</p>
+          <p className="text-[17px] font-semibold text-ink-1">{c.name}</p>
+          <p className="mt-0.5 text-[12px] text-ink-2">昵称：{c.nickname}</p>
           <p className="mt-1 text-[12px] text-ink-2">微鸟号：{id === 'lina' ? 'lina_sqrt13' : id + '_2023'}</p>
           <p className="mt-0.5 text-[12px] text-ink-2">地区：浙江 杭州</p>
         </div>

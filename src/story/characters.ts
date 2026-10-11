@@ -56,6 +56,6 @@ export const CONV_DESC: Record<string, string> = {
 /** 消息发送者在该会话中的展示名 */
 export function senderName(conv: string, from: string) {
   if (from === 'me') return '许温泽'
-  if (conv === 'group') return CHAR[from]?.nickname ?? from
+  if (conv === 'group') return CHAR[from]?.name ?? from
   return CHAR[from]?.name ?? CONV_NAME[from] ?? from
 }

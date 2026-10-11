@@ -161,7 +161,6 @@ function ContactsTab() {
   const ids = ['lina', 'tutu', 'nailong', 'dandan', 'bobo']
   return (
     <div className="h-full overflow-y-auto no-scrollbar bg-white">
-      <div className="px-4 pb-1 pt-3 text-[13px] text-ink-2">群成员 · 堕入阿弗纳斯</div>
       {ids.map((id) => (
         <button
           key={id}
@@ -170,7 +169,7 @@ function ContactsTab() {
         >
           <Avatar id={id} size={42} />
           <span className="flex-1">
-            <span className="block text-[15px] font-medium text-ink-1">{CHAR[id].nickname}</span>
+            <span className="block text-[15px] font-medium text-ink-1">{CHAR[id].name}</span>
             <span className="block text-[11px] text-ink-3">
               微鸟号：{id === 'lina' ? 'lina_sqrt13' : id + '_2023'}
             </span>
