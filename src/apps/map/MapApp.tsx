@@ -137,8 +137,8 @@ const POIS: Record<MapQuery, Poi[]> = {
   company: [
     {
       id: 'binjiang',
-      name: '音浪科技（滨江园区）',
-      addr: '滨江区滨江大道100号',
+      name: '音浪科技（北山园区）',
+      addr: '拱墅区北山街66号',
       meta: '科技园区 · 距您 83.6km',
       pos: { x: 28, y: 128 },
       color: '#7C3AED',
@@ -153,8 +153,8 @@ const POIS: Record<MapQuery, Poi[]> = {
     },
     {
       id: 'xixi',
-      name: '音浪科技（西溪园区）',
-      addr: '西溪湿地北侧天目山路500号',
+      name: '音浪科技（城西园区）',
+      addr: '西湖区文新路120号',
       meta: '企业园区 · 距您 122km',
       pos: { x: 52, y: 42 },
       color: '#7C3AED',
