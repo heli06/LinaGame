@@ -29,10 +29,6 @@ export const F = {
   tutuAtGate: 'tutuAtGate',
   officialLinked: 'officialLinked',
 
-  readInterview: 'readInterview',
-  readIrrational: 'readIrrational',
-  badgeLeft: 'badgeLeft',
-  badgeRight: 'badgeRight',
   loggedIn: 'loggedIn',
   visitorSent: 'visitorSent',
   tutuFound: 'tutuFound',

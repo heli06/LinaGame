@@ -170,13 +170,6 @@ const mediaGate: Trigger = {
   effects: [{ kind: 'flags', set: [F.knowsCompany] }],
 }
 
-const mediaBadgeRight: Trigger = {
-  id: 'act2-mediaBadgeRight',
-  on: 'mediaView',
-  match: (p) => p.media === 'badgeRight',
-  effects: [{ kind: 'flags', set: [F.badgeRight] }],
-}
-
 export const act2Triggers: Trigger[] = [
   orderOld,
   askMoving,
@@ -192,5 +185,4 @@ export const act2Triggers: Trigger[] = [
   mapCompany,
   mediaCorridor,
   mediaGate,
-  mediaBadgeRight,
 ]

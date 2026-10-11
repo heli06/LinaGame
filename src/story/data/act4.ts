@@ -53,28 +53,4 @@ const visitorWrong: Trigger = {
   ],
 }
 
-/** 访谈文章被阅读（工牌左半线索） */
-const readInterview: Trigger = {
-  id: 'act4-readInterview',
-  on: 'articleRead',
-  match: (p) => p.id === 'interview',
-  effects: [{ kind: 'flags', set: [F.readInterview] }],
-}
-
-/** 无理数密码文章被阅读 */
-const readIrrational: Trigger = {
-  id: 'act4-readIrrational',
-  on: 'articleRead',
-  match: (p) => p.id === 'irrational',
-  effects: [{ kind: 'flags', set: [F.readIrrational] }],
-}
-
-/** 访谈配图放大查看（工牌左半 1037） */
-const mediaInterview: Trigger = {
-  id: 'act4-mediaInterview',
-  on: 'mediaView',
-  match: (p) => p.media === 'interviewDesk',
-  effects: [{ kind: 'flags', set: [F.badgeLeft, F.readInterview] }],
-}
-
-export const act4Triggers: Trigger[] = [visitorApply, visitorWrong, readInterview, readIrrational, mediaInterview]
+export const act4Triggers: Trigger[] = [visitorApply, visitorWrong]

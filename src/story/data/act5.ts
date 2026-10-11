@@ -34,7 +34,7 @@ const complaintVip: Trigger = {
     { kind: 'flags', set: [F.complaintSent] },
     {
       kind: 'feedback',
-      text: '检测到您已是VIP会员，已为您加急（预计2小时）。升级SVIP，获得专属客服支持，秒级回复！',
+      text: '检测到您已是VIP会员，已为您加急（预计24小时）。升级SVIP，获得专属客服支持，秒级回复！',
     },
   ],
 }
@@ -96,7 +96,6 @@ const contactSubmit: Trigger = {
     {
       kind: 'push',
       msgs: [
-        { conv: 'lina', from: 'lina', type: 'text', text: '等等。', delay: 6 },
         { conv: 'lina', from: 'lina', type: 'text', text: '卧槽怎么是你？？？', delay: 4 },
         { conv: 'lina', from: 'lina', type: 'text', text: '许温泽？！！你投诉我？？？！', delay: 4 },
       ],
