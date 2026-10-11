@@ -16,7 +16,7 @@ export const INITIAL_MSGS: ChatMsg[] = [
   { id: id(), conv: 'group', from: 'nailong', type: 'link', text: '', link: { title: '密码太多记不住？试试这3招', desc: '生活百宝箱', target: 'article:irrational' }, time: '周三 21:10' },
   { id: id(), conv: 'group', from: 'lina', type: 'text', text: '我也是这样记密码的，常见的无理数我都能背到七八位', time: '周三 21:12' },
   { id: id(), conv: 'group', from: 'lina', type: 'text', text: '不同平台我都用不同密码，一般就加个首字母后缀，像微博就 Wb，大小写也有了', time: '周三 21:14' },
-  { id: id(), conv: 'group', from: 'dandan', type: 'text', text: '阁下真是有伯牙子期之才', time: '周三 21:16' },
+  { id: id(), conv: 'group', from: 'dandan', type: 'text', text: '阁下真是有伯牙叔齐之才', time: '周三 21:16' },
   { id: id(), conv: 'group', from: 'lina', type: 'text', text: '最近在做一个看激励视频领积分的活动，欢迎大家来提BUG（认真）', time: '周四 20:44' },
   { id: id(), conv: 'group', from: 'bobo', type: 'text', text: '这积分，能换何物啊', time: '周四 20:45' },
   { id: id(), conv: 'group', from: 'lina', type: 'text', text: '可以兑换VIP和SVIP~', time: '周四 20:46' },

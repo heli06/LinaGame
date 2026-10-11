@@ -97,7 +97,7 @@ const contactSubmit: Trigger = {
       kind: 'push',
       msgs: [
         { conv: 'lina', from: 'lina', type: 'text', text: '卧槽怎么是你？？？', delay: 4 },
-        { conv: 'lina', from: 'lina', type: 'text', text: '许温泽？！！你投诉我？？？！', delay: 4 },
+        { conv: 'lina', from: 'lina', type: 'text', text: '许温泽？！！你投诉我？？？！', delay: 4.5 },
       ],
     },
     { kind: 'flags', set: [F.linaReturned] },
