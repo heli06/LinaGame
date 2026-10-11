@@ -16,13 +16,8 @@ body {
   overscroll-behavior: none;
 }
 
-/* 手机壳内部禁止选中文本，更像手机 */
+/* 手机壳内部允许选中/复制文本（默认禁用会无法复制文案） */
 .phone-scope {
-  user-select: none;
-  -webkit-user-select: none;
-}
-.phone-scope input,
-.phone-scope textarea {
   user-select: text;
   -webkit-user-select: text;
 }
