@@ -67,6 +67,9 @@ function useSkin(): Skin {
 /** 音浪APP：激励视频赚积分、VIP/SVIP、投诉与专属客服 */
 export default function YinlangApp() {
   const view = useUiStore((s) => s.yinlangView)
+  // 每次重新进入音浪APP都先出开屏摇一摇广告，结束后才展示APP页面
+  const [splash, setSplash] = useState(true)
+  if (splash) return <SplashAd onDone={() => setSplash(false)} />
   switch (view) {
     case 'points':
       return <PointsView />
@@ -95,6 +98,32 @@ function Head({ title, back }: { title: string; back: () => void }) {
       <h1 className="flex-1 text-center text-[15px] font-semibold">{title}</h1>
       <span className="w-8" />
     </header>
+  )
+}
+
+/** 开屏摇一摇广告：每次进入音浪APP先出现，倒计时结束或点"跳过"后才进入APP */
+function SplashAd({ onDone }: { onDone: () => void }) {
+  const [count, setCount] = useState(4)
+  useEffect(() => {
+    if (count <= 0) {
+      onDone()
+      return
+    }
+    const id = setTimeout(() => setCount((c) => c - 1), 1000)
+    return () => clearTimeout(id)
+  }, [count, onDone])
+  return (
+    <div className="relative flex h-full w-full flex-col items-center justify-center bg-gradient-to-b from-[#0b0b0b] to-black">
+      <ShakeAd width={330} height={200} />
+      <p className="mt-8 text-[14px] font-semibold text-white/80">摇一摇 · 天天领现金红包</p>
+      <button
+        onClick={onDone}
+        className="absolute right-3 top-3 rounded bg-black/40 px-2.5 py-1 text-[11px] text-white/70"
+      >
+        跳过 {count}s
+      </button>
+      <p className="absolute inset-x-0 bottom-6 text-center text-[10px] text-white/25">广告 · 摇一摇即得</p>
+    </div>
   )
 }
 
@@ -229,6 +258,11 @@ function RewardView() {
     ui.getState().set({ yinlangView: 'points' })
   }
 
+  // 点 × 或跳过：放弃观看，不发放积分，仅返回积分页
+  const closeAd = () => {
+    ui.getState().set({ yinlangView: 'points' })
+  }
+
   return (
     <div className="relative h-full bg-black">
       <div className="flex justify-center bg-[#1a1a1a] pt-6">
@@ -236,9 +270,14 @@ function RewardView() {
       </div>
       <div className="absolute right-2 top-2 flex items-center gap-1">
         {/* 剧情梗：关闭按钮小得离谱 */}
-        <span className="rounded bg-black/40 px-1 py-0.5 text-[10px] text-white/60">跳过</span>
         <span
-          onClick={claim}
+          onClick={closeAd}
+          className="cursor-pointer rounded bg-black/40 px-1 py-0.5 text-[10px] text-white/60"
+        >
+          跳过
+        </span>
+        <span
+          onClick={closeAd}
           className="flex h-3.5 w-3.5 cursor-pointer items-center justify-center rounded-full bg-black/50"
         >
           <span className="h-px w-1.5 rotate-45 bg-white/70" />
@@ -256,13 +295,10 @@ function RewardView() {
             onClick={claim}
             className="animate-popIn rounded-full bg-gradient-to-r from-[#C026D3] to-[#7C3AED] px-8 py-3 text-[15px] font-bold text-white shadow-lg active:scale-95"
           >
-            领取 +60 积分
+            领取 +30 积分
           </button>
         )}
       </div>
-      <p className="absolute inset-x-0 bottom-6 text-center text-[10px] text-white/30">
-        本广告与莉娜正在修复的那个按钮，是同一个世界的悲伤
-      </p>
     </div>
   )
 }
@@ -400,6 +436,7 @@ function ServiceView() {
   const [phone, setPhone] = useState('')
   const [wx, setWx] = useState('')
   const connected = flags.includes(F.serviceConnected)
+  const complained = flags.includes(F.complaintSent)
   const given = flags.includes(F.contactGiven)
 
   /** 像微信预设选项一样，点一下把玩家自己的联系方式带入输入框 */
@@ -441,14 +478,14 @@ function ServiceView() {
             </p>
           </div>
         ))}
-        {connected && !given && (
+        {connected && complained && !given && (
           <div className="rounded-xl bg-white/10 p-3.5">
             <p className="mb-2 text-[12px] text-gold">专属客服正在等待您的联系方式：</p>
             <button
               onClick={autoFill}
               className={`mb-3 w-full rounded-full px-3 py-2 text-left text-[13px] ring-1 active:scale-[0.98] ${useSkin().soft}`}
             >
-              点此自动填写我的联系方式（手机号 / 微鸟号）
+              点此自动填写联系方式
             </button>
             <input
               value={phone}
