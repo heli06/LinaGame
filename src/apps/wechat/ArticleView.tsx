@@ -59,8 +59,6 @@ export default function ArticleView() {
             {article.quote}
           </blockquote>
         )}
-
-        <p className="mt-8 text-center text-[11px] text-ink-3">阅读 10w+ · 点赞 328 · 本文章纯属虚构</p>
       </div>
     </div>
   )

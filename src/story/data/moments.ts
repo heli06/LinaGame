@@ -37,16 +37,7 @@ export const MOMENTS: MomentPost[] = [
   {
     id: 'lina',
     name: '孤独的根号十三',
-    text: '搬家第一阶段战报：断舍离失败，纸箱越理越多',
-    media: 'boxes',
-    time: '3天前',
-    location: '杭州',
-    likes: ['老K'],
-  },
-  {
-    id: 'lina',
-    name: '孤独的根号十三',
-    text: '楼下就是达美茵披萨（网商路店），深夜的快乐老家',
+    text: '入住新家！楼下就是达美茵披萨，深夜的快乐老家',
     media: 'pizza',
     time: '6天前',
     likes: ['兔兔', '阿伟不加班'],
@@ -55,10 +46,11 @@ export const MOMENTS: MomentPost[] = [
   {
     id: 'lina',
     name: '孤独的根号十三',
-    text: '入职两周年，公司门口的大玩偶还是那么显眼',
-    media: 'gate',
-    time: '1个月前',
-    likes: ['面面俱到', '老K', '许温泽'],
+    text: '搬家第一阶段战报：断舍离失败，纸箱越理越多',
+    media: 'boxes',
+    time: '3天前',
+    location: '杭州',
+    likes: ['老K'],
   },
   {
     id: 'lina',
