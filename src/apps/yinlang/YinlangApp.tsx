@@ -15,6 +15,7 @@ import { usePhoneStore } from '../../stores/phoneStore'
 import { useStoryStore } from '../../stores/storyStore'
 import { dispatch } from '../../story/engine'
 import { F } from '../../story/flags'
+import { CHAR } from '../../story/characters'
 import { ShakeAd } from '../../assets/svg/ad'
 
 /** 音浪APP：激励视频赚积分、VIP/SVIP、投诉与专属客服 */
@@ -73,7 +74,7 @@ function Home() {
           >
             <Flame size={20} />
             <p className="mt-2 text-[15px] font-bold">看激励视频</p>
-            <p className="mt-0.5 text-[11px] text-white/75">领积分 · 每次观看 +60</p>
+            <p className="mt-0.5 text-[11px] text-white/75">领积分 · 每次观看 +30</p>
           </button>
           <button
             onClick={() => ui.getState().set({ yinlangView: 'vip' })}
@@ -142,9 +143,8 @@ function PointsView() {
           onClick={() => ui.getState().set({ yinlangView: 'reward' })}
           className="mt-5 flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#C026D3] to-[#7C3AED] py-3.5 text-[15px] font-semibold shadow-lg transition active:scale-[0.98]"
         >
-          <Flame size={18} /> 观看激励视频 +60积分
+          <Flame size={18} /> 观看激励视频 +30积分
         </button>
-        <p className="mt-3 text-center text-[11px] text-white/40">今日不限次数（毕竟是为了跑团救人）</p>
       </div>
     </div>
   )
@@ -162,8 +162,8 @@ function RewardView() {
   }, [])
 
   const claim = () => {
-    addPoints(60)
-    showToast('积分 +60')
+    addPoints(30)
+    showToast('积分 +30')
     ui.getState().set({ yinlangView: 'points' })
   }
 
@@ -266,7 +266,7 @@ function VipView() {
           </div>
         </div>
         <p className="mt-6 px-2 text-[11px] leading-5 text-white/40">
-          当前积分：{points} · 每观看一次激励视频可获得 60 积分
+          当前积分：{points} · 每观看一次激励视频可获得 30 积分
         </p>
       </div>
     </div>
@@ -325,7 +325,6 @@ function FeedbackView() {
         >
           {sent ? '反馈已提交' : '提交反馈'}
         </button>
-        <p className="mt-3 text-center text-[11px] text-white/40">提示：此通道也支持用户投诉</p>
       </div>
     </div>
   )
@@ -341,13 +340,24 @@ function ServiceView() {
   const connected = flags.includes(F.serviceConnected)
   const given = flags.includes(F.contactGiven)
 
+  /** 像微信预设选项一样，点一下把玩家自己的联系方式带入输入框 */
+  const autoFill = () => {
+    setPhone(CHAR.me.phone ?? '')
+    setWx(CHAR.me.nickname ?? '')
+  }
+
   const giveContact = () => {
-    if (phone.trim().length < 5 || wx.trim().length < 2) {
-      showToast('请填写完整的手机号和微鸟号')
+    // 手机号或微鸟号只需填写其一即可
+    if (phone.trim().length < 5 && wx.trim().length < 2) {
+      showToast('请至少填写手机号或微鸟号之一')
       return
     }
     useProfileStore.getState().setContact(phone.trim(), wx.trim())
-    useProfileStore.getState().pushFeedback('me', `手机号：${phone.trim()} 微鸟号：${wx.trim()}`)
+    const parts = [
+      phone.trim() && `手机号：${phone.trim()}`,
+      wx.trim() && `微鸟号：${wx.trim()}`,
+    ].filter(Boolean)
+    useProfileStore.getState().pushFeedback('me', parts.join('  '))
     dispatch({ type: 'contactSubmit', payload: { phone, wx } })
   }
 
@@ -372,6 +382,12 @@ function ServiceView() {
         {connected && !given && (
           <div className="rounded-xl bg-white/10 p-3.5">
             <p className="mb-2 text-[12px] text-gold">专属客服正在等待您的联系方式：</p>
+            <button
+              onClick={autoFill}
+              className="mb-3 w-full rounded-full bg-[#7C3AED]/20 px-3 py-2 text-left text-[13px] text-[#C4B5FD] ring-1 ring-[#7C3AED]/40 active:scale-[0.98]"
+            >
+              点此自动填写我的联系方式（手机号 / 微鸟号）
+            </button>
             <input
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
@@ -393,7 +409,7 @@ function ServiceView() {
           </div>
         )}
       </div>
-      <p className="pb-4 text-center text-[10px] text-white/30">音浪客服 · 秒回（如果流程顺利的话）</p>
+      <p className="pb-4 text-center text-[10px] text-white/30">音浪客服</p>
     </div>
   )
 }
