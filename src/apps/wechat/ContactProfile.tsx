@@ -5,11 +5,11 @@ import { dispatch } from '../../story/engine'
 import Avatar from '../../components/Avatar'
 
 const SIG: Record<string, string> = {
-  lina: '√13 是无理数，我是有理数的反义词',
-  tutu: '桌游永远打不过骰娘',
-  awei: '不加班，加班费也不行',
-  mianmian: '本群唯一的非互联网人',
-  laok: 'K',
+  lina: '斩尽牛杂！',
+  tutu: '想吃姜母鸭了',
+  nailong: '我要飞呀飞呀',
+  dandan: '死是凉爽的夏夜',
+  bobo: '大肥鱼可爱捏',
 }
 
 export default function ContactProfile() {

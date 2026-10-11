@@ -78,7 +78,7 @@ export default function ChatSearch() {
             <Avatar id={m.from} size={38} radius={5} />
             <div className="min-w-0 flex-1">
               <p className="text-[13px] text-ink-3">
-                {m.conv === 'group' ? '骰娘保佑我 · ' : ''}
+                {m.conv === 'group' ? '堕入阿弗纳斯 · ' : ''}
                 {senderName(m.conv, m.from)} · {m.time}
               </p>
               <p className="mt-0.5 line-clamp-2 text-[14px] leading-5 text-ink-1">{m.text}</p>

@@ -18,7 +18,7 @@ export const MOMENTS: MomentPost[] = [
     media: 'corridor',
     time: '13小时前',
     location: '杭州',
-    likes: ['兔兔', '面面俱到'],
+    likes: ['兔兔', '丹丹'],
     comments: [{ from: '兔兔', text: '这不是我家老楼道吗哈哈哈' }],
   },
   {
@@ -26,11 +26,11 @@ export const MOMENTS: MomentPost[] = [
     name: '兔兔',
     text: '本周末跑团！@DM 快带我们开新本！克苏鲁还是跑团经典，麦熊总缺席可还行？',
     time: '1天前',
-    likes: ['许温泽', '阿伟不加班', '孤独的根号十三'],
+    likes: ['许温泽', '我才是奶龙', '孤独的根号十三'],
   },
   {
-    id: 'awei',
-    name: '阿伟不加班',
+    id: 'nailong',
+    name: '我才是奶龙',
     text: '周末绝不加班，flag已立，桌游馆集合。',
     time: '2天前',
   },
@@ -40,7 +40,7 @@ export const MOMENTS: MomentPost[] = [
     text: '入住新家！楼下就是达美茵披萨，深夜的快乐老家',
     media: 'pizza',
     time: '6天前',
-    likes: ['兔兔', '阿伟不加班'],
+    likes: ['兔兔', '我才是奶龙'],
     comments: [{ from: '兔兔', text: '下次去蹭饭' }],
   },
   {
@@ -50,7 +50,7 @@ export const MOMENTS: MomentPost[] = [
     media: 'boxes',
     time: '3天前',
     location: '杭州',
-    likes: ['老K'],
+    likes: ['菠菠'],
   },
   {
     id: 'lina',
@@ -58,7 +58,7 @@ export const MOMENTS: MomentPost[] = [
     text: '人生第一份工作！第一天打卡！工牌照片必须发出来纪念',
     media: 'badgeRight',
     time: '2年前',
-    likes: ['许温泽', '兔兔', '阿伟不加班', '面面俱到', '老K'],
-    comments: [{ from: '阿伟不加班', text: '恭喜恭喜！' }],
+    likes: ['许温泽', '兔兔', '我才是奶龙', '丹丹', '菠菠'],
+    comments: [{ from: '我才是奶龙', text: '恭喜恭喜！' }],
   },
 ]

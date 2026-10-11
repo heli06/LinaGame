@@ -143,7 +143,7 @@ function ChatTab() {
             </span>
             <span className="min-w-0 flex-1">
               <span className="flex items-center gap-1 text-[15px] font-medium text-ink-1">
-                {conv === 'group' ? '骰娘保佑我' : CHAR[conv]?.name}
+                {conv === 'group' ? '堕入阿弗纳斯' : CHAR[conv]?.name}
                 {pinned && <span className="rounded-sm bg-ink-3/60 px-1 text-[9px] text-white">置顶</span>}
               </span>
               <span className="block truncate text-[12px] text-ink-3">{last.text}</span>
@@ -158,10 +158,10 @@ function ChatTab() {
 
 function ContactsTab() {
   const ui = useUiStore
-  const ids = ['lina', 'tutu', 'awei', 'mianmian', 'laok']
+  const ids = ['lina', 'tutu', 'nailong', 'dandan', 'bobo']
   return (
     <div className="h-full overflow-y-auto no-scrollbar bg-white">
-      <div className="px-4 pb-1 pt-3 text-[13px] text-ink-2">群成员 · 骰娘保佑我</div>
+      <div className="px-4 pb-1 pt-3 text-[13px] text-ink-2">群成员 · 堕入阿弗纳斯</div>
       {ids.map((id) => (
         <button
           key={id}
@@ -224,7 +224,7 @@ function MeTab() {
         <div className="flex-1">
           <p className="text-[18px] font-semibold text-ink-1">许温泽</p>
           <p className="mt-0.5 text-[12px] text-ink-3">
-            微鸟号：{CHAR.me.wechatId} · 骰娘保佑我群主
+            微鸟号：{CHAR.me.wechatId} · 堕入阿弗纳斯群主
           </p>
         </div>
       </div>

@@ -21,10 +21,10 @@ export interface Character {
 export const CHAR: Record<string, Character> = {
   me: { id: 'me', name: '许温泽', nickname: '许温泽', color: '#5B8FF9', abbr: '许', phone: '1392847105', wechatId: 'dm_xu' },
   lina: { id: 'lina', name: '莉娜', nickname: '孤独的根号十三', color: '#7C3AED', abbr: '莉', hasMoments: true, phone: '1564820391' },
-  tutu: { id: 'tutu', name: '兔兔', nickname: '兔兔', color: '#F59E0B', abbr: '兔', hasMoments: true, phone: '1873625049' },
-  awei: { id: 'awei', name: '阿伟', nickname: '阿伟不加班', color: '#10AEFF', abbr: '伟', phone: '1339704612' },
-  mianmian: { id: 'mianmian', name: '面面', nickname: '面面俱到', color: '#EC4899', abbr: '面', phone: '1592604738' },
-  laok: { id: 'laok', name: '老K', nickname: '老K', color: '#22C55E', abbr: 'K', phone: '1764052938' },
+  tutu: { id: 'tutu', name: '兔兔', nickname: 'Augety', color: '#F59E0B', abbr: '兔', hasMoments: true, phone: '1873625049' },
+  nailong: { id: 'nailong', name: '奶龙', nickname: '我才是奶龙', color: '#10AEFF', abbr: '奶', phone: '1339704612' },
+  dandan: { id: 'dandan', name: '丹丹', nickname: '我是奶龙', color: '#EC4899', abbr: '丹', phone: '1592604738' },
+  bobo: { id: 'bobo', name: '菠菠', nickname: '为国发电', color: '#22C55E', abbr: '菠', phone: '1764052938' },
   rider: { id: 'rider', name: '骑手小王', nickname: '骑手小王', color: '#FF7043', abbr: '骑', phone: '1528390647' },
   ylservice: { id: 'ylservice', name: '音浪专属客服', nickname: '音浪专属客服', color: '#C9962E', abbr: '客', phone: '1983746205' },
   official: { id: 'official', name: '音浪科技生活号', nickname: '音浪科技生活号', color: '#3370FF', abbr: '音' },
@@ -34,7 +34,7 @@ export const CHAR: Record<string, Character> = {
 
 /** 会话展示名 */
 export const CONV_NAME: Record<string, string> = {
-  group: '骰娘保佑我',
+  group: '堕入阿弗纳斯',
   lina: '莉娜',
   tutu: '兔兔',
   official: '音浪科技生活号',

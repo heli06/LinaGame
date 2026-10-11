@@ -6,7 +6,7 @@ import { dispatch } from '../../story/engine'
 import { CHAR } from '../../story/characters'
 import Avatar from '../../components/Avatar'
 
-const CONTACTS = ['lina', 'tutu', 'awei', 'mianmian', 'laok', '10086']
+const CONTACTS = ['lina', 'tutu', 'nailong', 'dandan', 'bobo', '10086']
 
 /** 电话APP：拨号盘风格联系人 + 拨打莉娜永远无人接听 */
 export default function ContactsApp() {

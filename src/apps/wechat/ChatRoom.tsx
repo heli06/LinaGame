@@ -77,7 +77,7 @@ export default function ChatRoom() {
     setInput('')
   }
 
-  const title = conv === 'group' ? '骰娘保佑我 (6)' : conv === 'official' ? '音浪科技生活号' : senderName(conv, conv)
+  const title = conv === 'group' ? '堕入阿弗纳斯 (6)' : conv === 'official' ? '音浪科技生活号' : senderName(conv, conv)
 
   return (
     <div className="flex h-full flex-col bg-[#EDEDED]">
