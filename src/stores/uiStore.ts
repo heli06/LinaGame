@@ -25,7 +25,7 @@ interface UiState {
   taobaoView: 'home' | 'product' | 'address' | 'newAddress' | 'order'
   taobaoOrderId: string
   taobaoCustomAddr: string
-  yinlangView: 'home' | 'points' | 'vip' | 'feedback' | 'service' | 'reward'
+  yinlangView: 'home' | 'points' | 'vip' | 'feedback' | 'service' | 'reward' | 'account'
   callTarget: string
   set: (patch: Partial<UiState>) => void
   reset: () => void
