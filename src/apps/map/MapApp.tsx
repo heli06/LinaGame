@@ -7,6 +7,7 @@ import { classifyMapQuery, type MapQuery } from '../../story/answers'
 import { F } from '../../story/flags'
 
 interface Poi {
+  id: string
   name: string
   addr: string
   meta: string
@@ -15,9 +16,83 @@ interface Poi {
   color?: string
 }
 
+/** 各 POI 在共用城市图上的固定坐标（与搜索词无关，保证两次搜索可对照位置） */
+const MARK: Record<string, { x: number; y: number }> = {
+  home: { x: 100, y: 82 },
+  pizza_bs: { x: 40, y: 72 },
+  pizza_jn: { x: 164, y: 66 },
+  pizza_yx: { x: 150, y: 130 },
+  binjiang: { x: 100, y: 32 },
+  yunqi: { x: 100, y: 132 },
+  xixi: { x: 24, y: 110 },
+}
+
+/** 缩放到较小的城市总览底图：不规则路网 + 草地/建筑区，含河流/泛化地名（不直接标注解谜位置） */
+function CityBase() {
+  const roads = [
+    'M-5 30 C 30 24 60 36 95 30 S 160 22 205 32',
+    'M-5 64 C 40 70 80 58 120 66 S 175 72 205 62',
+    'M-5 100 C 35 94 75 108 115 100 S 170 92 205 102',
+    'M-5 134 C 30 140 70 130 110 136 S 165 142 205 132',
+    'M30 -5 C 24 40 36 80 28 120 S 22 150 32 165',
+    'M72 -5 C 80 40 66 80 74 120 S 80 150 70 165',
+    'M118 -5 C 110 40 124 80 116 120 S 110 150 120 165',
+    'M162 -5 C 168 40 154 80 164 120 S 168 150 158 165',
+  ]
+  const grass: [number, number, number, number][] = [
+    [8, 6, 38, 20],
+    [150, 6, 46, 20],
+    [86, 6, 28, 14],
+  ]
+  const buildings: [number, number][] = [
+    [12, 42], [20, 42], [12, 50], [20, 50], [28, 44],
+    [174, 34], [182, 34], [174, 42], [182, 42],
+    [130, 108], [138, 108], [130, 116], [138, 116], [146, 108], [146, 116],
+    [44, 114], [52, 114], [44, 122], [52, 122],
+    [96, 116], [104, 116], [96, 124],
+  ]
+  const dots: [number, number][] = [
+    [30, 84], [60, 54], [150, 78], [170, 100], [80, 96],
+    [120, 44], [20, 70], [188, 70], [56, 128], [160, 50],
+    [110, 22], [36, 22], [180, 122], [8, 122], [90, 60],
+  ]
+  return (
+    <>
+      <rect width="200" height="160" fill="#E8EAE0" />
+      {/* 河流（沿底部走，避开所有坐标点） */}
+      <path
+        d="M-5 152 C 45 144 95 154 145 146 C 175 142 195 145 205 150"
+        fill="none"
+        stroke="#BFE0F0"
+        strokeWidth="13"
+      />
+      {/* 草地 */}
+      {grass.map(([x, y, w, h], i) => (
+        <rect key={`g${i}`} x={x} y={y} width={w} height={h} rx="6" fill="#C9E6C2" stroke="#A9D2A0" strokeWidth="1" />
+      ))}
+      {/* 建筑区：成片小楼群 */}
+      {buildings.map(([x, y], i) => (
+        <rect key={`bd${i}`} x={x} y={y} width="7" height="7" rx="1" fill="#C7CCD3" stroke="#B3B9C1" strokeWidth="0.5" />
+      ))}
+      {/* 不规则路网（白底 + 黄色中线） */}
+      {roads.map((d, i) => (
+        <g key={`r${i}`}>
+          <path d={d} fill="none" stroke="#ffffff" strokeWidth="6" strokeLinecap="round" />
+          <path d={d} fill="none" stroke="#FFD54A" strokeWidth="0.8" opacity="0.7" />
+        </g>
+      ))}
+      {/* 其他店铺点，增加密度 */}
+      {dots.map(([dx, dy], k) => (
+        <circle key={`d${k}`} cx={dx} cy={dy} r="1.5" fill="#AEB4BA" />
+      ))}
+    </>
+  )
+}
+
 const POIS: Record<MapQuery, Poi[]> = {
   pizza: [
     {
+      id: 'pizza_bs',
       name: '达美茵披萨（滨盛路店）',
       addr: '滨盛路201号 · 彩虹城商业广场2层',
       meta: '所在小区：彩虹城 · 营业至凌晨1点',
@@ -25,6 +100,7 @@ const POIS: Record<MapQuery, Poi[]> = {
       color: '#E2574C',
     },
     {
+      id: 'pizza_jn',
       name: '达美茵披萨（江南大道店）',
       addr: '江南大道588号 · 钱江社区底商',
       meta: '所在小区：钱江社区 · 营业至午夜',
@@ -32,22 +108,25 @@ const POIS: Record<MapQuery, Poi[]> = {
       color: '#E2574C',
     },
     {
-      name: '达美茵披萨（云栖路店）',
-      addr: '云栖路12号 · 溪墅社区1层',
-      meta: '所在小区：溪墅社区 · 24小时营业',
-      pos: { x: 150, y: 130 },
-      color: '#C2410C',
-    },
-    {
+      id: 'home',
       name: '达美茵披萨（网商路店）',
       addr: '网商路88号 · 永安社区商业街1层',
       meta: '所在小区：永安社区 · 营业至凌晨2点',
       pos: { x: 100, y: 128 },
       color: '#E2574C',
     },
+    {
+      id: 'pizza_yx',
+      name: '达美乐披萨（云栖路店）',
+      addr: '云栖路12号 · 溪墅社区1层',
+      meta: '所在小区：溪墅社区 · 24小时营业',
+      pos: { x: 150, y: 130 },
+      color: '#C2410C',
+    },
   ],
   community: [
     {
+      id: 'home',
       name: '永安社区',
       addr: '网商路88号 · 共12栋',
       meta: '楼下即达美茵披萨（网商路店）',
@@ -57,23 +136,26 @@ const POIS: Record<MapQuery, Poi[]> = {
   ],
   company: [
     {
+      id: 'binjiang',
       name: '音浪科技（滨江园区）',
       addr: '滨江区滨江大道100号',
-      meta: '距永安社区 2.1km · 园区带围墙与密集绿化',
+      meta: '科技园区 · 距您 83.6km',
       pos: { x: 28, y: 128 },
       color: '#7C3AED',
     },
     {
+      id: 'yunqi',
       name: '音浪科技（云栖园区）',
       addr: '西湖区云栖路9号',
-      meta: '距永安社区 2.0km · 一楼靠窗工位视野最佳',
+      meta: '研发中心 · 距您 101.2km',
       pos: { x: 172, y: 128 },
       color: '#7C3AED',
     },
     {
+      id: 'xixi',
       name: '音浪科技（西溪园区）',
       addr: '西溪湿地北侧天目山路500号',
-      meta: '距永安社区 15km · 客服与运营中心',
+      meta: '企业园区 · 距您 122km',
       pos: { x: 52, y: 42 },
       color: '#7C3AED',
     },
@@ -84,14 +166,14 @@ const POIS: Record<MapQuery, Poi[]> = {
 export default function MapApp() {
   const [kw, setKw] = useState('')
   const [query, setQuery] = useState<MapQuery>('none')
-  const [sel, setSel] = useState(0)
+  const [sel, setSel] = useState('')
   const ui = useUiStore
   const flags = useStoryStore((s) => s.flags)
   const knowsCommunity = flags.includes(F.knowsCommunity)
 
-  // 切换搜索词时，默认选中第一个结果
+  // 切换搜索词时，默认选中第一个结果（按 id 高亮地图）
   useEffect(() => {
-    setSel(0)
+    setSel(POIS[query]?.[0]?.id ?? '')
   }, [query])
 
   const doSearch = () => {
@@ -134,9 +216,9 @@ export default function MapApp() {
       </header>
 
       {/* 地图画布 */}
-      <div className="relative h-56 shrink-0 overflow-hidden border-b border-black/10">
+      <div className="relative h-80 shrink-0 overflow-hidden border-b border-black/10">
         {query === 'none' ? (
-          /* 默认地图：显示玩家定位 */
+          /* 默认地图：显示玩家定位（保持原有简版样式） */
           <svg viewBox="0 0 200 160" className="h-full w-full">
             <rect width="200" height="160" fill="#E8F0E4" />
             {/* 河 */}
@@ -151,53 +233,28 @@ export default function MapApp() {
             <rect x="16" y="88" width="60" height="30" rx="4" fill="#DCE8D4" />
             <rect x="112" y="88" width="72" height="30" rx="4" fill="#DCE8D4" />
             <rect x="16" y="16" width="70" height="34" rx="4" fill="#D7E3EF" />
-            {/* 标记 */}
-            {results.map((p) => (
-              <g key={p.name} transform={`translate(${p.pos!.x - 8} ${p.pos!.y - 8})`}>
-                <path d="M8 0 C13 0 16 3 16 8 C16 13 8 20 8 20 C8 20 0 13 0 8 C0 3 3 0 8 0 Z" fill={p.color} stroke="#fff" strokeWidth="1.5" />
-                <circle cx="8" cy="7.5" r="2.5" fill="#fff" />
-              </g>
-            ))}
-            {knowsCommunity && (
-              <g transform="translate(92 120)">
-                <circle r="6" fill="#10AEFF" stroke="#fff" strokeWidth="2" />
-                <text x="10" y="-2" fontSize="7" fill="#0B7FB0" fontFamily="inherit" fontWeight="bold">
-                  永安社区
-                </text>
-              </g>
-            )}
-            {/* 定位点（玩家自身） */}
+            {/* 定位点（玩家自身，不含任何解谜 POI） */}
             <circle cx="100" cy="70" r="5" fill="#10AEFF" opacity="0.9" />
             <circle cx="100" cy="70" r="9" fill="#10AEFF" opacity="0.25" />
           </svg>
         ) : (
-          /* 跳转后的区域地图：与默认地图同画风，但为另一处布局，不含玩家定位 */
+          /* 跳转后的区域地图：同一张城市底图，但只显示当前搜索词对应的坐标点，且无玩家定位 */
           <svg key={`dest-${query}`} viewBox="0 0 200 160" className="h-full w-full animate-mapJump">
-            <rect width="200" height="160" fill="#E8F0E4" />
-            {/* 另一条河（走向不同，示意远郊） */}
-            <path d="M-10 138 C 40 118 70 150 120 128 S 180 108 210 124" fill="none" stroke="#A8D4F0" strokeWidth="14" />
-            {/* 高速 / 主干道（不同布局） */}
-            <rect x="0" y="40" width="200" height="10" fill="#ffffff" />
-            <rect x="0" y="44" width="200" height="2" fill="#ffd766" />
-            <rect x="86" y="0" width="10" height="160" fill="#ffffff" opacity="0.9" />
-            <rect x="30" y="92" width="130" height="8" fill="#ffffff" opacity="0.8" />
-            {/* 街区（不同位置） */}
-            <rect x="14" y="60" width="64" height="34" rx="4" fill="#DCE8D4" />
-            <rect x="110" y="58" width="80" height="36" rx="4" fill="#DCE8D4" />
-            <rect x="20" y="14" width="60" height="22" rx="4" fill="#D7E3EF" />
-            {/* 目的地标记（无玩家定位点）：选中项高亮，其余淡化 */}
-            {results.map((p, i) => (
-              <g key={p.name} transform={`translate(${p.pos!.x - 8} ${p.pos!.y - 8})`} opacity={i === sel ? 1 : 0.35}>
-                {i === sel && <circle cx="8" cy="8" r="13" fill={p.color} opacity="0.25" />}
-                <path d="M8 0 C13 0 16 3 16 8 C16 13 8 20 8 20 C8 20 0 13 0 8 C0 3 3 0 8 0 Z" fill={p.color} stroke="#fff" strokeWidth={i === sel ? 2 : 1.5} />
-                <circle cx="8" cy="7.5" r="2.5" fill="#fff" />
-              </g>
-            ))}
-            {knowsCommunity && query === 'company' && (
-              <text x="100" y="150" textAnchor="middle" fontSize="6.5" fill="#7a8694" fontFamily="inherit">
-                滨江园区 —— 永安社区 —— 云栖园区：等距分布
-              </text>
-            )}
+            <CityBase />
+            {/* 仅渲染当前搜索词对应的点；选中项高亮，其余淡化 */}
+            {results.map((p) => {
+              const m = MARK[p.id]
+              if (!m) return null
+              const active = p.id === sel
+              const s = active ? 1 : 0.82
+              return (
+                <g key={p.id} transform={`translate(${m.x} ${m.y}) scale(${s})`} opacity={active ? 1 : 0.5}>
+                  {active && <circle cx="0" cy="-12" r="11" fill={p.color} opacity="0.22" />}
+                  <path d="M0 0 C -4 -6 -5.5 -10 -5.5 -13 A5.5 5.5 0 1 1 5.5 -13 C5.5 -10 4 -6 0 0 Z" fill={p.color} stroke="#fff" strokeWidth="1.6" />
+                  <circle cx="0" cy="-13" r="2.2" fill="#fff" />
+                </g>
+              )
+            })}
           </svg>
         )}
         <div className="absolute bottom-2 right-3 flex items-center gap-1 text-[10px] text-ink-2">
@@ -231,12 +288,12 @@ export default function MapApp() {
           </div>
         ) : (
           <div className="p-3">
-            {results.map((p, i) => (
+            {results.map((p) => (
               <div
-                key={p.name}
-                onClick={() => setSel(i)}
+                key={p.id}
+                onClick={() => setSel(p.id)}
                 className={`mb-2.5 cursor-pointer rounded-xl bg-white p-3.5 shadow-sm transition ${
-                  i === sel ? 'ring-2 ring-[#10AEFF]' : 'hover:bg-[#F7FAFD]'
+                  p.id === sel ? 'ring-2 ring-[#10AEFF]' : 'hover:bg-[#F7FAFD]'
                 }`}
               >
                 <p className="flex items-center gap-1.5 text-[15px] font-semibold text-ink-1">
