@@ -77,6 +77,13 @@ export function runEffects(effects: Effect[]) {
           story.addFlags(['gameEnded'])
         }
         break
+      case 'badEnd':
+        if (e.delaySec) {
+          setTimeout(() => useStoryStore.getState().addFlags(['badEnded']), e.delaySec! * 1000)
+        } else {
+          story.addFlags(['badEnded'])
+        }
+        break
     }
   }
   void chat

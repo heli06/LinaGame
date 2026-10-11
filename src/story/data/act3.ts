@@ -38,6 +38,26 @@ const sendCampus: Trigger = {
   ],
 }
 
+/** 发了错误的园区给兔兔：兔兔白跑一趟，导向坏结局 */
+const sendCampusWrong: Trigger = {
+  id: 'act3-sendCampusWrong',
+  on: 'sendMsg',
+  match: (p) => p.conv === 'tutu' && /北山|城西/.test(p.text),
+  when: (flags) => flags.includes(F.tutuVolunteers) && !flags.includes(F.sentCampusToTutu),
+  effects: [
+    {
+      kind: 'push',
+      msgs: [
+        t('收到！我这就出发去你说的那个园区！', 2),
+        t('到了到了，前台说没有叫莉娜的员工啊？', 4),
+        t('等等……我是不是去错地方了？你确定是这里吗[捂脸]', 4),
+        t('跑了一圈都没找着人，我先撤了，今晚怕是赶不上跑团了[叹气]', 4),
+      ],
+    },
+    { kind: 'badEnd', delaySec: 15 },
+  ],
+}
+
 /** 发了别的内容给兔兔：提示还不知道园区 */
 const tutuDontKnow: Trigger = {
   id: 'act3-tutuHint',
@@ -55,4 +75,4 @@ const tutuDontKnow: Trigger = {
   ],
 }
 
-export const act3Triggers: Trigger[] = [sendCampus, tutuDontKnow]
+export const act3Triggers: Trigger[] = [sendCampus, sendCampusWrong, tutuDontKnow]

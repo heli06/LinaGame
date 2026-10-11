@@ -56,6 +56,8 @@ export type Effect =
   | { kind: 'testReset' }
   /** 结局：设置 gameEnded 切换到结局页；delaySec 用于等庆祝消息播完 */
   | { kind: 'end'; delaySec?: number }
+  /** 坏结局：设置 badEnded 切换到坏结局页；delaySec 用于等兔兔回报的对话播完 */
+  | { kind: 'badEnd'; delaySec?: number }
 
 export interface Trigger {
   id: string

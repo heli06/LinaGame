@@ -49,6 +49,7 @@ export const F = {
   linaExplained: 'linaExplained',
   testStarted: 'testStarted',
   gameEnded: 'gameEnded',
+  badEnded: 'badEnded',
 } as const
 
 export const APPS = {

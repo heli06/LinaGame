@@ -36,6 +36,8 @@ interface StoryState {
   addFlags: (fs: string[]) => void
   has: (f: string) => boolean
   markFired: (id: string) => void
+  /** 坏结局回退：清掉 badEnded 并撤销 sendCampusWrong 的 once 标记，回到给兔兔发位置处 */
+  rewindWrongCampus: () => void
   schedule: (msgs: PendingMsg[]) => void
   scheduleSms: (from: string, text: string, delaySec: number) => void
   tick: () => { chat: ChatMsg[]; sms: SmsScheduled[] }
@@ -66,6 +68,12 @@ export const useStoryStore = create<StoryState>()(
       addFlags: (fs) => set((s) => ({ flags: [...new Set([...s.flags, ...fs])] })),
       has: (f) => get().flags.includes(f),
       markFired: (id) => set((s) => ({ fired: [...s.fired, id] })),
+
+      rewindWrongCampus: () =>
+        set((s) => ({
+          flags: s.flags.filter((f) => f !== F.badEnded),
+          fired: s.fired.filter((id) => id !== 'act3-sendCampusWrong'),
+        })),
 
       schedule: (msgs) => {
         const now = Date.now()

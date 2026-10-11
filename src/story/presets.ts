@@ -53,8 +53,9 @@ export function getPresets(conv: string, flags: string[]): Preset[] {
   if (conv === 'tutu') {
     if (has(flags, F.tutuVolunteers) && !has(flags, F.sentCampusToTutu)) {
       return [
-        { text: '兔兔，莉娜在音浪科技的云栖园区上班，麻烦你跑一趟' },
-        { text: '地址发你了：音浪科技（云栖园区），辛苦啦' },
+        { text: '你去音浪的北山园区看看？' },
+        { text: '你去音浪的城西园区看看？' },
+        { text: '你去音浪的云栖园区看看？' },
       ]
     }
     if (has(flags, F.tutuAtGate) && has(flags, F.loggedIn) && !has(flags, F.visitorSent)) {
