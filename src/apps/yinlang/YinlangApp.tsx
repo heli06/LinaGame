@@ -17,7 +17,7 @@ import { useStoryStore } from '../../stores/storyStore'
 import { dispatch } from '../../story/engine'
 import { F } from '../../story/flags'
 import { CHAR } from '../../story/characters'
-import { ShakeAd } from '../../assets/svg/ad'
+import { ShakeAd, TaobaoAd } from '../../assets/svg/ad'
 
 /** 三档账号皮肤：普通(暗紫) → VIP(宝蓝) → SVIP(黑金流光)，等级越高越华丽 */
 const SKINS = {
@@ -101,9 +101,12 @@ function Head({ title, back }: { title: string; back: () => void }) {
   )
 }
 
-/** 开屏摇一摇广告：每次进入音浪APP先出现，倒计时结束或点"跳过"后才进入APP */
+/** 开屏广告：每次进入音浪APP先出现，倒计时结束或点"跳过"后才进入APP。
+ *  跳过按钮故意做得极小、几乎看不清、难以点中；点到广告则自动跳转淘了个宝。 */
 function SplashAd({ onDone }: { onDone: () => void }) {
-  const [count, setCount] = useState(4)
+  const [count, setCount] = useState(5)
+  const openApp = usePhoneStore((s) => s.openApp)
+  const toTaobao = () => openApp('taobao')
   useEffect(() => {
     if (count <= 0) {
       onDone()
@@ -113,16 +116,25 @@ function SplashAd({ onDone }: { onDone: () => void }) {
     return () => clearTimeout(id)
   }, [count, onDone])
   return (
-    <div className="relative flex h-full w-full flex-col items-center justify-center bg-gradient-to-b from-[#0b0b0b] to-black">
-      <ShakeAd width={330} height={200} />
-      <p className="mt-8 text-[14px] font-semibold text-white/80">摇一摇 · 天天领现金红包</p>
+    <div
+      onClick={toTaobao}
+      className="relative flex h-full w-full cursor-pointer flex-col items-center justify-center bg-gradient-to-b from-[#0b0b0b] to-black"
+    >
+      <TaobaoAd width={330} height={200} />
+      <p className="mt-8 text-[14px] font-semibold text-white/80">双11提前购 · 全场5折起</p>
+      <p className="mt-3 text-[12px] text-white/70">广告 {count} 秒后进入音浪</p>
+      {/* 几乎看不见、极难点中的"跳过" */}
       <button
-        onClick={onDone}
-        className="absolute right-3 top-3 rounded bg-black/40 px-2.5 py-1 text-[11px] text-white/70"
+        onClick={(e) => {
+          e.stopPropagation()
+          onDone()
+        }}
+        className="absolute right-1.5 top-1.5 select-none rounded bg-black/30 px-1 py-0.5 text-[7px] leading-none text-white/45"
+        aria-label="跳过"
       >
-        跳过 {count}s
+        跳过
       </button>
-      <p className="absolute inset-x-0 bottom-6 text-center text-[10px] text-white/25">广告 · 摇一摇即得</p>
+      <p className="absolute inset-x-0 bottom-6 text-center text-[10px] text-white/25">广告 · 淘了个宝</p>
     </div>
   )
 }
