@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { ChevronLeft, Search, Navigation, MapPin, Building2, Store } from 'lucide-react'
 import { useUiStore } from '../../stores/uiStore'
 import { useStoryStore } from '../../stores/storyStore'
@@ -84,9 +84,15 @@ const POIS: Record<MapQuery, Poi[]> = {
 export default function MapApp() {
   const [kw, setKw] = useState('')
   const [query, setQuery] = useState<MapQuery>('none')
+  const [sel, setSel] = useState(0)
   const ui = useUiStore
   const flags = useStoryStore((s) => s.flags)
   const knowsCommunity = flags.includes(F.knowsCommunity)
+
+  // 切换搜索词时，默认选中第一个结果
+  useEffect(() => {
+    setSel(0)
+  }, [query])
 
   const doSearch = () => {
     const q = classifyMapQuery(kw)
@@ -179,10 +185,11 @@ export default function MapApp() {
             <rect x="14" y="60" width="64" height="34" rx="4" fill="#DCE8D4" />
             <rect x="110" y="58" width="80" height="36" rx="4" fill="#DCE8D4" />
             <rect x="20" y="14" width="60" height="22" rx="4" fill="#D7E3EF" />
-            {/* 目的地标记（无玩家定位点） */}
-            {results.map((p) => (
-              <g key={p.name} transform={`translate(${p.pos!.x - 8} ${p.pos!.y - 8})`}>
-                <path d="M8 0 C13 0 16 3 16 8 C16 13 8 20 8 20 C8 20 0 13 0 8 C0 3 3 0 8 0 Z" fill={p.color} stroke="#fff" strokeWidth="1.5" />
+            {/* 目的地标记（无玩家定位点）：选中项高亮，其余淡化 */}
+            {results.map((p, i) => (
+              <g key={p.name} transform={`translate(${p.pos!.x - 8} ${p.pos!.y - 8})`} opacity={i === sel ? 1 : 0.35}>
+                {i === sel && <circle cx="8" cy="8" r="13" fill={p.color} opacity="0.25" />}
+                <path d="M8 0 C13 0 16 3 16 8 C16 13 8 20 8 20 C8 20 0 13 0 8 C0 3 3 0 8 0 Z" fill={p.color} stroke="#fff" strokeWidth={i === sel ? 2 : 1.5} />
                 <circle cx="8" cy="7.5" r="2.5" fill="#fff" />
               </g>
             ))}
@@ -224,8 +231,14 @@ export default function MapApp() {
           </div>
         ) : (
           <div className="p-3">
-            {results.map((p) => (
-              <div key={p.name} className="mb-2.5 rounded-xl bg-white p-3.5 shadow-sm">
+            {results.map((p, i) => (
+              <div
+                key={p.name}
+                onClick={() => setSel(i)}
+                className={`mb-2.5 cursor-pointer rounded-xl bg-white p-3.5 shadow-sm transition ${
+                  i === sel ? 'ring-2 ring-[#10AEFF]' : 'hover:bg-[#F7FAFD]'
+                }`}
+              >
                 <p className="flex items-center gap-1.5 text-[15px] font-semibold text-ink-1">
                   {query === 'company' ? (
                     <Building2 size={15} className="text-[#7C3AED]" />
