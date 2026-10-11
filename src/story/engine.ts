@@ -84,6 +84,11 @@ export function runEffects(effects: Effect[]) {
           story.addFlags(['badEnded'])
         }
         break
+      case 'markWrong':
+        useStoryStore.getState().markWrongRewind(
+          useChatStore.getState().msgs.filter((m) => m.conv === 'tutu').length,
+        )
+        break
     }
   }
   void chat

@@ -29,6 +29,8 @@ interface StoryState {
   queue: ScheduledMsg[]
   smsQueue: SmsScheduled[]
   fired: string[]
+  /** 坏结局回退点：错误选项触发时 tutu 会话已有的消息数 */
+  wrongRewindIndex: number | null
   clockSec: number
   testRound: number
   start: () => void
@@ -38,6 +40,8 @@ interface StoryState {
   markFired: (id: string) => void
   /** 坏结局回退：清掉 badEnded 并撤销 sendCampusWrong 的 once 标记，回到给兔兔发位置处 */
   rewindWrongCampus: () => void
+  /** 记录错误选项触发时 tutu 会话已有消息数（含玩家刚发的错误消息） */
+  markWrongRewind: (n: number) => void
   schedule: (msgs: PendingMsg[]) => void
   scheduleSms: (from: string, text: string, delaySec: number) => void
   tick: () => { chat: ChatMsg[]; sms: SmsScheduled[] }
@@ -60,6 +64,7 @@ export const useStoryStore = create<StoryState>()(
       queue: [],
       smsQueue: [],
       fired: [],
+      wrongRewindIndex: null,
       clockSec: CLOCK_START,
       testRound: 0,
 
@@ -69,11 +74,18 @@ export const useStoryStore = create<StoryState>()(
       has: (f) => get().flags.includes(f),
       markFired: (id) => set((s) => ({ fired: [...s.fired, id] })),
 
-      rewindWrongCampus: () =>
-        set((s) => ({
+      markWrongRewind: (n) => set({ wrongRewindIndex: n }),
+
+      rewindWrongCampus: () => {
+        const s = get()
+        set({
           flags: s.flags.filter((f) => f !== F.badEnded),
           fired: s.fired.filter((id) => id !== 'act3-sendCampusWrong'),
-        })),
+          wrongRewindIndex: null,
+          // 清掉尚未送达的兔兔失败回复（仍在队列中）；已送达的聊天记录在 BadEndPage 中按 wrongRewindIndex 删除
+          queue: s.queue.filter((m) => m.conv !== 'tutu'),
+        })
+      },
 
       schedule: (msgs) => {
         const now = Date.now()

@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
 import { RotateCcw } from 'lucide-react'
 import { useStoryStore } from '../stores/storyStore'
+import { useChatStore } from '../stores/chatStore'
+import { usePhoneStore } from '../stores/phoneStore'
 import { useUiStore } from '../stores/uiStore'
 
 const LINES = [
@@ -23,8 +25,16 @@ export default function BadEndPage() {
   const done = shown >= LINES.length
 
   const retry = () => {
+    // 回退前删掉这次错误选项产生的聊天记录（玩家发的错误园区消息 + 兔兔失败回复）
+    const story = useStoryStore.getState()
+    const chat = useChatStore.getState()
+    const tutuMsgs = chat.msgs.filter((m) => m.conv === 'tutu')
+    // wrongRewindIndex 包含玩家刚发的错误消息，故需 -1 才能让玩家消息也一并删除
+    const keep = Math.max(0, (story.wrongRewindIndex ?? tutuMsgs.length) - 1)
+    chat.removeMsgs(tutuMsgs.slice(keep).map((m) => m.id))
     rewind()
-    useUiStore.getState().set({ currentApp: 'wechat', wechatView: 'chat', wechatConv: 'tutu' })
+    usePhoneStore.getState().openApp('wechat')
+    useUiStore.getState().set({ wechatView: 'chat', wechatConv: 'tutu' })
   }
 
   return (

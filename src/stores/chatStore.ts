@@ -12,6 +12,8 @@ interface ChatState {
   /** 玩家发送消息 */
   send: (conv: string, text: string, at?: boolean) => void
   sendSystem: (conv: string, text: string) => void
+  /** 按 id 删除消息（用于坏结局回退时清掉错误选项的对话） */
+  removeMsgs: (ids: string[]) => void
 }
 
 export const normalize = (s: string) =>
@@ -32,6 +34,11 @@ export const useChatStore = create<ChatState>()(
       sendSystem: (conv, text) => {
         const time = fmtClock(useStoryStore.getState().clockSec)
         set((s) => ({ msgs: [...s.msgs, { id: uid(), conv, from: 'system', type: 'system', text, time }] }))
+      },
+      removeMsgs: (ids) => {
+        if (!ids.length) return
+        const drop = new Set(ids)
+        set((s) => ({ msgs: s.msgs.filter((m) => !drop.has(m.id)) }))
       },
     }),
     {

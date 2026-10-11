@@ -45,6 +45,7 @@ const sendCampusWrong: Trigger = {
   match: (p) => p.conv === 'tutu' && /北山|城西/.test(p.text),
   when: (flags) => flags.includes(F.tutuVolunteers) && !flags.includes(F.sentCampusToTutu),
   effects: [
+    { kind: 'markWrong' },
     {
       kind: 'push',
       msgs: [

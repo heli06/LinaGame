@@ -58,6 +58,8 @@ export type Effect =
   | { kind: 'end'; delaySec?: number }
   /** 坏结局：设置 badEnded 切换到坏结局页；delaySec 用于等兔兔回报的对话播完 */
   | { kind: 'badEnd'; delaySec?: number }
+  /** 记录错误选项时 tutu 会话已有的消息数，供回退时截断清理 */
+  | { kind: 'markWrong' }
 
 export interface Trigger {
   id: string
