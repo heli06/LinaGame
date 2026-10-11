@@ -35,19 +35,17 @@ export function checkBadge(input: string) {
 
 /**
  * 密码：无理数文章 + 昵称"孤独的根号十三"
- * √13 ≈ 3.605551275463989，账号"音浪"缩写 Yl（大写Y小写l）
- * 宽松接受 3.6 开头的任意精度展开 + Yl
+ * √13 ≈ 3.605551 → 数字部分取 7 位 3605551，账号"音浪"缩写 Yl（大写Y小写l）
+ * 莉娜群聊补充："数字长度七八位就够了，再长也记不住"
  */
-export const IRRATIONAL_VALUE = '3.605551275463989'
+export const LINA_PASSWORD = '3605551Yl'
 
 export function checkPassword(input: string) {
-  const n = normalize(input)
-  if (!n.endsWith('yl')) return false
-  const num = n.slice(0, -2)
-  if (!/^3\.6\d*$/.test(num)) return false
-  // 至少要写到 3.605 以上，防止只猜 3.6 蒙对
-  return num.length >= 5
+  return normalize(input) === '3605551yl'
 }
+
+/** 兔兔手机号（访客申请表单必须填写她的号码；可在"电话"APP 通讯录查看） */
+export const TUTU_PHONE = '1873625049'
 
 /** 群里给兔兔发公司地址：需要包含"云栖" */
 export function checkCampusAnswer(input: string) {

@@ -4,30 +4,17 @@ import type { PendingMsg, Trigger } from '../types'
 const t = (text: string, delay: number): PendingMsg => ({ conv: 'tutu', from: 'tutu', text, delay })
 const g = (from: string, text: string, delay: number): PendingMsg => ({ conv: 'group', from, text, delay })
 
-/** 员工通道登录成功（工号+密码谜题通过） */
-const loginOfficial: Trigger = {
-  id: 'act4-login',
-  on: 'loginOfficial',
-  effects: [
-    { kind: 'flags', set: [F.loggedIn] },
-    {
-      kind: 'push',
-      msgs: [t('太强了吧！等你帮我生成访客申请~', 4)],
-    },
-  ],
-}
-
 /** 玩家把访客申请发给兔兔（预设发送） */
 const visitorApply: Trigger = {
   id: 'act4-visitorApply',
   on: 'visitorApply',
-  when: (flags) => flags.includes(F.loggedIn) && flags.includes(F.tutuAtGate),
+  when: (flags) => flags.includes(F.loggedIn) && flags.includes(F.tutuAtGate) && !flags.includes(F.visitorSent),
   effects: [
     { kind: 'flags', set: [F.visitorSent] },
     {
       kind: 'push',
       msgs: [
-        t('好嘞，凭证收到了，我进来了！', 4),
+        t('收到访客短信了！我进去了啊！', 3),
         t('园区好大……我在一楼挨个工位找', 20),
         t('等等，靠窗那个工位，桌上有一整排骰子，肯定是她！', 8),
       ],
@@ -49,6 +36,19 @@ const visitorApply: Trigger = {
       ],
     },
     { kind: 'flags', set: [F.tutuFound, F.complaintPlanned] },
+  ],
+}
+
+/** 访客表单填写有误（手机号不是兔兔的等），兔兔发消息催促 */
+const visitorWrong: Trigger = {
+  id: 'act4-visitorWrong',
+  on: 'visitorWrong',
+  when: (flags) => flags.includes(F.tutuAtGate) && !flags.includes(F.visitorSent),
+  effects: [
+    {
+      kind: 'push',
+      msgs: [t('访客申请搞定了吗？可别填错我的手机号呀', 3)],
+    },
   ],
 }
 
@@ -76,4 +76,4 @@ const mediaInterview: Trigger = {
   effects: [{ kind: 'flags', set: [F.badgeLeft, F.readInterview] }],
 }
 
-export const act4Triggers: Trigger[] = [loginOfficial, visitorApply, readInterview, readIrrational, mediaInterview]
+export const act4Triggers: Trigger[] = [visitorApply, visitorWrong, readInterview, readIrrational, mediaInterview]

@@ -84,6 +84,9 @@ function ChatTab() {
   const all = useChatStore((s) => s.msgs)
   const unread = usePhoneStore((s) => s.unread)
   const clearUnread = usePhoneStore((s) => s.clearUnread)
+  // 生活号会话在兔兔发来链接（officialLinked）后才出现在列表里
+  const officialLinked = useStoryStore((s) => s.flags.includes('officialLinked'))
+  const convs = CHAT_ORDER.filter((c) => c !== 'official' || officialLinked)
 
   const lastOf = (conv: string) => {
     const list = all.filter((m) => m.conv === conv)
@@ -109,7 +112,7 @@ function ChatTab() {
           搜索聊天记录
         </button>
       </div>
-      {CHAT_ORDER.map((conv) => {
+      {convs.map((conv) => {
         const last = lastOf(conv)
         const n = unread[conv] ?? 0
         const pinned = conv === 'group'
@@ -117,6 +120,11 @@ function ChatTab() {
           <button
             key={conv}
             onClick={() => {
+              // 生活号不是聊天会话：点击直接进入生活号页面
+              if (conv === 'official') {
+                ui.getState().set({ wechatView: 'official' })
+                return
+              }
               clearUnread(conv)
               ui.getState().set({ wechatView: 'chat', wechatConv: conv })
               dispatch({ type: 'openConv', payload: { conv } })
@@ -175,6 +183,8 @@ function ContactsTab() {
 
 function DiscoverTab() {
   const ui = useUiStore
+  // 生活号入口同样在兔兔发来链接后才出现，避免过早剧透
+  const officialLinked = useStoryStore((s) => s.flags.includes('officialLinked'))
   return (
     <div className="h-full bg-white">
       <button
@@ -189,15 +199,17 @@ function DiscoverTab() {
         </span>
         <span className="flex-1 text-[15px] text-ink-1">朋友圈</span>
       </button>
-      <button
-        onClick={() => ui.getState().set({ wechatView: 'official' })}
-        className="flex w-full items-center gap-3 border-b border-black/5 px-4 py-3.5 text-left active:bg-black/5"
-      >
-        <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#3370FF]/15 text-[#3370FF]">
-          <MessageCircle size={18} />
-        </span>
-        <span className="flex-1 text-[15px] text-ink-1">订阅号 · 音浪科技生活号</span>
-      </button>
+      {officialLinked && (
+        <button
+          onClick={() => ui.getState().set({ wechatView: 'official' })}
+          className="flex w-full items-center gap-3 border-b border-black/5 px-4 py-3.5 text-left active:bg-black/5"
+        >
+          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#3370FF]/15 text-[#3370FF]">
+            <MessageCircle size={18} />
+          </span>
+          <span className="flex-1 text-[15px] text-ink-1">订阅号 · 音浪科技生活号</span>
+        </button>
+      )}
     </div>
   )
 }

@@ -16,6 +16,7 @@ export const INITIAL_MSGS: ChatMsg[] = [
   { id: id(), conv: 'group', from: 'awei', type: 'link', text: '', link: { title: '用无理数做密码，安全又浪漫', desc: '极客安全观察', target: 'article:irrational' }, time: '周三 21:10' },
   { id: id(), conv: 'group', from: 'lina', type: 'text', text: '这个密码方案我早就用上了。我的规则：无理数小数位+平台名缩写（首字母大写，第二个小写），比如知乎就加上 Zh', time: '周三 21:12' },
   { id: id(), conv: 'group', from: 'mianmian', type: 'text', text: '不愧是根号十三女士，密码都这么浪漫', time: '周三 21:13' },
+  { id: id(), conv: 'group', from: 'lina', type: 'text', text: '补充一句：数字部分长度七八位就够了，再长也记不住', time: '周三 21:14' },
   { id: id(), conv: 'group', from: 'lina', type: 'text', text: '最近在做一个看激励视频领积分的活动，还负责BUG反馈通道，欢迎大家来提BUG（认真）', time: '周四 20:44' },
   { id: id(), conv: 'group', from: 'laok', type: 'text', text: '提BUG有奖吗', time: '周四 20:45' },
   { id: id(), conv: 'group', from: 'lina', type: 'text', text: '有的，精神奖励[微笑]', time: '周四 20:46' },

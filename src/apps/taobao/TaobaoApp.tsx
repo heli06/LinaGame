@@ -6,6 +6,7 @@ import { usePhoneStore } from '../../stores/phoneStore'
 import { useChatStore } from '../../stores/chatStore'
 import { dispatch } from '../../story/engine'
 import { OLD_ADDRESS } from '../../story/answers'
+import { CHAR } from '../../story/characters'
 import type { Order } from '../../stores/profileStore'
 
 /** 淘了个宝闪购：奶茶下单 → 骑手上门探望 */
@@ -218,7 +219,7 @@ function NewAddress() {
             placeholder="楼栋 / 单元 / 房号，如：7栋2单元1304"
             className="mb-3 h-11 w-full border-b border-black/10 pb-2 text-[15px] text-ink-1 placeholder:text-ink-3"
           />
-          <p className="text-[11px] leading-4 text-ink-3">收货人：莉娜 · 电话：138****8842（代她收货）</p>
+          <p className="text-[11px] leading-4 text-ink-3">收货人：莉娜 · 电话：{CHAR.lina.phone}</p>
         </div>
         <button
           onClick={save}

@@ -62,7 +62,7 @@ export default function ContactProfile() {
             }}
             className="flex w-full items-center justify-center gap-2 bg-white py-3.5 text-[15px] text-wechat-green active:bg-black/5"
           >
-            <Phone size={16} /> {id === 'lina' ? '音视频通话' : '发消息'}
+            <Phone size={16} />音视频通话
           </button>
         </div>
       )}

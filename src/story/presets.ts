@@ -58,14 +58,6 @@ export function getPresets(conv: string, flags: string[]): Preset[] {
         { text: '你去音浪的云栖园区看看？' },
       ]
     }
-    if (has(flags, F.tutuAtGate) && has(flags, F.loggedIn) && !has(flags, F.visitorSent)) {
-      return [
-        {
-          text: '访客申请给你发过去了，你收一下，快进去找她！',
-          action: { type: 'visitorApply' },
-        },
-      ]
-    }
     return []
   }
 

@@ -12,17 +12,19 @@ export interface Character {
   abbr: string
   /** 朋友圈可见 */
   hasMoments?: boolean
+  /** 10 位虚拟手机号（避免与现实 11 位手机号撞号） */
+  phone?: string
 }
 
 export const CHAR: Record<string, Character> = {
-  me: { id: 'me', name: '许温泽', nickname: '许温泽', color: '#5B8FF9', abbr: '许' },
-  lina: { id: 'lina', name: '莉娜', nickname: '孤独的根号十三', color: '#7C3AED', abbr: '莉', hasMoments: true },
-  tutu: { id: 'tutu', name: '兔兔', nickname: '兔兔', color: '#F59E0B', abbr: '兔', hasMoments: true },
-  awei: { id: 'awei', name: '阿伟', nickname: '阿伟不加班', color: '#10AEFF', abbr: '伟' },
-  mianmian: { id: 'mianmian', name: '面面', nickname: '面面俱到', color: '#EC4899', abbr: '面' },
-  laok: { id: 'laok', name: '老K', nickname: '老K', color: '#22C55E', abbr: 'K' },
-  rider: { id: 'rider', name: '骑手小王', nickname: '骑手小王', color: '#FF7043', abbr: '骑' },
-  ylservice: { id: 'ylservice', name: '音浪专属客服', nickname: '音浪专属客服', color: '#C9962E', abbr: '客' },
+  me: { id: 'me', name: '许温泽', nickname: '许温泽', color: '#5B8FF9', abbr: '许', phone: '1392847105' },
+  lina: { id: 'lina', name: '莉娜', nickname: '孤独的根号十三', color: '#7C3AED', abbr: '莉', hasMoments: true, phone: '1564820391' },
+  tutu: { id: 'tutu', name: '兔兔', nickname: '兔兔', color: '#F59E0B', abbr: '兔', hasMoments: true, phone: '1873625049' },
+  awei: { id: 'awei', name: '阿伟', nickname: '阿伟不加班', color: '#10AEFF', abbr: '伟', phone: '1339704612' },
+  mianmian: { id: 'mianmian', name: '面面', nickname: '面面俱到', color: '#EC4899', abbr: '面', phone: '1592604738' },
+  laok: { id: 'laok', name: '老K', nickname: '老K', color: '#22C55E', abbr: 'K', phone: '1764052938' },
+  rider: { id: 'rider', name: '骑手小王', nickname: '骑手小王', color: '#FF7043', abbr: '骑', phone: '1528390647' },
+  ylservice: { id: 'ylservice', name: '音浪专属客服', nickname: '音浪专属客服', color: '#C9962E', abbr: '客', phone: '1983746205' },
   official: { id: 'official', name: '音浪科技生活号', nickname: '音浪科技生活号', color: '#3370FF', abbr: '音' },
   10086: { id: '10086', name: '10086', nickname: '10086', color: '#4CAF50', abbr: 'M' },
   system: { id: 'system', name: '系统', nickname: '系统', color: '#888888', abbr: '' },
@@ -44,7 +46,7 @@ export const CONV_DESC: Record<string, string> = {
   lina: '孤独的根号十三',
   tutu: '兔兔',
   official: '服务号',
-  rider: '17xxx-尾号8842',
+  rider: '1528390647',
   ylservice: '音浪APP',
   10086: '官方',
 }
