@@ -74,24 +74,3 @@ export function chatSearchHit(keyword: string) {
     points: n.includes('积分') || n.includes('bug') || n.includes('反馈') || n.includes('激励'),
   }
 }
-
-/** 三轮测试问答场景 */
-export interface TestRound {
-  scenario: string
-  correct: 'big' | 'small'
-}
-
-export const TEST_ROUNDS: TestRound[] = [
-  {
-    scenario: '第一位：北京用户，普通账户，打开了开屏广告——按钮是大是小？',
-    correct: 'big',
-  },
-  {
-    scenario: '第二位：杭州用户，但是SVIP账户——开屏广告按钮呢？',
-    correct: 'big',
-  },
-  {
-    scenario: '最后一位：杭州用户，普通账户。按钮是大是小？',
-    correct: 'small',
-  },
-]

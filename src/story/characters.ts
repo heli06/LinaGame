@@ -14,10 +14,12 @@ export interface Character {
   hasMoments?: boolean
   /** 10 位虚拟手机号（避免与现实 11 位手机号撞号） */
   phone?: string
+  /** 微鸟号（微信 ID），玩家自己的为 dm_xu */
+  wechatId?: string
 }
 
 export const CHAR: Record<string, Character> = {
-  me: { id: 'me', name: '许温泽', nickname: '许温泽', color: '#5B8FF9', abbr: '许', phone: '1392847105' },
+  me: { id: 'me', name: '许温泽', nickname: '许温泽', color: '#5B8FF9', abbr: '许', phone: '1392847105', wechatId: 'dm_xu' },
   lina: { id: 'lina', name: '莉娜', nickname: '孤独的根号十三', color: '#7C3AED', abbr: '莉', hasMoments: true, phone: '1564820391' },
   tutu: { id: 'tutu', name: '兔兔', nickname: '兔兔', color: '#F59E0B', abbr: '兔', hasMoments: true, phone: '1873625049' },
   awei: { id: 'awei', name: '阿伟', nickname: '阿伟不加班', color: '#10AEFF', abbr: '伟', phone: '1339704612' },

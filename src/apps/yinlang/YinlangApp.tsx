@@ -107,6 +107,7 @@ function SplashAd({ onDone }: { onDone: () => void }) {
   const [count, setCount] = useState(5)
   const openApp = usePhoneStore((s) => s.openApp)
   const toTaobao = () => openApp('taobao')
+  const big = useStoryStore((s) => s.flags.includes(F.skipBig))
   useEffect(() => {
     if (count <= 0) {
       onDone()
@@ -123,17 +124,30 @@ function SplashAd({ onDone }: { onDone: () => void }) {
       <TaobaoAd width={330} height={200} />
       <p className="mt-8 text-[14px] font-semibold text-white/80">双11提前购 · 全场5折起</p>
       <p className="mt-3 text-[12px] text-white/70">广告 {count} 秒后进入音浪</p>
-      {/* 几乎看不见、极难点中的"跳过" */}
-      <button
-        onClick={(e) => {
-          e.stopPropagation()
-          onDone()
-        }}
-        className="absolute right-1.5 top-1.5 select-none rounded bg-black/30 px-1 py-0.5 text-[7px] leading-none text-white/45"
-        aria-label="跳过"
-      >
-        跳过
-      </button>
+      {/* 跳过按钮尺寸由 skipBig 控制：测试中莉娜会切换配置 */}
+      {big ? (
+        <button
+          onClick={(e) => {
+            e.stopPropagation()
+            onDone()
+          }}
+          className="absolute right-3 top-3 rounded bg-white/90 px-3 py-1.5 text-[13px] font-semibold text-black shadow"
+          aria-label="跳过"
+        >
+          跳过
+        </button>
+      ) : (
+        <button
+          onClick={(e) => {
+            e.stopPropagation()
+            onDone()
+          }}
+          className="absolute right-1.5 top-1.5 select-none rounded bg-black/30 px-1 py-0.5 text-[7px] leading-none text-white/45"
+          aria-label="跳过"
+        >
+          跳过
+        </button>
+      )}
       <p className="absolute inset-x-0 bottom-6 text-center text-[10px] text-white/25">广告 · 淘了个宝</p>
     </div>
   )
@@ -454,22 +468,37 @@ function ServiceView() {
   /** 像微信预设选项一样，点一下把玩家自己的联系方式带入输入框 */
   const autoFill = () => {
     setPhone(CHAR.me.phone ?? '')
-    setWx(CHAR.me.nickname ?? '')
+    setWx(CHAR.me.wechatId ?? '')
   }
 
   const giveContact = () => {
+    const p = phone.trim()
+    const w = wx.trim()
     // 手机号或微鸟号只需填写其一即可
-    if (phone.trim().length < 5 && wx.trim().length < 2) {
+    if (p.length < 5 && w.length < 2) {
       showToast('请至少填写手机号或微鸟号之一')
       return
     }
-    useProfileStore.getState().setContact(phone.trim(), wx.trim())
+    // 校验：填了的字段必须和本人真实联系方式一致，否则技术人员联系不上
+    const phoneOk = p.length === 0 || p === (CHAR.me.phone ?? '')
+    const wxOk = w.length === 0 || w === (CHAR.me.wechatId ?? '')
+    if (!phoneOk || !wxOk) {
+      // 输错 → 客服请求重新确认，不清空 given 标志，重新出填写框
+      useProfileStore.getState().pushFeedback(
+        'bot',
+        '我们技术人员联系不上您，麻烦您再确认下联系方式呢',
+      )
+      setPhone('')
+      setWx('')
+      return
+    }
+    useProfileStore.getState().setContact(p, w)
     const parts = [
-      phone.trim() && `手机号：${phone.trim()}`,
-      wx.trim() && `微鸟号：${wx.trim()}`,
+      p && `手机号：${p}`,
+      w && `微鸟号：${w}`,
     ].filter(Boolean)
     useProfileStore.getState().pushFeedback('me', parts.join('  '))
-    dispatch({ type: 'contactSubmit', payload: { phone, wx } })
+    dispatch({ type: 'contactSubmit', payload: { phone: p, wx: w } })
   }
 
   return (

@@ -96,13 +96,6 @@ const contactSubmit: Trigger = {
     {
       kind: 'push',
       msgs: [
-        {
-          conv: 'lina',
-          from: 'lina',
-          type: 'text',
-          text: '您好尊敬的用户，这里是音浪科技专属客服，工号1037258为您服务，您反馈的问题我们已收到……',
-          delay: 50,
-        },
         { conv: 'lina', from: 'lina', type: 'text', text: '等等。', delay: 6 },
         { conv: 'lina', from: 'lina', type: 'text', text: '卧槽怎么是你？？？', delay: 4 },
         { conv: 'lina', from: 'lina', type: 'text', text: '许温泽？！！你投诉我？？？！', delay: 4 },

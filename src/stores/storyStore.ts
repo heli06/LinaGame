@@ -33,17 +33,20 @@ interface StoryState {
   wrongRewindIndex: number | null
   clockSec: number
   testRound: number
+  /** 测试坏结局回退点：测试开始时莉娜会话已有的消息数 */
+  testRewindIndex: number | null
   start: () => void
   restart: () => void
   addFlags: (fs: string[]) => void
   has: (f: string) => boolean
+  removeFlags: (fs: string[]) => void
   markFired: (id: string) => void
   /** 坏结局回退：清掉 badEnded 并撤销 sendCampusWrong 的 once 标记，回到给兔兔发位置处 */
   rewindWrongCampus: () => void
   /** 记录错误选项触发时 tutu 会话已有消息数（含玩家刚发的错误消息） */
   markWrongRewind: (n: number) => void
   schedule: (msgs: PendingMsg[]) => void
-  scheduleSms: (from: string, text: string, delaySec: number) => void
+  scheduleSms: (from: string, text: string, delaySec: number, flag?: string) => void
   tick: () => { chat: ChatMsg[]; sms: SmsScheduled[] }
   setTestRound: (n: number) => void
 }
@@ -67,11 +70,13 @@ export const useStoryStore = create<StoryState>()(
       wrongRewindIndex: null,
       clockSec: CLOCK_START,
       testRound: 0,
+      testRewindIndex: null,
 
       start: () => set({ started: true, flags: [...get().flags, F.gameStarted] }),
       restart: () => hardRestart(),
       addFlags: (fs) => set((s) => ({ flags: [...new Set([...s.flags, ...fs])] })),
       has: (f) => get().flags.includes(f),
+      removeFlags: (fs) => set((s) => ({ flags: s.flags.filter((f) => !fs.includes(f)) })),
       markFired: (id) => set((s) => ({ fired: [...s.fired, id] })),
 
       markWrongRewind: (n) => set({ wrongRewindIndex: n }),
@@ -147,6 +152,7 @@ export const useStoryStore = create<StoryState>()(
         fired: s.fired,
         clockSec: s.clockSec,
         testRound: s.testRound,
+        testRewindIndex: s.testRewindIndex,
       }),
     },
   ),

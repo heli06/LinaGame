@@ -7,8 +7,6 @@ import { usePhoneStore } from '../../stores/phoneStore'
 import { senderName } from '../../story/characters'
 import { dispatch, playerSend } from '../../story/engine'
 import { getPresets } from '../../story/presets'
-import { F } from '../../story/flags'
-import { TEST_ROUNDS } from '../../story/answers'
 import Avatar from '../../components/Avatar'
 import { getMedia } from '../../assets/media'
 import type { ChatMsg } from '../../story/types'
@@ -29,7 +27,7 @@ export default function ChatRoom() {
   const locatedRef = useRef(false)
 
   const msgs = useMemo(() => allMsgs.filter((m) => m.conv === conv), [allMsgs, conv])
-  const presets = useMemo(() => getPresets(conv, flags), [conv, flags])
+  const presets = useMemo(() => getPresets(conv, flags, testRound), [conv, flags, testRound])
 
   // 进入新会话时，重置"已定位"标记
   useEffect(() => {
@@ -72,14 +70,6 @@ export default function ChatRoom() {
   )
   const typing = !!typingMsg
 
-  const last = msgs[msgs.length - 1]
-  const testActive =
-    conv === 'group' &&
-    flags.includes(F.testStarted) &&
-    testRound < TEST_ROUNDS.length &&
-    last?.from === 'lina' &&
-    last.text?.includes('按钮')
-
   const send = () => {
     const text = input.trim()
     if (!text) return
@@ -115,7 +105,6 @@ export default function ChatRoom() {
           <MsgRow key={m.id} msg={m} conv={conv} highlight={highlight === m.id} />
         ))}
         {typing && <TypingBubble from={typingMsg!.from} conv={conv} />}
-        {testActive && <TestPanel round={testRound} />}
         <div ref={bottomRef} />
       </div>
 
@@ -260,30 +249,6 @@ function TypingBubble({ from, conv }: { from: string; conv: string }) {
           ))}
         </div>
       </div>
-    </div>
-  )
-}
-
-/** 三轮测试问答面板 */
-function TestPanel({ round }: { round: number }) {
-  const answer = (value: 'big' | 'small') => {
-    playerSend('group', value === 'big' ? '是大按钮！' : '是小按钮！')
-    dispatch({ type: 'answerTest', payload: { round, value } })
-  }
-  return (
-    <div className="my-2 flex gap-2 rounded-xl bg-white/70 p-2">
-      <button
-        onClick={() => answer('big')}
-        className="flex-1 rounded-lg bg-wechat-green py-2.5 text-[14px] font-medium text-white transition active:scale-95"
-      >
-        现在是大按钮
-      </button>
-      <button
-        onClick={() => answer('small')}
-        className="flex-1 rounded-lg bg-ink-3 py-2.5 text-[14px] font-medium text-white transition active:scale-95"
-      >
-        现在是小按钮
-      </button>
     </div>
   )
 }

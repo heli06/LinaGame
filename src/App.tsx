@@ -6,12 +6,14 @@ import PhoneShell from './phone/PhoneShell'
 import IntroPage from './pages/IntroPage'
 import EndPage from './pages/EndPage'
 import BadEndPage from './pages/BadEndPage'
+import TestBadEndPage from './pages/TestBadEndPage'
 import { F } from './story/flags'
 
 export default function App() {
   const started = useStoryStore((s) => s.started)
   const ended = useStoryStore((s) => s.flags.includes(F.gameEnded))
   const badEnded = useStoryStore((s) => s.flags.includes(F.badEnded))
+  const testFailed = useStoryStore((s) => s.flags.includes(F.testFailed))
   useStoryTicker()
 
   useEffect(() => {
@@ -32,6 +34,8 @@ export default function App() {
         <IntroPage />
       ) : ended ? (
         <EndPage />
+      ) : testFailed ? (
+        <TestBadEndPage />
       ) : badEnded ? (
         <BadEndPage />
       ) : (

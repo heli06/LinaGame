@@ -223,7 +223,9 @@ function MeTab() {
         <Avatar id="me" size={56} radius={10} />
         <div className="flex-1">
           <p className="text-[18px] font-semibold text-ink-1">许温泽</p>
-          <p className="mt-0.5 text-[12px] text-ink-3">微鸟号：dm_xu · 骰娘保佑我群主</p>
+          <p className="mt-0.5 text-[12px] text-ink-3">
+            微鸟号：{CHAR.me.wechatId} · 骰娘保佑我群主
+          </p>
         </div>
       </div>
       <div className="mt-3 bg-white px-5 py-4">

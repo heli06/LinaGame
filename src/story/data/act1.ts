@@ -51,12 +51,14 @@ const openGroup: Trigger = {
   ],
 }
 
-/** 第一幕：私聊莉娜 / 打语音电话，都没人接（仅标记已联系，不直接更新群聊） */
+/** 第一幕：私聊莉娜（仅回归前标记已联系，不直接更新群聊）。
+ *  注意：莉娜回归(linaReturned)之后，这条不能再拦截 sendMsg，否则会吞掉
+ *  act6 的 explain/startTest（dispatch 命中首个 trigger 即返回）。 */
 const contactedByMsg: Trigger = {
   id: 'act1-msgLina',
   on: 'sendMsg',
   match: (p) => p.conv === 'lina',
-  when: (flags) => !flags.includes(F.contactedLina),
+  when: (flags) => !flags.includes(F.contactedLina) && !flags.includes(F.linaReturned),
   effects: [{ kind: 'flags', set: [F.contactedLina] }],
 }
 

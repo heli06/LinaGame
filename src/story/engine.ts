@@ -40,6 +40,7 @@ export function runEffects(effects: Effect[]) {
     switch (e.kind) {
       case 'flags':
         story.addFlags(e.set)
+        if (e.unset?.length) story.removeFlags(e.unset)
         break
       case 'push':
         story.schedule(e.msgs)
@@ -88,6 +89,11 @@ export function runEffects(effects: Effect[]) {
         useStoryStore.getState().markWrongRewind(
           useChatStore.getState().msgs.filter((m) => m.conv === 'tutu').length,
         )
+        break
+      case 'markTest':
+        useStoryStore.setState({
+          testRewindIndex: useChatStore.getState().msgs.filter((m) => m.conv === 'lina').length,
+        })
         break
     }
   }

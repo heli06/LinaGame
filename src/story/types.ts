@@ -44,7 +44,7 @@ export interface ScheduledMsg extends Omit<ChatMsg, 'id' | 'time'> {
 export type Effect =
   | { kind: 'push'; msgs: PendingMsg[] }
   | { kind: 'sms'; from: string; text: string; delay: number; flag?: string }
-  | { kind: 'flags'; set: string[] }
+  | { kind: 'flags'; set: string[]; unset?: string[] }
   | { kind: 'install'; app: string }
   | { kind: 'banner'; title: string; body: string }
   | { kind: 'toast'; text: string }
@@ -54,6 +54,8 @@ export type Effect =
   | { kind: 'badge'; conv: string }
   | { kind: 'testNext' }
   | { kind: 'testReset' }
+  /** 记录测试开始时刻的莉娜会话消息数，供坏结局回退时截断清理 */
+  | { kind: 'markTest' }
   /** 结局：设置 gameEnded 切换到结局页；delaySec 用于等庆祝消息播完 */
   | { kind: 'end'; delaySec?: number }
   /** 坏结局：设置 badEnded 切换到坏结局页；delaySec 用于等兔兔回报的对话播完 */

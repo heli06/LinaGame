@@ -35,7 +35,7 @@ interface AddableAccount extends YlAccount {
 }
 export const TEST_ACCOUNTS: AddableAccount[] = [
   { id: 'acc-normal', name: '柠檬气泡', phone: '1358024679', color: '#22C55E', level: 'none', password: '123456' },
-  { id: 'acc-vip', name: '星河漫步者', phone: '1867253904', color: '#F59E0B', level: 'vip', password: '123456' },
+  { id: 'acc-vip', name: '星空漫步者', phone: '1867253904', color: '#F59E0B', level: 'vip', password: '123456' },
 ]
 
 interface ProfileState {

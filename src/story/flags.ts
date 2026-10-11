@@ -48,6 +48,10 @@ export const F = {
   linaReturned: 'linaReturned',
   linaExplained: 'linaExplained',
   testStarted: 'testStarted',
+  /** 开屏"跳过"按钮尺寸：存在=大按钮，缺失=小按钮（测试中由莉娜切换配置控制） */
+  skipBig: 'skipBig',
+  /** 测试答题错误导致的坏结局（区别于校园错填支线的 badEnded） */
+  testFailed: 'testFailed',
   gameEnded: 'gameEnded',
   badEnded: 'badEnded',
 } as const
