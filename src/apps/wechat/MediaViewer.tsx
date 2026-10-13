@@ -1,6 +1,6 @@
 import { ChevronLeft, ZoomIn } from 'lucide-react'
 import { useUiStore } from '../../stores/uiStore'
-import { getMedia, MEDIA_CAPTION } from '../../assets/media'
+import { getMedia } from '../../assets/media'
 
 /** 线索图片全屏查看器 */
 export default function MediaViewer() {
@@ -32,7 +32,7 @@ export default function MediaViewer() {
       </div>
       <div className="flex items-center justify-center gap-1.5 pb-8 text-[11px] text-white/40">
         <ZoomIn size={12} />
-        {MEDIA_CAPTION[media] ?? '点击图片以外的区域返回'}
+        点击左上角返回
       </div>
     </div>
   )
