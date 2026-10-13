@@ -12,7 +12,7 @@ export function normalize(s: string) {
 export const OLD_ADDRESS = '望春小区3栋2单元501'
 export const LINA_COMMUNITY = '永安社区'
 export const LINA_ROOM = '1304'
-export const CORRECT_ADDRESS = '永安社区7栋2单元1304'
+export const CORRECT_ADDRESS = '永安社区1304'
 
 /** 下单地址分类：old=旧地址支线 correct=正确地址 unknown=地址不对 */
 export function classifyAddress(input: string): 'old' | 'correct' | 'unknown' {

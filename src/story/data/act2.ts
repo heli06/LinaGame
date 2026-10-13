@@ -55,7 +55,7 @@ const orderCorrect: Trigger = {
     {
       kind: 'sms',
       from: 'rider',
-      text: '【淘了个宝】您好，您的奶茶订单已送达永安社区7栋2单元1304。骑手反馈：敲门没人应，屋里没开灯，人好像不在家。奶茶放门口了，请及时联系收货人~',
+      text: '【淘了个宝】您好，您的奶茶订单已送达永安社区1304。骑手反馈：敲门没人应，屋里没开灯，人好像不在家。奶茶放门口了，请及时联系收货人~',
       delay: 6,
       flag: F.riderReportedNew,
     },
@@ -88,13 +88,13 @@ const reportRider: Trigger = {
 const orderUnknown: Trigger = {
   id: 'act2-orderUnknown',
   on: 'placeOrder',
-  match: (p) => classifyAddress(p.addr) === 'unknown',
+  match: (p) => p.tag === 'unknown' || classifyAddress(p.addr) === 'unknown',
   effects: [
     {
       kind: 'sms',
       from: 'rider',
       text: '【淘了个宝】您好，您填写的地址好像不太对，请核对后重新下单',
-      delay: 15,
+      delay: 6,
     },
   ],
 }

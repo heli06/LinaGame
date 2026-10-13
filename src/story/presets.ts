@@ -41,7 +41,7 @@ export function getPresets(conv: string, flags: string[], testRound = 0): Preset
     if (has(flags, F.orderOldDone) && !has(flags, F.askedGroupMoving) && has(flags, F.riderReported)) {
       return [
         {
-          text: "骑手说她家没人，门上还挂着'房屋出租中'的牌子？莉娜是不是搬家了？",
+          text: "骑手说屋子是空的？",
           action: { type: 'askMoving' },
         },
       ]

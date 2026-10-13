@@ -5,9 +5,27 @@ import { useProfileStore } from '../../stores/profileStore'
 import { usePhoneStore } from '../../stores/phoneStore'
 import { useChatStore } from '../../stores/chatStore'
 import { dispatch } from '../../story/engine'
-import { OLD_ADDRESS } from '../../story/answers'
+import { OLD_ADDRESS, LINA_COMMUNITY, LINA_ROOM, normalize } from '../../story/answers'
 import { CHAR } from '../../story/characters'
 import type { Order } from '../../stores/profileStore'
+
+/** 省 → 市 可选列表（含剧情需要的 浙江省/杭州市） */
+const REGIONS: Record<string, string[]> = {
+  北京市: ['北京市'],
+  上海市: ['上海市'],
+  江苏省: ['南京市', '苏州市', '无锡市'],
+  浙江省: ['杭州市', '宁波市', '温州市'],
+  广东省: ['广州市', '深圳市', '东莞市'],
+}
+
+/** 收货地址簿里虚构的群友 / 自己的地址（点非莉娜的会提示「先找莉娜要紧」） */
+const FAKE_ADDRS: { name: string; region: string; detail: string }[] = [
+  { name: '许温泽', region: '北京市 朝阳区', detail: '望京西园4号楼1802' },
+  { name: '菠菠', region: '上海市 浦东新区', detail: '花木路仁恒公寓12栋' },
+  { name: '奶龙', region: '江苏省 南京市', detail: '鼓楼区西康路小区8栋3单元' },
+  { name: '丹丹', region: '上海市 徐汇区', detail: '漕溪北路玉兰花苑5栋' },
+  { name: '兔兔', region: '浙江省 杭州市', detail: '西湖区文三路华星时代广场' },
+]
 
 /** 淘了个宝闪购：奶茶下单 → 骑手上门探望 */
 export default function TaobaoApp() {
@@ -147,15 +165,25 @@ function ProductView() {
 function AddressBook() {
   const ui = useUiStore
   const custom = useUiStore((s) => s.taobaoCustomAddr)
+  const showToast = usePhoneStore((s) => s.showToast)
   return (
     <div className="flex h-full flex-col bg-[#F5F5F5]">
       <Head title="收货地址" back={() => ui.getState().set({ taobaoView: 'product' })} />
       <div className="flex-1 overflow-y-auto no-scrollbar p-3">
+        <p className="mb-2 px-1 text-[11px] text-ink-3">常用地址</p>
         <AddressRow
           title="莉娜"
           detail={OLD_ADDRESS}
           onClick={() => confirmOrder(OLD_ADDRESS, 'old')}
         />
+        {FAKE_ADDRS.map((a) => (
+          <AddressRow
+            key={a.name}
+            title={a.name}
+            detail={`${a.region} ${a.detail}`}
+            onClick={() => showToast('先找莉娜要紧')}
+          />
+        ))}
         {custom && (
           <AddressRow title="新地址" detail={custom} note="手动填写" onClick={() => confirmOrder(custom, 'custom')} />
         )}
@@ -188,18 +216,32 @@ function AddressRow({ title, detail, note, onClick }: any) {
 function NewAddress() {
   const ui = useUiStore
   const showToast = usePhoneStore((s) => s.showToast)
-  const [v0, setV0] = useState('')
-  const [v1, setV1] = useState('')
+  const [name, setName] = useState('')
+  const [phone, setPhone] = useState('')
+  const [province, setProvince] = useState('')
+  const [city, setCity] = useState('')
+  const [detail, setDetail] = useState('')
+
+  const cities = province ? REGIONS[province] ?? [] : []
 
   const save = () => {
-    const addr = `${v0.trim()} ${v1.trim()}`.trim()
-    if (!addr || v0.trim().length < 2) {
-      showToast('请填写完整的小区与门牌信息')
+    if (!name.trim() || !phone.trim() || !province || !city || !detail.trim()) {
+      showToast('请填写完整的收货信息')
+      return
+    }
+    const okName = normalize(name) === normalize(CHAR.lina.name)
+    const okPhone = phone.trim() === CHAR.lina.phone
+    const okRegion = province === '浙江省' && city === '杭州市'
+    const okDetail = normalize(detail) === normalize(LINA_COMMUNITY + LINA_ROOM)
+    const addr = `${province}${city}${detail.trim()}`
+    if (!(okName && okPhone && okRegion && okDetail)) {
+      showToast('订单已提交，请等待骑手反馈')
+      confirmOrder(addr, 'unknown')
       return
     }
     ui.getState().set({ taobaoCustomAddr: addr })
     showToast('新地址已保存')
-    confirmOrder(addr, 'custom')
+    confirmOrder(addr, 'correct')
   }
 
   return (
@@ -208,18 +250,50 @@ function NewAddress() {
       <div className="flex-1 p-4">
         <div className="rounded-xl bg-white p-4 shadow-sm">
           <input
-            value={v0}
-            onChange={(e) => setV0(e.target.value)}
-            placeholder="小区 / 园区名称，如：永安社区"
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+            placeholder="收货人姓名"
             className="mb-3 h-11 w-full border-b border-black/10 pb-2 text-[15px] text-ink-1 placeholder:text-ink-3"
           />
           <input
-            value={v1}
-            onChange={(e) => setV1(e.target.value)}
-            placeholder="楼栋 / 单元 / 房号，如：7栋2单元1304"
+            value={phone}
+            onChange={(e) => setPhone(e.target.value)}
+            placeholder="手机号码"
+            inputMode="numeric"
             className="mb-3 h-11 w-full border-b border-black/10 pb-2 text-[15px] text-ink-1 placeholder:text-ink-3"
           />
-          <p className="text-[11px] leading-4 text-ink-3">收货人：莉娜 · 电话：{CHAR.lina.phone}</p>
+          <div className="mb-3 flex gap-2">
+            <select
+              value={province}
+              onChange={(e) => {
+                setProvince(e.target.value)
+                setCity('')
+              }}
+              className="h-11 flex-1 border-b border-black/10 bg-white text-[15px] text-ink-1"
+            >
+              <option value="">省份</option>
+              {Object.keys(REGIONS).map((p) => (
+                <option key={p} value={p}>{p}</option>
+              ))}
+            </select>
+            <select
+              value={city}
+              onChange={(e) => setCity(e.target.value)}
+              className="h-11 flex-1 border-b border-black/10 bg-white text-[15px] text-ink-1"
+            >
+              <option value="">城市</option>
+              {cities.map((c) => (
+                <option key={c} value={c}>{c}</option>
+              ))}
+            </select>
+          </div>
+          <input
+            value={detail}
+            onChange={(e) => setDetail(e.target.value)}
+            placeholder="详细地址与门牌号，如：望春社区501"
+            className="mb-1 h-11 w-full border-b border-black/10 pb-2 text-[15px] text-ink-1 placeholder:text-ink-3"
+          />
+          <p className="text-[11px] leading-4 text-ink-3">收货人、电话、地区、门牌都要对上莉娜，才能送到她的新家</p>
         </div>
         <button
           onClick={save}
@@ -276,6 +350,9 @@ function OrderView() {
             </span>
             <span className="text-[14px] font-bold text-[#F4511E]">¥9.9</span>
           </div>
+          <p className="mt-3 border-t border-black/5 pt-3 text-[12px] leading-5 text-ink-2">
+            备注：（给骑手：帮忙看看收货地址家里有没有人）
+          </p>
         </div>
         <p className="mt-4 px-2 text-[12px] leading-5 text-ink-3">
           {done

@@ -4,10 +4,10 @@ import { usePhoneStore } from '../../stores/phoneStore'
 import { dispatch } from '../../story/engine'
 
 const DECOR_APPS = [
-  { name: '跳跳兔小游戏', size: '86MB', rating: 4.2, emoji: '🎮', desc: '一键跳一跳，友情跳没了' },
+  { name: '跳跳兔小游戏', size: '86MB', rating: 4.2, emoji: '🎮', desc: '一键跳一跳，吉星高照摇一摇' },
   { name: '拼图大作战', size: '156MB', rating: 3.9, emoji: '🧩', desc: '千张名画拼到天亮' },
-  { name: '记账小本本', size: '24MB', rating: 4.7, emoji: '📒', desc: '记了三天就放弃' },
-  { name: '天气预报Plus', size: '65MB', rating: 4.0, emoji: '⛅', desc: '比对象更准的降水预报' },
+  { name: '记账小本本', size: '24MB', rating: 4.7, emoji: '📒', desc: '开源节流，细水长流' },
+  { name: '天气预报Plus', size: '65MB', rating: 4.0, emoji: '⛅', desc: '比对象更贴心的降水预报' },
 ]
 
 /** 应用商店：下载安装音浪APP */
