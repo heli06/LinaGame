@@ -216,9 +216,6 @@ export default function OfficialAccount() {
                 >
                   登录
                 </button>
-                <p className="mt-3 text-center text-[11px] leading-4 text-ink-3">
-                  提示：密码规则可在公众号文章与群聊天记录中寻找
-                </p>
               </div>
             )}
 

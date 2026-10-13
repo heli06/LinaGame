@@ -25,7 +25,7 @@ const visitorApply: Trigger = {
       msgs: [
         g('tutu', '找到了找到了！！@雷克萨 快看！', 10),
         { conv: 'group', from: 'tutu', type: 'image', media: 'desk', text: '', delay: 10.5 },
-        g('tutu', '她真的在工位加班，旁边还站着一个领导模样的人盯着她干活[窒息]', 11),
+        g('tutu', '她真的在工位加班，旁边还站着一个领导模样的人盯着她干活😩', 11),
         g('dandan', '怪不得不回消息，被领导盯着可能不太好看手机', 11.5),
         g('bobo', '那现在怎么办？', 11.5),
         g('nailong', '不如在音浪APP里发起一个用户投诉，留一个联系方式', 12),
