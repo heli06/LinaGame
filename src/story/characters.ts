@@ -59,14 +59,3 @@ export function senderName(conv: string, from: string) {
   if (conv === 'group') return CHAR[from]?.name ?? from
   return CHAR[from]?.name ?? CONV_NAME[from] ?? from
 }
-
-/** 把任意姓名/昵称解析为角色的备注名（name）；找不到则原样返回 */
-const NAME_MAP = new Map<string, string>()
-const NICK_MAP = new Map<string, string>()
-for (const c of Object.values(CHAR)) {
-  NAME_MAP.set(c.name, c.name)
-  NICK_MAP.set(c.nickname, c.name)
-}
-export function resolveName(s: string): string {
-  return NAME_MAP.get(s) ?? NICK_MAP.get(s) ?? s
-}
