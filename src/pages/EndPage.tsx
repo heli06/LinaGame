@@ -4,12 +4,12 @@ import { hardRestart } from '../stores/storyStore'
 
 const LINES = [
   '莉娜星夜兼程，一路火花带闪电地回到了家',
-  '作为赔罪，莉娜给大家发了红包，久违的跑团也终于顺利进行，',
+  '作为赔罪，莉娜给大家发了红包，久违的跑团也终于顺利进行',
   '你可爱的群友们依然刁民频出，但你作为资深DM依然运筹帷幄统领全局',
   '当BOSS被大家群殴倒地的那一刻，你仿佛回到了学生时代，一样的欢声笑语',
-  '……加班的城市夜里十一点，群里依然热闹。',
-  '莉娜到底去哪儿了？——其实她哪儿也没去。',
-  '她只是和千千万万个打工人一样，去工位，临时加了个班。',
+  '跑团结束已经是凌晨两点，群里依然热闹非凡',
+  '莉娜去哪儿了？——其实她也没走多远',
+  '她只是和千千万万个打工人一样，去工位，临时加了个班',
 ]
 
 export default function EndPage() {
@@ -44,7 +44,7 @@ export default function EndPage() {
           >
             <RotateCcw size={18} /> 重新体验一遍
           </button>
-          <p className="mt-4 text-center text-[11px] text-white/35">感谢游玩 · 本故事纯属虚构 · 工号不要用根号十三</p>
+          <p className="mt-4 text-center text-[11px] text-white/35">感谢游玩</p>
         </div>
       </div>
     </div>

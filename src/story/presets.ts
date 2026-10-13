@@ -17,7 +17,7 @@ export function getPresets(conv: string, flags: string[], testRound = 0): Preset
       return [{ text: '莉娜？跑团马上开始了' }, { text: '在吗？看到回一下' }]
     }
     if (has(flags, F.linaReturned) && !has(flags, F.linaExplained)) {
-      return [{ text: '你就是那个专属客服？？' }]
+      return [{ text: '终于联系上你了，不容易呀' }]
     }
     if (has(flags, F.linaExplained) && !has(flags, F.testStarted)) {
       return [{ text: '行吧，怎么测？我配合你' }]
@@ -35,6 +35,15 @@ export function getPresets(conv: string, flags: string[], testRound = 0): Preset
 
   // —— 群聊 ——
   if (conv === 'group') {
+    // 最终测试完成、群聊庆祝消息刷完后，引导玩家主动喊话再进结局
+    if (has(flags, F.testDone)) {
+      return [
+        {
+          text: '要上厕所的赶紧去，等下我们要加速了！',
+          action: { type: 'toilet', payload: {} },
+        },
+      ]
+    }
     if (has(flags, F.contactedLina) && !has(flags, F.orderSuggested)) {
       return [{ text: '尝试联系了，莉娜都没回' }]
     }

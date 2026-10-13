@@ -241,7 +241,6 @@ function NewAddress() {
     ui.getState().set({ taobaoCustomAddr: addr })
     showToast('新地址已保存')
     confirmOrder(addr, 'correct')
-    ui.getState().set({ taobaoView: 'address' })
   }
 
   return (
@@ -293,7 +292,6 @@ function NewAddress() {
             placeholder="详细地址与门牌号，如：望春社区501"
             className="mb-1 h-11 w-full border-b border-black/10 pb-2 text-[15px] text-ink-1 placeholder:text-ink-3"
           />
-          <p className="text-[11px] leading-4 text-ink-3">收货人、电话、地区、门牌都要对上莉娜，才能送到她的新家</p>
         </div>
         <button
           onClick={save}

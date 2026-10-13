@@ -17,7 +17,7 @@ import { useStoryStore } from '../../stores/storyStore'
 import { dispatch } from '../../story/engine'
 import { F } from '../../story/flags'
 import { CHAR } from '../../story/characters'
-import { ShakeAd, TaobaoAd } from '../../assets/svg/ad'
+import { PerfumeAd, TaobaoAd } from '../../assets/svg/ad'
 
 /** 三档账号皮肤：普通(暗紫) → VIP(宝蓝) → SVIP(黑金流光)，等级越高越华丽 */
 const SKINS = {
@@ -290,9 +290,9 @@ function RewardView() {
   }
 
   return (
-    <div className="relative h-full bg-black">
-      <div className="flex justify-center bg-[#1a1a1a] pt-6">
-        <ShakeAd width={330} height={144} />
+    <div className="relative flex h-full flex-col items-center justify-center bg-black">
+      <div className="bg-[#1a1a1a] p-4">
+        <PerfumeAd width={330} height={144} />
       </div>
       <div className="absolute right-2 top-2 flex items-center gap-1">
         {/* 剧情梗：关闭按钮小得离谱 */}
@@ -310,11 +310,11 @@ function RewardView() {
           <span className="absolute h-px w-1.5 -rotate-45 bg-white/70" />
         </span>
       </div>
-      <div className="mt-16 text-center">
+      <div className="mt-10 text-center">
         {count > 0 ? (
           <>
             <p className="animate-breathe text-[14px] text-white/70">广告剩余 {count} 秒</p>
-            <p className="mt-2 text-[11px] text-white/40">看完这段"摇一摇"，奖励马上到手</p>
+            <p className="mt-2 text-[11px] text-white/40">看完这段广告，奖励马上到手</p>
           </>
         ) : (
           <button
@@ -405,7 +405,7 @@ function FeedbackView() {
   const [sent, setSent] = useState(false)
 
   const submit = () => {
-    if (desc.trim().length < 4) {
+    if (desc.trim().length < 1) {
       showToast('请描述一下具体问题')
       return
     }
@@ -438,7 +438,7 @@ function FeedbackView() {
         <textarea
           value={desc}
           onChange={(e) => setDesc(e.target.value)}
-          placeholder="例如：开屏广告的关闭按钮太小了，根本点不到！"
+          placeholder="您的建议是我们前进的动力"
           rows={4}
           className="mb-4 w-full resize-none rounded-xl bg-white/10 p-3 text-[14px] leading-6 text-white placeholder:text-white/30"
         />

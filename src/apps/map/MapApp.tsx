@@ -288,6 +288,9 @@ export default function MapApp() {
           </div>
         ) : (
           <div className="p-3">
+            <p className="px-4 py-2 text-[11px] text-ink-3">
+              {results.length} 个相关结果
+            </p>
             {results.map((p) => (
               <div
                 key={p.id}
@@ -313,9 +316,6 @@ export default function MapApp() {
                 </p>
               </div>
             ))}
-            <p className="px-4 py-2 text-[11px] text-ink-3">
-              {results.length} 个相关结果
-            </p>
           </div>
         )}
       </div>

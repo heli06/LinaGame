@@ -1,42 +1,49 @@
-/** 激励视频里的"摇一摇"广告素材 */
+/** 激励视频里的虚构香水品牌广告素材 */
 
 interface SvgProps {
   width?: number
   height?: number
 }
 
-export function ShakeAd({ width = 320, height = 140 }: SvgProps) {
+export function PerfumeAd({ width = 320, height = 140 }: SvgProps) {
   return (
     <svg viewBox="0 0 320 140" width={width} height={height} style={{ display: 'block' }}>
       <defs>
-        <linearGradient id="ad-bg" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#ff5f6d" />
-          <stop offset="0.5" stopColor="#ff9966" />
-          <stop offset="1" stopColor="#f7b733" />
+        <linearGradient id="perf-bg" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#2b1055" />
+          <stop offset="0.5" stopColor="#7597de" />
+          <stop offset="1" stopColor="#e0aaff" />
+        </linearGradient>
+        <linearGradient id="perf-bottle" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#ffd9ec" />
+          <stop offset="1" stopColor="#c77dff" />
         </linearGradient>
       </defs>
-      <rect width="320" height="140" fill="url(#ad-bg)" />
-      <circle cx="40" cy="30" r="60" fill="#ffffff" opacity="0.15" />
-      <circle cx="280" cy="120" r="50" fill="#ffffff" opacity="0.12" />
-      {/* 手机摇动图形 */}
-      <g transform="translate(38 44)">
-        <rect x="14" y="6" width="34" height="58" rx="6" fill="#fff" stroke="#e2e2e2" />
-        <rect x="18" y="12" width="26" height="44" rx="3" fill="#ffe1c9" />
-        <path d="M-8 20 q-8 15 0 30 M64 20 q8 15 0 30" stroke="#fff" strokeWidth="4" fill="none" strokeLinecap="round" />
+      <rect width="320" height="140" fill="url(#perf-bg)" />
+      <circle cx="44" cy="26" r="58" fill="#ffffff" opacity="0.12" />
+      <circle cx="288" cy="124" r="46" fill="#ffffff" opacity="0.10" />
+      {/* 香水瓶 */}
+      <g transform="translate(30 30)">
+        <rect x="20" y="0" width="14" height="14" rx="2" fill="#e0aaff" />
+        <rect x="14" y="14" width="26" height="10" rx="2" fill="#9d4edd" />
+        <rect x="10" y="24" width="34" height="56" rx="10" fill="url(#perf-bottle)" />
+        <rect x="16" y="32" width="22" height="18" rx="3" fill="#ffffff" opacity="0.75" />
+        <text x="27" y="45" textAnchor="middle" fontSize="8" fontWeight="bold" fill="#7b2cbf" fontFamily="inherit">VEXIA</text>
+        <circle cx="27" cy="68" r="6" fill="#ffd6f5" opacity="0.8" />
       </g>
       {/* 广告文案 */}
-      <text x="100" y="58" fontSize="26" fontWeight="bold" fill="#fff" fontFamily="inherit">
-        摇一摇
+      <text x="104" y="52" fontSize="24" fontWeight="bold" fill="#fff" fontFamily="inherit">
+        梵息 VEXIA
       </text>
-      <text x="100" y="86" fontSize="15" fill="#fff" opacity="0.95" fontFamily="inherit">
-        最高领 <tspan fontWeight="bold" fontSize="19">88.88</tspan> 元现金红包
+      <text x="104" y="78" fontSize="13" fill="#fff" opacity="0.95" fontFamily="inherit">
+        新香上市 · <tspan fontWeight="bold">限定礼盒</tspan>
       </text>
-      <text x="100" y="106" fontSize="10" fill="#fff" opacity="0.7" fontFamily="inherit">
-        已有 9999+ 人摇中 · 今日剩余 3 次
+      <text x="104" y="98" fontSize="10" fill="#fff" opacity="0.8" fontFamily="inherit">
+        前调雪松 · 中调白麝香 · 尾调广藿香
       </text>
-      <rect x="216" y="98" width="82" height="26" rx="13" fill="#fff" />
-      <text x="257" y="115" textAnchor="middle" fontSize="13" fontWeight="bold" fill="#ff5f6d" fontFamily="inherit">
-        立即摇动
+      <rect x="226" y="100" width="84" height="26" rx="13" fill="#fff" />
+      <text x="268" y="117" textAnchor="middle" fontSize="13" fontWeight="bold" fill="#7b2cbf" fontFamily="inherit">
+        立即了解
       </text>
       {/* 故意做得超小的关闭按钮（剧情梗） */}
       <g>

@@ -69,6 +69,10 @@ export default function ChatRoom() {
     (m) => m.conv === conv && m.from !== 'me' && m.from !== 'system' && m.dueAt - now < 6500 && m.dueAt - now > -400 && m.type !== 'system',
   )
   const typing = !!typingMsg
+  // 对方（莉娜等）仍有排期未送达的消息时，视为"仍在说话"，先不弹出快捷回复
+  const pending = queue.some(
+    (m) => m.conv === conv && m.from !== 'me' && m.from !== 'system' && m.dueAt > now,
+  )
 
   const send = () => {
     const text = input.trim()
@@ -108,7 +112,7 @@ export default function ChatRoom() {
         <div ref={bottomRef} />
       </div>
 
-      {presets.length > 0 && (
+      {presets.length > 0 && !pending && (
         <div className="flex shrink-0 flex-wrap gap-2 border-t border-black/5 bg-[#F7F7F7] px-3 py-2">
           {presets.map((p, i) => (
             <button

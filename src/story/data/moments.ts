@@ -65,7 +65,7 @@ export const MOMENTS: MomentPost[] = [
     id: 'bobo',
     name: '菠菠',
     text: '我从未见过如此厚颜无耻之人！',
-    time: '2小时前',
+    time: '2天前',
     likes: ['奶龙', '丹丹'],
     comments: [
       { from: '雷克萨', text: '菠菠又受什么委屈了' },

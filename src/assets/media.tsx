@@ -1,8 +1,9 @@
 import type { ComponentType } from 'react'
 import { CorridorDreamcore, BoxesPhoto, PizzaShop } from './svg/life'
-import { CompanyGate, BadgeRight, InterviewDesk, DeskLive } from './svg/company'
-import { ShakeAd } from './svg/ad'
+import { CompanyGate, BadgeRight, InterviewDesk } from './svg/company'
+import { PerfumeAd } from './svg/ad'
 import linaInterview from './images/莉娜jkmac接受采访.jpg'
+import deskLive from './images/兔兔远距离偷拍工位.jpg'
 import linaWindow from './images/莉娜工位往外拍.jpg'
 import pizzaStore from './images/达美茵披萨门店.jpg'
 import moveImg from './images/搬家图片.jpg'
@@ -27,8 +28,8 @@ const REGISTRY: Record<string, ComponentType<MediaProps>> = {
   gate: CompanyGate,
   badgeRight: BadgeRight,
   interviewDesk: InterviewDesk,
-  desk: DeskLive,
-  ad: ShakeAd,
+  desk: img(deskLive, '兔兔远距离偷拍工位'),
+  ad: PerfumeAd,
   linaInterview: img(linaInterview, '莉娜接受采访'),
   linaWindow: img(linaWindow, '莉娜工位窗外'),
   pizzaStore: img(pizzaStore, '达美茵披萨门店'),
