@@ -1,3 +1,4 @@
+import { Home } from 'lucide-react'
 import { useStoryStore } from '../stores/storyStore'
 import { fmtClock } from '../stores/storyStore'
 import { usePhoneStore } from '../stores/phoneStore'
@@ -23,14 +24,25 @@ export default function PhoneShell() {
         <div className="relative flex-1 overflow-hidden">
           {currentApp ? <AppWindow key={sessionSeq} app={currentApp} /> : <HomeScreen />}
         </div>
-        {/* 系统手势条：点击回到桌面（Home Indicator） */}
-        <button
-          aria-label="回到桌面"
-          onClick={goHome}
-          className="flex h-6 shrink-0 cursor-pointer items-center justify-center bg-black/85 transition active:bg-black"
-        >
-          <span className="h-[5px] w-24 rounded-full bg-white/45" />
-        </button>
+        {/* 系统返回条：在 APP 内显示清晰的"返回桌面"按钮；桌面时仅保留细手势条 */}
+        {currentApp ? (
+          <button
+            aria-label="返回桌面"
+            onClick={goHome}
+            className="flex h-11 shrink-0 cursor-pointer items-center justify-center gap-1.5 bg-black/90 text-white/85 transition active:scale-[0.98] active:bg-black active:text-white"
+          >
+            <Home size={16} />
+            <span className="text-[13px] font-medium">返回桌面</span>
+          </button>
+        ) : (
+          <button
+            aria-label="回到桌面"
+            onClick={goHome}
+            className="flex h-6 shrink-0 cursor-pointer items-center justify-center bg-black/85 transition active:bg-black"
+          >
+            <span className="h-[5px] w-24 rounded-full bg-white/45" />
+          </button>
+        )}
       </div>
       <NotificationBanner />
       <Toast />
