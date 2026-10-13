@@ -12,6 +12,14 @@ export interface MomentPost {
 /** 朋友圈动态（新→旧），关键线索藏于配图 */
 export const MOMENTS: MomentPost[] = [
   {
+    id: 'nailong',
+    name: '奶龙',
+    text: '新手办到货！',
+    time: '32分钟前',
+    likes: ['丹丹', '菠菠', '雷克萨'],
+    comments: [{ from: '丹丹', text: '你还是那么喜欢伊蕾娜' }],
+  },
+  {
     id: 'lina',
     name: '莉娜',
     text: '谁家小孩把气球丢我家门口了，加班到半夜回家吓我一跳',
@@ -25,11 +33,42 @@ export const MOMENTS: MomentPost[] = [
     ],
   },
   {
+    id: 'me',
+    name: '雷克萨',
+    text: '桌游已经初具规模了',
+    time: '4小时前',
+    location: '杭州',
+    likes: ['兔兔', '奶龙', '莉娜'],
+    comments: [{ from: '兔兔', text: '你好，分我一点' }],
+  },
+  {
     id: 'tutu',
     name: '兔兔',
     text: '每天有每天的快乐 但今天是生日快乐',
     time: '1天前',
     likes: ['雷克萨', '奶龙', '莉娜'],
+  },
+  {
+    id: 'lina',
+    name: '莉娜',
+    text: '本来挺喜欢这个靠窗的工位，现在多了个奇怪黄色不明雕塑是何意味啊',
+    time: '1天前',
+    likes: ['奶龙', '丹丹'],
+    comments: [
+      { from: '奶龙', text: '贵司是想吃律师函了' },
+      { from: '丹丹', text: '贵司是想吃律师函了' }
+    ],
+  },
+  {
+    id: 'bobo',
+    name: '菠菠',
+    text: '我从未见过如此厚颜无耻之人！',
+    time: '2小时前',
+    likes: ['奶龙', '丹丹'],
+    comments: [
+      { from: '雷克萨', text: '菠菠又瘦什么委屈了' },
+      { from: '菠菠', text: '领导太蠢了，私聊' },
+    ],
   },
   {
     id: 'nailong',
@@ -59,6 +98,20 @@ export const MOMENTS: MomentPost[] = [
     time: '3天前',
     location: '杭州',
     likes: ['菠菠'],
+  },
+  {
+    id: 'dandan',
+    name: '丹丹',
+    text: '三年了，三年又三年，职业生涯第一款芯片终于要流片了',
+    time: '5天前',
+    location: '上海',
+    likes: ['雷克萨', '菠菠'],
+    comments: [
+      { from: '雷克萨', text: '啊啊啊啊丹丹你是一个给电子设备注入灵魂的低功耗魔法师小蛋糕！✨——智驾PN8165芯片一次流片成功那刻，我直接对着示波器尖叫！' },
+      { from: '莉娜', text: '啊啊啊啊丹丹你是一个给电子设备注入灵魂的低功耗魔法师小蛋糕！✨——智驾PN8165芯片一次流片成功那刻，我直接对着示波器尖叫！' },
+      { from: '丹丹', text: '？' },
+      { from: '菠菠', text: '不要在这理发店' }
+    ],
   },
   {
     id: 'lina',
