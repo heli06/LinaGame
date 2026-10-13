@@ -2,13 +2,13 @@ import type { ComponentType } from 'react'
 import { CorridorDreamcore, BoxesPhoto, PizzaShop } from './svg/life'
 import { CompanyGate, BadgeRight, InterviewDesk, DeskLive } from './svg/company'
 import { ShakeAd } from './svg/ad'
-import linaInterview from './images/莉娜jkmac接受采访.png'
-import linaWindow from './images/莉娜工位往外拍.png'
-import pizzaStore from './images/达美茵披萨门店.png'
+import linaInterview from './images/莉娜jkmac接受采访.jpg'
+import linaWindow from './images/莉娜工位往外拍.jpg'
+import pizzaStore from './images/达美茵披萨门店.jpg'
 import moveImg from './images/搬家图片.jpg'
-import boardgame from './images/桌游初具规模.png'
+import boardgame from './images/桌游初具规模.jpg'
 import linaDoor from './images/莉娜住处门口图片.jpg'
-import linaBadge from './images/莉娜工牌拍照图.png'
+import linaBadge from './images/莉娜工牌拍照图.jpg'
 
 export type MediaProps = { width?: number; height?: number }
 
