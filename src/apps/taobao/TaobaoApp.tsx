@@ -1,9 +1,8 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { ChevronLeft, MapPin, Plus, Search, ShoppingCart, Timer } from 'lucide-react'
 import { useUiStore } from '../../stores/uiStore'
 import { useProfileStore } from '../../stores/profileStore'
 import { usePhoneStore } from '../../stores/phoneStore'
-import { useChatStore } from '../../stores/chatStore'
 import { dispatch } from '../../story/engine'
 import { OLD_ADDRESS, LINA_COMMUNITY, LINA_ROOM, normalize } from '../../story/answers'
 import { CHAR } from '../../story/characters'
@@ -318,16 +317,7 @@ function OrderView() {
   const ui = useUiStore
   const orderId = useUiStore((s) => s.taobaoOrderId)
   const orders = useProfileStore((s) => s.orders)
-  const riderMsgs = useChatStore((s) => s.msgs.filter((m) => m.conv === 'rider'))
   const order: Order | undefined = orders.find((o) => o.id === orderId) ?? orders[0]
-  const finishOrder = useProfileStore((s) => s.finishOrder)
-
-  // 骑手短信到达后，订单状态置为完成（副作用移入 effect，避免渲染期更新）
-  useEffect(() => {
-    if (order && order.status === 'delivering' && riderMsgs.length > 0) {
-      finishOrder(order.id)
-    }
-  }, [order?.status, riderMsgs.length])
 
   const done = order?.status === 'done'
 

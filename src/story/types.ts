@@ -21,6 +21,8 @@ export interface ChatMsg {
   /** 文本中是否含 @莉娜 需要红色高亮 */
   at?: boolean
   time: string
+  /** 关联订单 id（骑手短信用于精确完成对应订单） */
+  orderId?: string
 }
 
 /** 待推送消息（delay 为相对批次的秒数，模拟真人节奏） */
@@ -43,7 +45,7 @@ export interface ScheduledMsg extends Omit<ChatMsg, 'id' | 'time'> {
 
 export type Effect =
   | { kind: 'push'; msgs: PendingMsg[] }
-  | { kind: 'sms'; from: string; text: string; delay: number; flag?: string }
+  | { kind: 'sms'; from: string; text: string; delay: number; flag?: string; orderId?: string }
   | { kind: 'flags'; set: string[]; unset?: string[] }
   | { kind: 'install'; app: string }
   | { kind: 'banner'; title: string; body: string }
@@ -71,7 +73,7 @@ export interface Trigger {
   match?: (payload: any) => boolean
   /** flag 前置条件 */
   when?: (flags: string[]) => boolean
-  effects: Effect[]
+  effects: Effect[] | ((payload: any) => Effect[])
 }
 
 export interface PlayerAction {

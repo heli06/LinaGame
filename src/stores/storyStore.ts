@@ -21,6 +21,7 @@ export interface SmsScheduled {
   text: string
   dueAt: number
   flag?: string
+  orderId?: string
 }
 
 interface StoryState {
@@ -46,7 +47,7 @@ interface StoryState {
   /** 记录错误选项触发时 tutu 会话已有消息数（含玩家刚发的错误消息） */
   markWrongRewind: (n: number) => void
   schedule: (msgs: PendingMsg[]) => void
-  scheduleSms: (from: string, text: string, delaySec: number, flag?: string) => void
+  scheduleSms: (from: string, text: string, delaySec: number, flag?: string, orderId?: string) => void
   tick: () => { chat: ChatMsg[]; sms: SmsScheduled[] }
   setTestRound: (n: number) => void
 }
@@ -108,9 +109,9 @@ export const useStoryStore = create<StoryState>()(
         set((s) => ({ queue: [...s.queue, ...items] }))
       },
 
-      scheduleSms: (from, text, delaySec, flag) =>
+      scheduleSms: (from, text, delaySec, flag, orderId) =>
         set((s) => ({
-          smsQueue: [...s.smsQueue, { id: uid(), from, text, dueAt: Date.now() + delaySec * 1000, flag }],
+          smsQueue: [...s.smsQueue, { id: uid(), from, text, dueAt: Date.now() + delaySec * 1000, flag, orderId }],
         })),
 
       /** 送达所有到期消息，并对消息盖虚拟时间戳 */

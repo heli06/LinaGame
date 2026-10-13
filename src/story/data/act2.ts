@@ -15,7 +15,7 @@ const orderOld: Trigger = {
   id: 'act2-orderOld',
   on: 'placeOrder',
   match: (p) => classifyAddress(p.addr) === 'old',
-  effects: [
+  effects: (p) => [
     { kind: 'flags', set: [F.orderOldPlaced, F.orderOldDone] },
     {
       kind: 'sms',
@@ -23,6 +23,7 @@ const orderOld: Trigger = {
       text: '【淘了个宝】您好，您的奶茶订单已送达望春小区3栋2单元501。骑手反馈：房门开着，屋里是空的。奶茶放在门把手上了，请联系收货人确认~',
       delay: 6,
       flag: F.riderReported,
+      orderId: p.orderId,
     },
   ],
 }
@@ -50,7 +51,7 @@ const orderCorrect: Trigger = {
   id: 'act2-orderCorrect',
   on: 'placeOrder',
   match: (p) => classifyAddress(p.addr) === 'correct',
-  effects: [
+  effects: (p) => [
     { kind: 'flags', set: [F.orderNewPlaced, F.orderNewDone] },
     {
       kind: 'sms',
@@ -58,6 +59,7 @@ const orderCorrect: Trigger = {
       text: '【淘了个宝】您好，您的奶茶订单已送达永安社区1304。骑手反馈：敲门没人应，屋里没开灯，人好像不在家。奶茶放门口了，请及时联系收货人~',
       delay: 6,
       flag: F.riderReportedNew,
+      orderId: p.orderId,
     },
   ],
 }
@@ -89,12 +91,13 @@ const orderUnknown: Trigger = {
   id: 'act2-orderUnknown',
   on: 'placeOrder',
   match: (p) => p.tag === 'unknown' || classifyAddress(p.addr) === 'unknown',
-  effects: [
+  effects: (p) => [
     {
       kind: 'sms',
       from: 'rider',
       text: '【淘了个宝】您好，您填写的地址好像不太对，请核对后重新下单',
       delay: 6,
+      orderId: p.orderId,
     },
   ],
 }

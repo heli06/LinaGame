@@ -6,7 +6,7 @@ import { usePhoneStore } from '../stores/phoneStore'
 import { useUiStore } from '../stores/uiStore'
 
 const LINES = [
-  '兔兔按你给的地址跑了一趟，却扑了个空——莉娜根本不在那个园区。',
+  '兔兔按你给的地址跑了一趟，却扑了个空',
   '她悻悻而归，跑团群里一片沉默。',
   '当晚的跑团，在莉娜缺席的情况下勉强开场。',
   '由于队伍里少了一人，当晚的BOSS战进行得格外艰难……',

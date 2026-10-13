@@ -53,7 +53,7 @@ const sendCampusWrong: Trigger = {
         t('跑了一圈都没找着人，我先撤了，今晚这跑团还能开吗😮‍💨', 4.5),
       ],
     },
-    { kind: 'badEnd', delaySec: 15 },
+    { kind: 'badEnd', delaySec: 9 },
   ],
 }
 

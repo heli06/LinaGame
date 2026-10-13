@@ -25,7 +25,8 @@ export function dispatch(action: PlayerAction) {
     if (t.match && !t.match(action.payload)) continue
     if (t.when && !t.when(flags)) continue
     markFired(t.id)
-    runEffects(t.effects)
+    const effs = typeof t.effects === 'function' ? t.effects(action.payload) : t.effects
+    runEffects(effs)
     return
   }
 }
@@ -46,7 +47,7 @@ export function runEffects(effects: Effect[]) {
         story.schedule(e.msgs)
         break
       case 'sms':
-        story.scheduleSms(e.from, e.text, e.delay, e.flag)
+        story.scheduleSms(e.from, e.text, e.delay, e.flag, e.orderId)
         break
       case 'install':
         phone.install(e.app)
@@ -114,6 +115,7 @@ export function deliver() {
   }
   for (const s of sms) {
     const d = new Date()
+    const time = `${d.getHours()}:${String(d.getMinutes()).padStart(2, '0')}`
     useChatStore.getState().append([
       {
         id: s.id,
@@ -121,11 +123,14 @@ export function deliver() {
         from: s.from,
         type: 'text',
         text: s.text,
-        time: `${d.getHours()}:${String(d.getMinutes()).padStart(2, '0')}`,
+        time,
+        ...(s.orderId ? { orderId: s.orderId } : {}),
       },
     ])
     phone.bump(s.from)
     phone.setBanner({ title: '短信', body: s.text, app: 'sms' })
     if (s.flag) story.addFlags([s.flag])
+    // 该订单的骑手短信送达时，才把对应订单精确置为完成
+    if (s.orderId) useProfileStore.getState().finishOrder(s.orderId)
   }
 }
