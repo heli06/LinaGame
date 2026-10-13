@@ -14,7 +14,7 @@ export const MOMENTS: MomentPost[] = [
   {
     id: 'lina',
     name: '孤独的根号十三',
-    text: '新家的走廊有一种梦核感，每天下班都像穿越回2005年',
+    text: '谁家小孩把气球丢我家门口了，加班到半夜回家吓我一跳',
     media: 'corridor',
     time: '13小时前',
     location: '杭州',
@@ -24,7 +24,7 @@ export const MOMENTS: MomentPost[] = [
   {
     id: 'tutu',
     name: '兔兔',
-    text: '本周末跑团！@DM 快带我们开新本！克苏鲁还是跑团经典，麦熊总缺席可还行？',
+    text: '本周末跑团！@雷克萨 快带我们开新本！克苏鲁还是跑团经典，麦熊总缺席可还行？',
     time: '1天前',
     likes: ['许温泽', '我才是奶龙', '孤独的根号十三'],
   },
@@ -58,7 +58,7 @@ export const MOMENTS: MomentPost[] = [
     text: '人生第一份工作！第一天打卡！工牌照片必须发出来纪念',
     media: 'badgeRight',
     time: '2年前',
-    likes: ['许温泽', '兔兔', '我才是奶龙', '丹丹', '菠菠'],
+    likes: ['雷克萨', '兔兔', '我才是奶龙', '丹丹', '菠菠'],
     comments: [{ from: '我才是奶龙', text: '恭喜恭喜！' }],
   },
 ]

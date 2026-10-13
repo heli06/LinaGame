@@ -23,7 +23,7 @@ const visitorApply: Trigger = {
     {
       kind: 'push',
       msgs: [
-        g('tutu', '找到了找到了！！@许温泽 快看！', 10),
+        g('tutu', '找到了找到了！！@雷克萨 快看！', 10),
         { conv: 'group', from: 'tutu', type: 'image', media: 'desk', text: '', delay: 10.5 },
         g('tutu', '她真的在工位加班，旁边还站着一个领导模样的人盯着她干活[窒息]', 11),
         g('dandan', '怪不得不回消息，被领导盯着可能不太好看手机', 11.5),
@@ -33,7 +33,7 @@ const visitorApply: Trigger = {
         g('bobo', '不愧是奶龙，想出这种毒计', 13),
         g('dandan', '可是音浪APP我们手机上都没有啊', 14),
         g('tutu', '去应用商店下一个不就完了！', 14.5),
-        g('bobo', '我手机存储满了，@许温泽 就靠你了', 15),
+        g('bobo', '我手机存储满了，@雷克萨 就靠你了', 15),
       ],
     },
     { kind: 'flags', set: [F.tutuFound, F.complaintPlanned] },

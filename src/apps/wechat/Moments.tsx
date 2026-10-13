@@ -3,6 +3,7 @@ import { useUiStore } from '../../stores/uiStore'
 import { dispatch } from '../../story/engine'
 import { getMedia } from '../../assets/media'
 import { MOMENTS } from '../../story/data/moments'
+import { CHAR, resolveName } from '../../story/characters'
 import Avatar from '../../components/Avatar'
 
 export default function Moments() {
@@ -23,7 +24,7 @@ export default function Moments() {
         {/* 封面 */}
         <div className="relative h-44 bg-gradient-to-br from-[#2C3A59] via-[#1F2B45] to-[#141B2D]">
           <div className="absolute -bottom-6 right-4 flex items-end gap-3">
-            <span className="text-[15px] font-semibold text-white drop-shadow">许温泽</span>
+            <span className="text-[15px] font-semibold text-white drop-shadow">{CHAR.me.name}</span>
             <Avatar id="me" size={60} radius={9} />
           </div>
         </div>
@@ -35,7 +36,7 @@ export default function Moments() {
               <div key={i} className="mb-2 flex gap-3 bg-white px-4 py-3">
                 <Avatar id={p.id} size={40} radius={6} />
                 <div className="min-w-0 flex-1">
-                  <p className="text-[14px] font-medium text-[#576B95]">{p.name}</p>
+                  <p className="text-[14px] font-medium text-[#576B95]">{resolveName(p.name)}</p>
                   <p className="mt-1 whitespace-pre-wrap text-[14px] leading-5 text-ink-1">{p.text}</p>
                   {M && (
                     <button
@@ -55,12 +56,12 @@ export default function Moments() {
                       {p.likes?.length ? (
                         <p className="flex flex-wrap items-center gap-1 text-[#576B95]">
                           <Heart size={11} className="fill-[#576B95]" />
-                          {p.likes.join('、')}
+                          {p.likes?.map((l) => resolveName(l)).join('、')}
                         </p>
                       ) : null}
                       {p.comments?.map((c, j) => (
                         <p key={j} className="text-ink-1">
-                          <span className="text-[#576B95]">{c.from}</span>：{c.text}
+                          <span className="text-[#576B95]">{resolveName(c.from)}</span>：{c.text}
                         </p>
                       ))}
                     </div>

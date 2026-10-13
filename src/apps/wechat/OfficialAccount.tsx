@@ -110,8 +110,8 @@ export default function OfficialAccount() {
                   <p className="mt-1.5 line-clamp-2 text-[12px] leading-4 text-ink-3">{a.digest}</p>
                 </div>
                 {Photo && (
-                  <span className="shrink-0 overflow-hidden rounded-md border border-black/10">
-                    <Photo width={72} height={54} />
+                  <span className="w-[72px] shrink-0 overflow-hidden rounded-md border border-black/10">
+                    <Photo />
                   </span>
                 )}
               </button>

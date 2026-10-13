@@ -37,7 +37,7 @@ export default function ArticleView() {
               ui.getState().set({ wechatView: 'media', wechatMedia: article.photo!, wechatMediaBack: 'article' })
               dispatch({ type: 'mediaView', payload: { media: article.photo } })
             }}
-            className="mt-4 block w-full overflow-hidden rounded-lg border border-black/10 transition active:scale-[0.98]"
+            className="mx-auto mt-4 block max-w-[240px] overflow-hidden rounded-lg border border-black/10 transition active:scale-[0.98]"
           >
             <Photo width={330} height={180} />
             <span className="block bg-[#F7F7F7] px-3 py-2 text-[11px] text-ink-3">
@@ -48,7 +48,7 @@ export default function ArticleView() {
 
         <div className="mt-4 space-y-4">
           {article.paragraphs.map((p, i) => (
-            <p key={i} className="text-[15px] leading-7 text-[#333]">
+            <p key={i} className="whitespace-pre-line text-[15px] leading-7 text-[#333]">
               {p}
             </p>
           ))}

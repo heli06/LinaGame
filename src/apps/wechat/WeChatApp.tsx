@@ -221,9 +221,9 @@ function MeTab() {
       <div className="mt-3 flex items-center gap-4 bg-white px-5 py-5">
         <Avatar id="me" size={56} radius={10} />
         <div className="flex-1">
-          <p className="text-[18px] font-semibold text-ink-1">许温泽</p>
+          <p className="text-[18px] font-semibold text-ink-1">雷克萨</p>
           <p className="mt-0.5 text-[12px] text-ink-3">
-            微鸟号：{CHAR.me.wechatId} · 堕入阿弗纳斯群主
+            微鸟号：{CHAR.me.wechatId}
           </p>
         </div>
       </div>

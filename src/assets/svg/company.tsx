@@ -93,7 +93,7 @@ export function BadgeRight({ width = 200, height = 150 }: SvgProps) {
         姓名 莉娜
       </text>
       <text x="-14" y="102" fontSize="9" fill="#556" fontFamily="inherit">
-        部门 客户端
+        部门 广告技术部
       </text>
       <text x="-18" y="122" fontSize="9" fill="#556" fontFamily="inherit">
         工号

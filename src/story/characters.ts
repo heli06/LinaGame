@@ -19,7 +19,7 @@ export interface Character {
 }
 
 export const CHAR: Record<string, Character> = {
-  me: { id: 'me', name: '许温泽', nickname: '许温泽', color: '#5B8FF9', abbr: '许', phone: '1392847105', wechatId: 'dm_xu' },
+  me: { id: 'me', name: '许温泽', nickname: '雷克萨', color: '#5B8FF9', abbr: '许', phone: '1392847105', wechatId: 'dm_xu' },
   lina: { id: 'lina', name: '莉娜', nickname: '孤独的根号十三', color: '#7C3AED', abbr: '莉', hasMoments: true, phone: '1564820391' },
   tutu: { id: 'tutu', name: '兔兔', nickname: 'Augety', color: '#F59E0B', abbr: '兔', hasMoments: true, phone: '1873625049' },
   nailong: { id: 'nailong', name: '奶龙', nickname: '我才是奶龙', color: '#10AEFF', abbr: '奶', phone: '1339704612' },
@@ -58,4 +58,15 @@ export function senderName(conv: string, from: string) {
   if (from === 'me') return '许温泽'
   if (conv === 'group') return CHAR[from]?.name ?? from
   return CHAR[from]?.name ?? CONV_NAME[from] ?? from
+}
+
+/** 把任意姓名/昵称解析为角色的备注名（name）；找不到则原样返回 */
+const NAME_MAP = new Map<string, string>()
+const NICK_MAP = new Map<string, string>()
+for (const c of Object.values(CHAR)) {
+  NAME_MAP.set(c.name, c.name)
+  NICK_MAP.set(c.nickname, c.name)
+}
+export function resolveName(s: string): string {
+  return NAME_MAP.get(s) ?? NICK_MAP.get(s) ?? s
 }
