@@ -185,7 +185,7 @@ function AddressBook() {
           />
         ))}
         {custom && (
-          <AddressRow title="新地址" detail={custom} note="手动填写" onClick={() => confirmOrder(custom, 'custom')} />
+          <AddressRow title="莉娜" detail={custom} note="新地址" onClick={() => confirmOrder(custom, 'custom')} />
         )}
         <button
           onClick={() => ui.getState().set({ taobaoView: 'newAddress' })}
@@ -242,6 +242,7 @@ function NewAddress() {
     ui.getState().set({ taobaoCustomAddr: addr })
     showToast('新地址已保存')
     confirmOrder(addr, 'correct')
+    ui.getState().set({ taobaoView: 'address' })
   }
 
   return (

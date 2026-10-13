@@ -214,8 +214,6 @@ function DiscoverTab() {
 }
 
 function MeTab() {
-  const flags = useStoryStore((s) => s.flags)
-  const clueCount = flags.filter((f) => f.startsWith('knows') || f.startsWith('read') || f.includes('badge')).length
   return (
     <div className="h-full overflow-y-auto no-scrollbar bg-[#F2F2F7]">
       <div className="mt-3 flex items-center gap-4 bg-white px-5 py-5">
@@ -227,9 +225,6 @@ function MeTab() {
           </p>
         </div>
       </div>
-      <div className="mt-3 bg-white px-5 py-4">
-        <p className="text-[13px] leading-5 text-ink-2">已解锁线索：{clueCount} 条</p>
-      </div>
       <button
         onClick={() => {
           if (confirm('确定要清空存档并重新开始游戏吗？')) hardRestart()
@@ -238,7 +233,7 @@ function MeTab() {
       >
         重新开始游戏（清空存档）
       </button>
-      <p className="py-8 text-center text-[11px] text-ink-3">微鸟 8.0.49 · 本APP纯属虚构</p>
+      <p className="py-8 text-center text-[11px] text-ink-3">微鸟 8.0.49</p>
     </div>
   )
 }
