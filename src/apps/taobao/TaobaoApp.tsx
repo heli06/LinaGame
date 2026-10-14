@@ -26,6 +26,42 @@ const FAKE_ADDRS: { name: string; region: string; detail: string }[] = [
   { name: '兔兔', region: '浙江省 杭州市', detail: '西湖区文三路华星时代广场' },
 ]
 
+/** 商品目录：点进商品详情页展示对应商品（不再写死芋泥啵啵鲜奶茶） */
+const PRODUCTS = [
+  {
+    id: 'boba',
+    name: '芋泥啵啵鲜奶茶',
+    price: '9.9',
+    tag: '新品尝鲜',
+    emoji: '🧋',
+    desc: '绵密芋泥×Q弹啵啵×鲜奶顶流组合。深夜加班、跑团补给、失联抢救必备饮品。',
+  },
+  {
+    id: 'grape',
+    name: '多肉葡萄冻冻',
+    price: '12.9',
+    tag: '第2杯半价',
+    emoji: '🍇',
+    desc: '整颗去皮葡萄×Q弹冻冻×清爽绿茶底，一口爆汁，甜而不腻。',
+  },
+  {
+    id: 'chicken',
+    name: '深夜炸鸡全家桶',
+    price: '29.9',
+    tag: '买一送一',
+    emoji: '🍗',
+    desc: '金黄脆皮×多汁嫩肉，深夜放毒专用，配桌游一桶刚好。',
+  },
+  {
+    id: 'pizza',
+    name: '达美茵披萨小份',
+    price: '19.9',
+    tag: '热销',
+    emoji: '🍕',
+    desc: '薄脆饼底×双倍芝士×丰富配料，拉丝到停不下来。',
+  },
+]
+
 /** 淘了个宝闪购：奶茶下单 → 骑手上门探望 */
 export default function TaobaoApp() {
   const view = useUiStore((s) => s.taobaoView)
@@ -88,16 +124,16 @@ function Home() {
           </button>
         )}
         <div className="grid grid-cols-2 gap-3">
-          <ProductCard
-            name="芋泥啵啵鲜奶茶"
-            price="9.9"
-            tag="新品尝鲜"
-            emoji="🧋"
-            onClick={() => ui.getState().set({ taobaoView: 'product' })}
-          />
-          <ProductCard name="多肉葡萄冻冻" price="12.9" tag="第2杯半价" emoji="🍇" onClick={() => ui.getState().set({ taobaoView: 'product' })} />
-          <ProductCard name="深夜炸鸡全家桶" price="29.9" tag="买一送一" emoji="🍗" onClick={() => ui.getState().set({ taobaoView: 'product' })} />
-          <ProductCard name="达美茵披萨小份" price="19.9" tag="热销" emoji="🍕" onClick={() => ui.getState().set({ taobaoView: 'product' })} />
+          {PRODUCTS.map((p) => (
+            <ProductCard
+              key={p.id}
+              name={p.name}
+              price={p.price}
+              tag={p.tag}
+              emoji={p.emoji}
+              onClick={() => ui.getState().set({ taobaoView: 'product', taobaoProduct: p.id })}
+            />
+          ))}
         </div>
       </div>
     </div>
@@ -123,21 +159,21 @@ function ProductCard({ name, price, tag, emoji, onClick }: any) {
 
 function ProductView() {
   const ui = useUiStore
+  const productId = useUiStore((s) => s.taobaoProduct)
+  const product = PRODUCTS.find((p) => p.id === productId) ?? PRODUCTS[0]
   const [count, setCount] = useState(1)
   return (
     <div className="flex h-full flex-col bg-white">
       <Head title="商品详情" back={() => ui.getState().set({ taobaoView: 'home' })} />
       <div className="flex-1 overflow-y-auto no-scrollbar">
-        <div className="flex h-52 items-center justify-center bg-gradient-to-br from-[#FFF3E0] to-[#FFCC80] text-[110px]">🧋</div>
+        <div className="flex h-52 items-center justify-center bg-gradient-to-br from-[#FFF3E0] to-[#FFCC80] text-[110px]">{product.emoji}</div>
         <div className="p-4">
           <p className="flex items-baseline gap-2">
-            <span className="text-[22px] font-bold text-[#F4511E]">¥9.9</span>
+            <span className="text-[22px] font-bold text-[#F4511E]">¥{product.price}</span>
             <span className="text-[11px] text-ink-3">已售10w+ · 好评率99%</span>
           </p>
-          <p className="mt-1 text-[16px] font-medium text-ink-1">芋泥啵啵鲜奶茶（大杯·标准糖·去冰）</p>
-          <p className="mt-2 text-[12px] leading-5 text-ink-2">
-            绵密芋泥×Q弹啵啵×鲜奶顶流组合。深夜加班、跑团补给、失联抢救必备饮品。
-          </p>
+          <p className="mt-1 text-[16px] font-medium text-ink-1">{product.name}（大杯·标准糖·去冰）</p>
+          <p className="mt-2 text-[12px] leading-5 text-ink-2">{product.desc}</p>
           <div className="mt-4 flex items-center justify-between rounded-lg bg-[#F7F7F7] px-4 py-3">
             <span className="text-[14px] text-ink-1">购买数量</span>
             <span className="flex items-center gap-3">
@@ -149,7 +185,7 @@ function ProductView() {
         </div>
       </div>
       <div className="flex shrink-0 items-center gap-3 border-t border-black/5 px-4 py-3">
-        <span className="text-[12px] text-ink-3">合计 ¥{(9.9 * count).toFixed(1)}</span>
+        <span className="text-[12px] text-ink-3">合计 ¥{(Number(product.price) * count).toFixed(1)}</span>
         <button
           onClick={() => ui.getState().set({ taobaoView: 'address' })}
           className="flex-1 rounded-full bg-gradient-to-r from-[#FF7043] to-[#F4511E] py-3 text-[15px] font-semibold text-white shadow-md shadow-orange-300 active:scale-[0.98]"
@@ -306,7 +342,11 @@ function NewAddress() {
 
 function confirmOrder(addr: string, tag: string) {
   const ui = useUiStore
-  const order = useProfileStore.getState().placeOrder(addr, tag)
+  const productId = ui.getState().taobaoProduct
+  const product = PRODUCTS.find((p) => p.id === productId) ?? PRODUCTS[0]
+  const order = useProfileStore
+    .getState()
+    .placeOrder(addr, tag, { name: product.name, price: product.price, emoji: product.emoji })
   dispatch({ type: 'placeOrder', payload: { addr, tag, orderId: order.id } })
   ui.getState().set({ taobaoView: 'order', taobaoOrderId: order.id })
 }
@@ -318,6 +358,7 @@ function OrderView() {
   const order: Order | undefined = orders.find((o) => o.id === orderId) ?? orders[0]
 
   const done = order?.status === 'done'
+  const product = order?.product ?? { name: '芋泥啵啵鲜奶茶', price: '9.9', emoji: '🧋' }
 
   return (
     <div className="flex h-full flex-col bg-[#F5F5F5]">
@@ -332,12 +373,12 @@ function OrderView() {
             {order?.addr}
           </p>
           <div className="mt-3 flex items-center gap-3 border-t border-black/5 pt-3">
-            <span className="text-4xl">🧋</span>
+            <span className="text-4xl">{product.emoji}</span>
             <span className="flex-1 text-[13px] text-ink-1">
-              芋泥啵啵鲜奶茶 ×1
+              {product.name} ×1
               <span className="block text-[11px] text-ink-3">大杯·标准糖·去冰</span>
             </span>
-            <span className="text-[14px] font-bold text-[#F4511E]">¥9.9</span>
+            <span className="text-[14px] font-bold text-[#F4511E]">¥{product.price}</span>
           </div>
           <p className="mt-3 border-t border-black/5 pt-3 text-[12px] leading-5 text-ink-2">
             备注：（给骑手：帮忙看看收货地址家里有没有人）

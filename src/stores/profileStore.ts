@@ -7,6 +7,8 @@ export interface Order {
   status: 'delivering' | 'done'
   /** 触发剧情用的标记：'old' 旧地址 / 'correct' 正确地址 */
   tag?: string
+  /** 下单时选中的商品快照（无则回退到默认芋泥啵啵鲜奶茶） */
+  product?: { name: string; price: string; emoji: string }
 }
 
 export interface FeedbackMsg {
@@ -54,7 +56,7 @@ interface ProfileState {
   switchAccount: (id: string) => void
   /** 添加账号（输入手机号+密码），成功返回 ok，失败返回提示 msg */
   addAccount: (phone: string, pwd: string) => { ok: boolean; msg: string }
-  placeOrder: (addr: string, tag?: string) => Order
+  placeOrder: (addr: string, tag?: string, product?: { name: string; price: string; emoji: string }) => Order
   finishOrder: (id: string) => void
   pushFeedback: (from: 'me' | 'bot', text: string) => void
   setContact: (phone: string, wx: string) => void
@@ -105,8 +107,8 @@ export const useProfileStore = create<ProfileState>()(
         set({ accounts: [...s.accounts, acc] })
         return { ok: true, msg: `已添加「${acc.name}」` }
       },
-      placeOrder: (addr, tag) => {
-        const order: Order = { id: uid(), addr, status: 'delivering', tag }
+      placeOrder: (addr, tag, product) => {
+        const order: Order = { id: uid(), addr, status: 'delivering', tag, product }
         set((s) => ({ orders: [order, ...s.orders] }))
         return order
       },

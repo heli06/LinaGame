@@ -23,6 +23,7 @@ interface UiState {
   mapKeyword: string
   smsConv: string | null
   taobaoView: 'home' | 'product' | 'address' | 'newAddress' | 'order'
+  taobaoProduct: string | null
   taobaoOrderId: string
   taobaoCustomAddr: string
   yinlangView: 'home' | 'points' | 'vip' | 'feedback' | 'service' | 'reward' | 'account'
@@ -42,6 +43,7 @@ const initial = {
   mapKeyword: '',
   smsConv: null as string | null,
   taobaoView: 'home' as UiState['taobaoView'],
+  taobaoProduct: null,
   taobaoOrderId: '',
   taobaoCustomAddr: '',
   yinlangView: 'home' as UiState['yinlangView'],

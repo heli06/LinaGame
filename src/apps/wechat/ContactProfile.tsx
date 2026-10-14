@@ -12,6 +12,16 @@ const SIG: Record<string, string> = {
   bobo: '大肥鱼可爱捏',
 }
 
+/** 联系人地区（玩家许温泽在北京，其余按设定） */
+const REGION: Record<string, string> = {
+  me: '北京',
+  lina: '浙江 杭州',
+  tutu: '浙江 杭州',
+  nailong: '江苏 南京',
+  dandan: '上海 上海',
+  bobo: '上海 上海',
+}
+
 export default function ContactProfile() {
   const ui = useUiStore
   const id = useUiStore((s) => s.wechatProfileOf)
@@ -31,7 +41,7 @@ export default function ContactProfile() {
           <p className="text-[17px] font-semibold text-ink-1">{c.name}</p>
           <p className="mt-0.5 text-[12px] text-ink-2">昵称：{c.nickname}</p>
           <p className="mt-1 text-[12px] text-ink-2">微鸟号：{id === 'lina' ? 'lina_sqrt13' : id + '_2023'}</p>
-          <p className="mt-0.5 text-[12px] text-ink-2">地区：浙江 杭州</p>
+          <p className="mt-0.5 text-[12px] text-ink-2">地区：{REGION[id] ?? '浙江 杭州'}</p>
         </div>
       </div>
       <div className="mt-2 bg-white px-5 py-3.5">
