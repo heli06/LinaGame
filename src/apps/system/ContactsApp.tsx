@@ -48,7 +48,11 @@ export default function ContactsApp() {
               ? '对方暂时无法接听，请稍后再拨'
               : '正在呼叫…'}
           </p>
-          {connected && <p className="mt-2 text-[11px] text-white/40">你们聊了会儿桌游和跑团</p>}
+          {connected && (
+            <p className="mt-2 text-[11px] text-white/40">
+              {calling === '10086' ? '你询问了一些流量卡套餐的事宜' : '你们聊了会儿桌游和跑团'}
+            </p>
+          )}
         </div>
         <div className="mt-auto mb-24">
           <button

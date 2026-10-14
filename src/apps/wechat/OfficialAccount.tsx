@@ -63,8 +63,8 @@ export default function OfficialAccount() {
       }
     }
     setFormErr('')
-    // 只校验 10 位；填的是兔兔本人则兔兔能收到短信并进场，否则提交成功但兔兔收不到，会来催促
-    const ok = visitors.every((v) => v.phone.trim() === TUTU_PHONE)
+    // 只要任一访客填的是兔兔本人手机号，兔兔就能收到短信并进场推进剧情；否则提交成功但兔兔收不到，会来催促
+    const ok = visitors.some((v) => v.phone.trim() === TUTU_PHONE)
     dispatch({ type: ok ? 'visitorApply' : 'visitorWrong', payload: { visitors } })
     showToast('访客申请已提交')
     setSheet('none')

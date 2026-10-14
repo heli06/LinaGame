@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { ChevronLeft, MapPin, Plus, Search, ShoppingCart, Timer } from 'lucide-react'
 import { useUiStore } from '../../stores/uiStore'
 import { useProfileStore } from '../../stores/profileStore'
+import { useStoryStore } from '../../stores/storyStore'
 import { usePhoneStore } from '../../stores/phoneStore'
 import { dispatch } from '../../story/engine'
 import { OLD_ADDRESS, LINA_COMMUNITY, LINA_ROOM, normalize } from '../../story/answers'
@@ -220,7 +221,7 @@ function AddressBook() {
           />
         ))}
         {custom && (
-          <AddressRow title="莉娜" detail={custom} note="新地址" onClick={() => confirmOrder(custom, 'custom')} />
+          <AddressRow title="莉娜" detail={custom} note="新地址" onClick={() => confirmOrder(custom, 'correct')} />
         )}
         <button
           onClick={() => ui.getState().set({ taobaoView: 'newAddress' })}
@@ -348,6 +349,17 @@ function confirmOrder(addr: string, tag: string) {
     .getState()
     .placeOrder(addr, tag, { name: product.name, price: product.price, emoji: product.emoji })
   dispatch({ type: 'placeOrder', payload: { addr, tag, orderId: order.id } })
+  // 地址不对：订单照常生成，但每次下错都会收到"地址好像不太对"的短信反馈，且不推进剧情。
+  // 触发器是 once 机制，首次后会失效，故在此直接调度短信以保证可重复反馈（不在保存当下即时提示）。
+  if (tag === 'unknown') {
+    useStoryStore.getState().scheduleSms(
+      'rider',
+      '【淘了个宝】您好，您填写的地址好像不太对，请核对后重新下单',
+      6,
+      undefined,
+      order.id,
+    )
+  }
   ui.getState().set({ taobaoView: 'order', taobaoOrderId: order.id })
 }
 

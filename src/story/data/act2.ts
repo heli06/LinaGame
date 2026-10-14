@@ -1,6 +1,6 @@
 import { F } from '../flags'
 import type { PendingMsg, Trigger } from '../types'
-import { classifyAddress, chatSearchHit } from '../answers'
+import { chatSearchHit } from '../answers'
 
 const g = (from: string, text: string, delay: number, at?: boolean): PendingMsg => ({
   conv: 'group',
@@ -14,7 +14,7 @@ const g = (from: string, text: string, delay: number, at?: boolean): PendingMsg 
 const orderOld: Trigger = {
   id: 'act2-orderOld',
   on: 'placeOrder',
-  match: (p) => classifyAddress(p.addr) === 'old',
+  match: (p) => p.tag === 'old',
   effects: (p) => [
     { kind: 'flags', set: [F.orderOldPlaced, F.orderOldDone] },
     {
@@ -50,7 +50,7 @@ const askMoving: Trigger = {
 const orderCorrect: Trigger = {
   id: 'act2-orderCorrect',
   on: 'placeOrder',
-  match: (p) => classifyAddress(p.addr) === 'correct',
+  match: (p) => p.tag === 'correct',
   effects: (p) => [
     { kind: 'flags', set: [F.orderNewPlaced, F.orderNewDone] },
     {
@@ -82,22 +82,6 @@ const reportRider: Trigger = {
         g('tutu', '搜了下她公司园区好多啊……！', 7),
         g('tutu', '@雷克萨 你知道她在哪个园区吗？查到了私聊我', 8, true),
       ],
-    },
-  ],
-}
-
-/** —— 下单分支：地址不对 —— */
-const orderUnknown: Trigger = {
-  id: 'act2-orderUnknown',
-  on: 'placeOrder',
-  match: (p) => p.tag === 'unknown' || classifyAddress(p.addr) === 'unknown',
-  effects: (p) => [
-    {
-      kind: 'sms',
-      from: 'rider',
-      text: '【淘了个宝】您好，您填写的地址好像不太对，请核对后重新下单',
-      delay: 6,
-      orderId: p.orderId,
     },
   ],
 }
@@ -178,7 +162,6 @@ export const act2Triggers: Trigger[] = [
   askMoving,
   orderCorrect,
   reportRider,
-  orderUnknown,
   viewMoments,
   searchMoved,
   searchPizza,
