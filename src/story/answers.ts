@@ -37,11 +37,17 @@ export function checkBadge(input: string) {
  * 密码：无理数文章 + 昵称"孤独的根号十三"
  * √13 ≈ 3.605551 → 数字部分取 7 位 3605551，账号"音浪"缩写 Yl（大写Y小写l）
  * 莉娜群聊补充："数字长度七八位就够了，再长也记不住"
+ * 放宽判定：只要同时包含数字串 360555 与账号缩写 Yl 即通过（大小写/中间分隔不限）。
  */
 export const LINA_PASSWORD = '3605551Yl'
 
 export function checkPassword(input: string) {
-  return normalize(input) === '3605551yl'
+  const digitsOk = normalize(input).includes('360555')
+  const raw = input
+    .trim()
+    .replace(/\s+/g, '')
+    .replace(/[，、;；!！?？:："'""''()（）【】\[\]]/g, '')
+  return digitsOk && raw.includes('Yl')
 }
 
 /** 兔兔手机号（访客申请表单必须填写她的号码；可在"电话"APP 通讯录查看） */
