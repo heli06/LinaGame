@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
 import { RotateCcw } from 'lucide-react'
 import { hardRestart } from '../stores/storyStore'
+import rewardQR from '../assets/images/赞赏码.jpg'
+import { copyText } from '../utils/clipboard'
 
 const LINES = [
   '莉娜星夜兼程，一路火花带闪电地回到了家',
@@ -20,6 +22,7 @@ export default function EndPage() {
     return () => clearTimeout(id)
   }, [shown])
   const done = shown >= LINES.length
+  const [showReward, setShowReward] = useState(false)
 
   return (
     <div className="relative flex min-h-[min(844px,100dvh)] w-[min(390px,100vw)] flex-col justify-center overflow-hidden rounded-none bg-gradient-to-b from-[#1a1423] via-[#231a2e] to-[#2b1f33] px-8 noise-bg md:min-h-[720px] md:rounded-[44px] md:border-[10px] md:border-[#1b1b1f] md:shadow-[0_30px_80px_rgba(0,0,0,0.6)]">
@@ -44,9 +47,42 @@ export default function EndPage() {
           >
             <RotateCcw size={18} /> 重新体验一遍
           </button>
+          <button
+            onClick={() => setShowReward(true)}
+            className="mt-3 flex w-full items-center justify-center gap-2 rounded-2xl border border-amber-300/40 bg-amber-300/10 px-6 py-4 text-[16px] font-semibold text-amber-200 transition-all hover:bg-amber-300/20 active:scale-[0.98]"
+          >
+            赞赏作者
+          </button>
           <p className="mt-4 text-center text-[11px] text-white/35">感谢游玩</p>
         </div>
       </div>
+      {showReward && (
+        <div
+          className="absolute inset-0 z-20 flex items-center justify-center bg-black/70 px-8"
+          onClick={() => setShowReward(false)}
+        >
+          <div
+            className="w-full max-w-[300px] rounded-2xl bg-white p-6 text-center"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <p className="text-[16px] font-semibold text-ink-1">赞赏作者</p>
+            <img src={rewardQR} alt="赞赏码" className="mx-auto mt-3 w-60 rounded-lg" />
+            <button
+              onClick={() => copyText('1109840140', '已复制群号')}
+              className="mx-auto mt-3 flex items-center gap-1 text-[13px] text-ink-2 active:opacity-60"
+            >
+              游戏交流群 QQ：1109840140
+              <span className="text-[11px] text-ink-3">（点击复制）</span>
+            </button>
+            <button
+              onClick={() => setShowReward(false)}
+              className="mt-5 w-full rounded-full bg-amber-400 py-2.5 text-[14px] font-semibold text-white active:scale-[0.98]"
+            >
+              关闭
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   )
 }

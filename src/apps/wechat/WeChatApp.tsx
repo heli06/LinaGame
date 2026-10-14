@@ -5,6 +5,8 @@ import { useStoryStore, hardRestart } from '../../stores/storyStore'
 import { useChatStore } from '../../stores/chatStore'
 import { usePhoneStore } from '../../stores/phoneStore'
 import { CHAR } from '../../story/characters'
+import rewardQR from '../../assets/images/赞赏码.jpg'
+import { copyText } from '../../utils/clipboard'
 import { dispatch } from '../../story/engine'
 import Avatar from '../../components/Avatar'
 import ChatRoom from './ChatRoom'
@@ -233,6 +235,20 @@ function MeTab() {
       >
         重新开始游戏（清空存档）
       </button>
+      <div className="mt-3 rounded-xl bg-white px-5 py-4">
+        <p className="text-[15px] font-semibold text-ink-1">游戏交流群</p>
+        <button
+          onClick={() => copyText('1109840140', '已复制群号')}
+          className="mt-1 flex items-center gap-1 text-[13px] text-ink-2 active:opacity-60"
+        >
+          QQ 群号：1109840140
+          <span className="text-[11px] text-ink-3">（点击复制）</span>
+        </button>
+        <p className="mt-3 text-[15px] font-semibold text-ink-1">赞赏作者</p>
+        <div className="mt-3 flex justify-center">
+          <img src={rewardQR} alt="赞赏码" className="w-60 rounded-lg" />
+        </div>
+      </div>
       <p className="py-8 text-center text-[11px] text-ink-3">微鸟 8.0.49</p>
     </div>
   )

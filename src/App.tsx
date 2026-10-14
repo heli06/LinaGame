@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { useStoryStore } from './stores/storyStore'
 import { useStoryTicker } from './phone/useTicker'
 import { dispatch } from './story/engine'
@@ -16,23 +16,28 @@ export default function App() {
   const testFailed = useStoryStore((s) => s.flags.includes(F.testFailed))
   useStoryTicker()
 
+  // 直达真结局「预览」：?end=1 直接展示真结局页，且不写入存档（仅本次会话生效）
+  const [previewEnding] = useState(() => !!new URLSearchParams(window.location.search).get('end'))
+  const effectiveStarted = started || previewEnding
+  const effectiveEnded = ended || previewEnding
+
   useEffect(() => {
     if (started) dispatch({ type: 'gameStart', payload: {} })
   }, [started])
 
   useEffect(() => {
-    document.title = ended
+    document.title = effectiveEnded
       ? '完结撒花 · 莉娜去哪儿了'
       : badEnded
         ? '团灭之夜 · 莉娜去哪儿了'
         : '莉娜去哪儿了 · 线上跑团失联事件'
-  }, [ended, badEnded])
+  }, [effectiveEnded, badEnded])
 
   return (
     <div className="min-h-screen w-full bg-gradient-to-b from-night-1 to-night-2 noise-bg flex items-center justify-center p-0 md:p-6">
-      {!started ? (
+      {!effectiveStarted ? (
         <IntroPage />
-      ) : ended ? (
+      ) : effectiveEnded ? (
         <EndPage />
       ) : testFailed ? (
         <TestBadEndPage />
