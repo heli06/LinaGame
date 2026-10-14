@@ -13,7 +13,7 @@ import {
 import { useUiStore } from '../../stores/uiStore'
 import { useProfileStore, type VipLevel } from '../../stores/profileStore'
 import { usePhoneStore } from '../../stores/phoneStore'
-import { useStoryStore } from '../../stores/storyStore'
+import { useStoryStore, hardRestart } from '../../stores/storyStore'
 import { dispatch } from '../../story/engine'
 import { F } from '../../story/flags'
 import { CHAR } from '../../story/characters'
@@ -153,6 +153,15 @@ function SplashAd({ onDone }: { onDone: () => void }) {
   )
 }
 
+const HOT = [
+  { title: '晚风踩碎了月光', artist: '林雾野', heat: '2.3亿次播放' },
+  { title: '凌晨四点的便利店', artist: '苏白', heat: '1.9亿次播放' },
+  { title: '电子羊会梦见草原吗', artist: '像素旅人', heat: '1.7亿次播放' },
+  { title: '第99封未寄信', artist: '少女乐队', heat: '1.4亿次播放' },
+  { title: '多巴胺骗局', artist: '周既明', heat: '1.1亿次播放' },
+  { title: '把心跳调成静音', artist: '阿喻', heat: '9800万次播放' },
+] as const
+
 function Home() {
   const ui = useUiStore
   const cur = useUiStore((s) => s.yinlangView)
@@ -202,12 +211,12 @@ function Home() {
           </button>
         </div>
 
-        <p className="mb-2 px-1 text-[13px] text-white/50">为你推荐</p>
+        <p className="mb-2 mt-5 px-1 text-[13px] text-white/50">为你推荐</p>
         <div className="space-y-2">
           {[
             { name: '加班人的深夜电台', meta: '32.6万人正在听 · 你懂的' },
             { name: '跑团BGM：骰声与剑鸣', meta: 'DND桌游歌单 · 5.2万人收藏' },
-            { name: '无理数白噪音：根号十三', meta: '学习专注向 · 8.1万人收藏' },
+            { name: '白噪音：一夜好梦', meta: '助眠向 · 8.1万人收藏' },
           ].map((s) => (
             <div key={s.name} className="flex items-center gap-3 rounded-xl bg-white/5 px-4 py-3">
               <span className={`flex h-10 w-10 items-center justify-center rounded-full ${skin.card}`}>
@@ -217,6 +226,26 @@ function Home() {
                 <span className="block text-[14px] font-medium">{s.name}</span>
                 <span className="block text-[11px] text-white/50">{s.meta}</span>
               </span>
+            </div>
+          ))}
+        </div>
+
+        <p className="mb-2 px-1 text-[13px] text-white/50">近期热榜</p>
+        <div className="space-y-1.5">
+          {HOT.map((h, i) => (
+            <div key={h.title} className="flex items-center gap-3 rounded-xl bg-white/5 px-3 py-2.5">
+              <span
+                className={`w-5 shrink-0 text-center text-[15px] font-bold ${
+                  i === 0 ? 'text-[#FF4D4F]' : i === 1 ? 'text-[#FF9F1C]' : i === 2 ? 'text-[#FFC300]' : 'text-white/40'
+                }`}
+              >
+                {i + 1}
+              </span>
+              <span className="flex-1">
+                <span className="block text-[14px] font-medium text-white/90">{h.title}</span>
+                <span className="block text-[11px] text-white/50">{h.artist} · {h.heat}</span>
+              </span>
+              <Play size={14} className="shrink-0 text-white/40" />
             </div>
           ))}
         </div>
@@ -243,18 +272,46 @@ function Home() {
   )
 }
 
+const GOODS = [
+  { id: 'brush', name: '牙刷牙膏套装', emoji: '🪥', cost: 50, soldOut: true },
+  { id: 'pizza', name: '达美茵披萨优惠券', emoji: '🍕', cost: 80, soldOut: true },
+  { id: 'iphone', name: '苹果手机抽奖', emoji: '📱', cost: 200, soldOut: true },
+  { id: 'time', name: '时间穿越卡', emoji: '⏳', cost: 600, soldOut: false },
+] as const
+
+type Good = (typeof GOODS)[number]
+
 function PointsView() {
   const ui = useUiStore
   const points = useProfileStore((s) => s.points)
+  const spendPoints = useProfileStore((s) => s.spendPoints)
+  const showToast = usePhoneStore((s) => s.showToast)
   const skin = useSkin()
+
+  const redeem = (g: Good) => {
+    if (g.soldOut) {
+      showToast('已抢光，试试其他商品吧')
+      return
+    }
+    if (g.id === 'time') {
+      if (points < 600) {
+        showToast('积分不足，先去看激励视频吧')
+        return
+      }
+      spendPoints(600)
+      showToast('穿越卡已生效，正在为您选择时空坐标')
+      setTimeout(() => hardRestart(), 3000)
+    }
+  }
+
   return (
     <div className={`flex h-full flex-col text-white ${skin.page}`}>
       <Head title="积分中心" back={() => ui.getState().set({ yinlangView: 'home' })} />
-      <div className="flex-1 p-6">
+      <div className="flex-1 overflow-y-auto no-scrollbar p-6">
         <div className={`rounded-2xl p-5 shadow-xl ${skin.card}`}>
           <p className="text-[12px] text-white/70">我的积分</p>
           <p className="mt-1 text-[40px] font-bold leading-none">{points}</p>
-          <p className="mt-2 text-[11px] text-white/60">观看激励视频可获得积分，积分可在会员中心兑换体验卡</p>
+          <p className="mt-2 text-[11px] text-white/60">积分可兑换以下商品，也可在会员中心兑换体验卡</p>
         </div>
         <button
           onClick={() => ui.getState().set({ yinlangView: 'reward' })}
@@ -262,6 +319,27 @@ function PointsView() {
         >
           <Flame size={18} /> 观看激励视频 +30积分
         </button>
+
+        <div className="mt-6">
+          <p className="mb-2 text-[13px] font-semibold text-white/80">积分兑换商城</p>
+          <div className="space-y-2">
+            {GOODS.map((g) => (
+              <div key={g.id} className="flex items-center gap-3 rounded-xl bg-white/10 px-3 py-2.5">
+                <span className="text-2xl">{g.emoji}</span>
+                <span className="flex-1">
+                  <span className="block text-[14px] font-medium text-white/90">{g.name}</span>
+                  <span className="block text-[11px] text-white/50">{g.cost} 积分</span>
+                </span>
+                <button
+                  onClick={() => redeem(g)}
+                  className="rounded-full bg-gradient-to-r from-[#C026D3] to-[#7C3AED] px-4 py-1.5 text-[13px] font-semibold text-white transition active:scale-95"
+                >
+                  兑换
+                </button>
+              </div>
+            ))}
+          </div>
+        </div>
       </div>
     </div>
   )

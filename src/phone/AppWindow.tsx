@@ -3,6 +3,7 @@ import TaobaoApp from '../apps/taobao/TaobaoApp'
 import MapApp from '../apps/map/MapApp'
 import AppStoreApp from '../apps/appstore/AppStoreApp'
 import YinlangApp from '../apps/yinlang/YinlangApp'
+import GenshinApp from '../apps/genshin/GenshinApp'
 import SmsApp from '../apps/system/SmsApp'
 import ContactsApp from '../apps/system/ContactsApp'
 import SettingsApp from '../apps/system/SettingsApp'
@@ -13,6 +14,7 @@ const REGISTRY: Record<string, () => JSX.Element> = {
   map: MapApp,
   appstore: AppStoreApp,
   yinlang: YinlangApp,
+  genshin: GenshinApp,
   sms: SmsApp,
   contacts: ContactsApp,
   settings: SettingsApp,

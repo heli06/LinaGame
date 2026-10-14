@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Search, Star, Download, Check, AudioWaveform } from 'lucide-react'
+import { Search, Star, Download, Check, AudioWaveform, Gamepad2 } from 'lucide-react'
 import { usePhoneStore } from '../../stores/phoneStore'
 import { dispatch } from '../../story/engine'
 
@@ -18,6 +18,8 @@ export default function AppStoreApp() {
   const openApp = usePhoneStore((s) => s.openApp)
   const hasYinlang = installed.includes('yinlang')
   const [progress, setProgress] = useState(0)
+  const hasGenshin = installed.includes('genshin')
+  const [genProgress, setGenProgress] = useState(0)
 
   const download = () => {
     if (hasYinlang || (progress > 0 && progress < 100)) return
@@ -35,6 +37,21 @@ export default function AppStoreApp() {
 
   const state = hasYinlang ? 'installed' : progress >= 100 ? 'installed' : progress > 0 ? 'downloading' : 'none'
 
+  const downloadGenshin = () => {
+    if (hasGenshin || (genProgress > 0 && genProgress < 100)) return
+    setGenProgress(1)
+    const timer = setInterval(() => {
+      setGenProgress((p) => {
+        if (p >= 100) {
+          clearInterval(timer)
+          return 100
+        }
+        return p + 4 + Math.random() * 5
+      })
+    }, 120)
+  }
+  const genState = hasGenshin ? 'installed' : genProgress >= 100 ? 'installed' : genProgress > 0 ? 'downloading' : 'none'
+
   // 下载完成：安装到桌面（副作用移入 effect，避免渲染期更新）
   useEffect(() => {
     if (progress >= 100 && !hasYinlang) {
@@ -43,6 +60,14 @@ export default function AppStoreApp() {
       showToast('音浪已安装到桌面')
     }
   }, [progress >= 100, hasYinlang])
+
+  useEffect(() => {
+    if (genProgress >= 100 && !hasGenshin) {
+      install('genshin')
+      openApp('genshin')
+      showToast('原神已安装')
+    }
+  }, [genProgress >= 100, hasGenshin])
 
   return (
     <div className="flex h-full flex-col bg-[#F2F2F7]">
@@ -105,6 +130,55 @@ export default function AppStoreApp() {
           </p>
         </div>
 
+        <div className="mt-3 overflow-hidden rounded-2xl bg-gradient-to-br from-[#0E3A5C] via-[#14507F] to-[#1E6FB0] p-4 text-white shadow-lg">
+          <div className="flex items-center gap-3">
+            <span className="flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-[#4CC3F0] to-[#2E8FD6] shadow-lg">
+              <Gamepad2 size={30} className="text-white" />
+            </span>
+            <div className="flex-1">
+              <p className="text-[17px] font-bold">原神</p>
+              <p className="mt-0.5 text-[11px] text-white/60">开放世界 · 提瓦特大陆</p>
+              <p className="mt-1 flex items-center gap-1 text-[11px] text-white/80">
+                <Star size={10} className="fill-gold text-gold" /> 4.9 · 下载 5.2亿 · 81GB
+              </p>
+            </div>
+            <button
+              onClick={downloadGenshin}
+              disabled={genState === 'downloading'}
+              className={`flex h-9 items-center gap-1 rounded-full px-4 text-[13px] font-semibold transition active:scale-95 ${
+                genState === 'installed'
+                  ? 'bg-white/15 text-white'
+                  : genState === 'downloading'
+                    ? 'bg-white/10 text-white/60'
+                    : 'bg-white text-[#1E6FB0]'
+              }`}
+            >
+              {genState === 'installed' ? (
+                <span onClick={() => openApp('genshin')} className="flex items-center gap-1">
+                  <Check size={14} /> 打开
+                </span>
+              ) : genState === 'downloading' ? (
+                `${Math.min(99, Math.floor(genProgress))}%`
+              ) : (
+                <>
+                  <Download size={14} /> 下载
+                </>
+              )}
+            </button>
+          </div>
+          {genState === 'downloading' && (
+            <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-white/15">
+              <div
+                className="h-full rounded-full bg-gradient-to-r from-[#4CC3F0] to-[#9BE7FF] transition-all"
+                style={{ width: `${Math.min(100, genProgress)}%` }}
+              />
+            </div>
+          )}
+          <p className="mt-3 text-[11px] leading-4 text-white/50">
+            只要不失去你的崇高，整个世界都会向你敞开。
+          </p>
+        </div>
+
         <p className="mb-2 mt-5 px-1 text-[14px] font-semibold text-ink-1">本周热门</p>
         <div className="rounded-xl bg-white">
           {DECOR_APPS.map((a, i) => (
@@ -125,7 +199,6 @@ export default function AppStoreApp() {
             </div>
           ))}
         </div>
-        <p className="py-6 text-center text-[11px] text-ink-3">商店内应用纯属虚构 · 请勿当真</p>
       </div>
     </div>
   )

@@ -52,6 +52,8 @@ export const F = {
   testFailed: 'testFailed',
   gameEnded: 'gameEnded',
   badEnded: 'badEnded',
+  eggGenshin: 'eggGenshin',
+  eggTakeout: 'eggTakeout',
 } as const
 
 export const APPS = {
@@ -62,6 +64,7 @@ export const APPS = {
   sms: { name: '短信', color: '#4CAF50', icon: 'sms' },
   contacts: { name: '电话', color: '#22C55E', icon: 'phone' },
   yinlang: { name: '音浪', color: '#7C3AED', icon: 'wave' },
+  genshin: { name: '原神', color: '#4CC3F0', icon: 'game' },
 } as const
 
 export type AppId = keyof typeof APPS

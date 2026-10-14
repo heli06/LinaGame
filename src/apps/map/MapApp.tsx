@@ -117,7 +117,7 @@ const POIS: Record<MapQuery, Poi[]> = {
     },
     {
       id: 'pizza_yx',
-      name: '达美乐披萨（云栖路店）',
+      name: '达美茵披萨（云栖路店）',
       addr: '云栖路12号 · 溪墅社区1层',
       meta: '所在小区：溪墅社区 · 24小时营业',
       pos: { x: 150, y: 130 },

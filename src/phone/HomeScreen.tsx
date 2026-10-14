@@ -6,6 +6,7 @@ import {
   MessageSquare,
   Phone,
   AudioWaveform,
+  Gamepad2,
   Settings,
 } from 'lucide-react'
 import { usePhoneStore } from '../stores/phoneStore'
@@ -20,6 +21,7 @@ const ICONS: Record<string, typeof MessageCircle> = {
   sms: MessageSquare,
   contacts: Phone,
   yinlang: AudioWaveform,
+  genshin: Gamepad2,
 }
 
 export default function HomeScreen() {

@@ -7,6 +7,8 @@ import IntroPage from './pages/IntroPage'
 import EndPage from './pages/EndPage'
 import BadEndPage from './pages/BadEndPage'
 import TestBadEndPage from './pages/TestBadEndPage'
+import GenshinEggPage from './pages/GenshinEggPage'
+import TakeoutEggPage from './pages/TakeoutEggPage'
 import { F } from './story/flags'
 
 export default function App() {
@@ -14,6 +16,8 @@ export default function App() {
   const ended = useStoryStore((s) => s.flags.includes(F.gameEnded))
   const badEnded = useStoryStore((s) => s.flags.includes(F.badEnded))
   const testFailed = useStoryStore((s) => s.flags.includes(F.testFailed))
+  const eggGenshin = useStoryStore((s) => s.flags.includes(F.eggGenshin))
+  const eggTakeout = useStoryStore((s) => s.flags.includes(F.eggTakeout))
   useStoryTicker()
 
   // 直达真结局「预览」：?end=1 直接展示真结局页，且不写入存档（仅本次会话生效）
@@ -37,6 +41,10 @@ export default function App() {
     <div className="min-h-screen w-full bg-gradient-to-b from-night-1 to-night-2 noise-bg flex items-center justify-center p-0 md:p-6">
       {!effectiveStarted ? (
         <IntroPage />
+      ) : eggGenshin ? (
+        <GenshinEggPage />
+      ) : eggTakeout ? (
+        <TakeoutEggPage />
       ) : effectiveEnded ? (
         <EndPage />
       ) : testFailed ? (

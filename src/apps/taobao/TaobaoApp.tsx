@@ -7,6 +7,7 @@ import { usePhoneStore } from '../../stores/phoneStore'
 import { dispatch } from '../../story/engine'
 import { OLD_ADDRESS, LINA_COMMUNITY, LINA_ROOM, normalize } from '../../story/answers'
 import { CHAR } from '../../story/characters'
+import { F } from '../../story/flags'
 import type { Order } from '../../stores/profileStore'
 
 /** 省 → 市 可选列表（含剧情需要的 浙江省/杭州市） */
@@ -217,7 +218,11 @@ function AddressBook() {
             key={a.name}
             title={a.name}
             detail={`${a.region} ${a.detail}`}
-            onClick={() => showToast('先找莉娜要紧')}
+            onClick={() =>
+              a.name === '许温泽'
+                ? confirmOrder(`${a.region} ${a.detail}`, 'self')
+                : showToast('先找莉娜要紧')
+            }
           />
         ))}
         {custom && (
@@ -345,6 +350,11 @@ function confirmOrder(addr: string, tag: string) {
   const ui = useUiStore
   const productId = ui.getState().taobaoProduct
   const product = PRODUCTS.find((p) => p.id === productId) ?? PRODUCTS[0]
+  // 给自己（许温泽）下单：触发外卖彩蛋结局
+  if (tag === 'self') {
+    useStoryStore.getState().addFlags([F.eggTakeout])
+    return
+  }
   const order = useProfileStore
     .getState()
     .placeOrder(addr, tag, { name: product.name, price: product.price, emoji: product.emoji })

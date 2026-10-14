@@ -1,0 +1,50 @@
+import { useEffect, useState } from 'react'
+import { usePhoneStore } from '../stores/phoneStore'
+import { useStoryStore } from '../stores/storyStore'
+import { F } from '../story/flags'
+
+const LINES = [
+  '你给自己点了一顿外卖，丰盛得很。',
+  '美美吃饱后，你很快晕碳躺下了。',
+  '睡梦里，你完全忘记了一会儿要跑团的事，',
+  '也忘记了，那个失踪的莉娜……',
+]
+
+export default function TakeoutEggPage() {
+  const [shown, setShown] = useState(0)
+  useEffect(() => {
+    if (shown >= LINES.length) return
+    const id = setTimeout(() => setShown((n) => n + 1), 900)
+    return () => clearTimeout(id)
+  }, [shown])
+  const done = shown >= LINES.length
+  const back = () => {
+    useStoryStore.getState().removeFlags([F.eggTakeout])
+    usePhoneStore.getState().goHome()
+  }
+  return (
+    <div className="relative flex min-h-[min(844px,100dvh)] w-[min(390px,100vw)] flex-col justify-center overflow-hidden rounded-none bg-gradient-to-b from-[#2a1d12] via-[#3a2a18] to-[#241a10] px-8 noise-bg md:min-h-[720px] md:rounded-[44px] md:border-[10px] md:border-[#1b1b1f] md:shadow-[0_30px_80px_rgba(0,0,0,0.6)]">
+      <div className="pointer-events-none absolute -left-16 top-8 h-56 w-56 rounded-full bg-amber-400/15 blur-3xl" />
+      <div className="relative z-10">
+        <h1 className="mb-10 animate-fadeUp text-center text-[28px] font-bold text-amber-200 drop-shadow">
+          晕碳时刻 🍗
+        </h1>
+        <div className="min-h-[200px] space-y-3.5 text-[15px] leading-6 text-white/85">
+          {LINES.slice(0, shown).map((p, i) => (
+            <p key={i} className="animate-fadeUp">
+              {p}
+            </p>
+          ))}
+        </div>
+        <div className={`mt-10 transition-opacity duration-700 ${done ? 'opacity-100' : 'opacity-0'}`}>
+          <button
+            onClick={back}
+            className="flex w-full items-center justify-center gap-2 rounded-2xl border border-amber-300/40 bg-amber-300/10 px-6 py-4 text-[16px] font-semibold text-amber-200 transition-all hover:bg-amber-300/20 active:scale-[0.98]"
+          >
+            尝试回溯时间……
+          </button>
+        </div>
+      </div>
+    </div>
+  )
+}
