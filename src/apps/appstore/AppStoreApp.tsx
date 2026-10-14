@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react'
 import { Search, Star, Download, Check, AudioWaveform, Gamepad2 } from 'lucide-react'
 import { usePhoneStore } from '../../stores/phoneStore'
+import { useStoryStore } from '../../stores/storyStore'
 import { dispatch } from '../../story/engine'
+import { F } from '../../story/flags'
 
 const DECOR_APPS = [
   { name: '跳跳兔小游戏', size: '86MB', rating: 4.2, emoji: '🎮', desc: '一键跳一跳，吉星高照摇一摇' },
@@ -22,6 +24,10 @@ export default function AppStoreApp() {
   const [genProgress, setGenProgress] = useState(0)
 
   const download = () => {
+    if (!useStoryStore.getState().flags.includes(F.tutuFound)) {
+      showToast('前面的世界以后再来探索吧')
+      return
+    }
     if (hasYinlang || (progress > 0 && progress < 100)) return
     setProgress(1)
     const timer = setInterval(() => {
