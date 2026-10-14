@@ -34,6 +34,7 @@ export default function ContactsApp() {
     const isLina = calling === 'lina'
     const noAnswer = isLina && sec >= 8
     const connected = !isLina && sec >= 4
+    const callDur = connected ? Math.max(0, sec - 4) : 0
 
     return (
       <div className="relative flex h-full flex-col items-center bg-gradient-to-b from-[#26292F] via-[#1B1E24] to-[#121418]">
@@ -41,7 +42,11 @@ export default function ContactsApp() {
           <Avatar id={calling} size={96} radius={20} />
           <p className="mt-5 text-[22px] font-semibold text-white">{CHAR[calling]?.name}</p>
           <p className="mt-3 animate-breathe text-[13px] text-white/60">
-            {connected ? '通话中 00:0' + Math.min(sec, 59) : noAnswer ? '对方暂时无法接听，请稍后再拨' : '正在呼叫…'}
+            {connected
+              ? `通话中 ${String(Math.floor(callDur / 60)).padStart(2, '0')}:${String(callDur % 60).padStart(2, '0')}`
+              : noAnswer
+              ? '对方暂时无法接听，请稍后再拨'
+              : '正在呼叫…'}
           </p>
           {connected && <p className="mt-2 text-[11px] text-white/40">你们聊了会儿桌游和跑团</p>}
         </div>
@@ -67,6 +72,16 @@ export default function ContactsApp() {
         <span className="w-5" />
       </header>
       <div className="flex-1 overflow-y-auto no-scrollbar">
+        <div className="mb-2 px-4 pt-3 text-[12px] text-ink-3">我的名片</div>
+        <div className="flex w-full items-center gap-3 bg-white px-4 py-3">
+          <Avatar id="me" size={40} radius={20} />
+          <span className="flex-1">
+            <span className="block text-[15px] font-medium text-ink-1">
+              {CHAR.me.name}
+            </span>
+            <span className="block text-[11px] text-ink-3">本机号码 {CHAR.me.phone}</span>
+          </span>
+        </div>
         <div className="mb-2 px-4 pt-3 text-[12px] text-ink-3">常用联系人</div>
         {CONTACTS.map((id) => (
           <button
