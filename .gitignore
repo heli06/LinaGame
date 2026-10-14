@@ -37,3 +37,6 @@ Thumbs.db
 
 # 本地测试脚本与临时输出（playwright-cli 调试产物）
 .playwright-cli/
+
+# waoogame平台文件
+.waoogame/
