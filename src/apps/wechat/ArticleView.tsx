@@ -39,7 +39,7 @@ export default function ArticleView() {
             }}
             className="mx-auto mt-4 block max-w-[240px] overflow-hidden rounded-lg border border-black/10 transition active:scale-[0.98]"
           >
-            <Photo width={330} height={180} />
+            <Photo contain />
             <span className="block bg-[#F7F7F7] px-3 py-2 text-[11px] text-ink-3">
               {article.photoCaption ?? '点击图片放大查看'}
             </span>

@@ -270,10 +270,10 @@ function NewAddress() {
       showToast('请填写完整的收货信息')
       return
     }
-    const okName = normalize(name) === normalize(CHAR.lina.name)
-    const okPhone = phone.trim() === CHAR.lina.phone
+    const okName = name.trim().length > 0
+    const okPhone = phone.trim() === CHAR.lina.phone || phone.trim() === CHAR.me.phone
     const okRegion = province === '浙江省' && city === '杭州市'
-    const okDetail = normalize(detail) === normalize(LINA_COMMUNITY + LINA_ROOM)
+    const okDetail = normalize(detail).includes(LINA_COMMUNITY) && normalize(detail).includes(LINA_ROOM)
     const addr = `${province}${city}${detail.trim()}`
     if (!(okName && okPhone && okRegion && okDetail)) {
       showToast('订单已提交，请等待骑手反馈')
@@ -364,7 +364,7 @@ function confirmOrder(addr: string, tag: string) {
   if (tag === 'unknown') {
     useStoryStore.getState().scheduleSms(
       'rider',
-      '【淘了个宝】您好，您填写的地址好像不太对，请核对后重新下单',
+      '【淘了个宝】您好，您填写的地址或电话号码好像不太对，请核对后重新下单',
       6,
       undefined,
       order.id,

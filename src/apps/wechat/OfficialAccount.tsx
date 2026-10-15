@@ -199,7 +199,7 @@ export default function OfficialAccount() {
                 <input
                   value={badge}
                   onChange={(e) => setBadge(e.target.value)}
-                  placeholder="工号"
+                  placeholder="工号（7位数字）"
                   className="mb-3 h-11 w-full rounded-lg border border-black/15 px-3 text-[15px] text-ink-1"
                 />
                 <input

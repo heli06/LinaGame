@@ -8,8 +8,8 @@ const SIG: Record<string, string> = {
   lina: '斩尽牛杂！',
   tutu: '想吃姜母鸭了',
   nailong: '我要飞呀飞呀',
-  dandan: '死是凉爽的夏夜',
-  bobo: '大肥鱼可爱捏',
+  dandan: '💗守💗护💗全💗世💗界💗最💗好💗的💗许💗许💗',
+  bobo: '菲比啾比可爱捏',
 }
 
 /** 联系人地区（玩家许温泽在北京，其余按设定） */

@@ -1,5 +1,6 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useStoryStore } from './stores/storyStore'
+import { usePhoneStore } from './stores/phoneStore'
 import { useStoryTicker } from './phone/useTicker'
 import { dispatch } from './story/engine'
 import PhoneShell from './phone/PhoneShell'
@@ -25,8 +26,18 @@ export default function App() {
   const effectiveStarted = started || previewEnding
   const effectiveEnded = ended || previewEnding
 
+  // 记录挂载瞬间是否已进入游戏：刷新恢复出的 started 不会重复弹初始提示
+  const startedAtMount = useRef(started)
+
   useEffect(() => {
-    if (started) dispatch({ type: 'gameStart', payload: {} })
+    if (started) {
+      dispatch({ type: 'gameStart', payload: {} })
+      // 仅在本会话里「由未开始 -> 点击开始」时弹，避免刷新后重复提示
+      if (!startedAtMount.current) {
+        usePhoneStore.getState().showToast('跑团要开始了，先看看群聊吧')
+      }
+      startedAtMount.current = true
+    }
   }, [started])
 
   useEffect(() => {

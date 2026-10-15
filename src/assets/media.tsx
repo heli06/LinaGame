@@ -11,13 +11,19 @@ import boardgame from './images/桌游初具规模.jpg'
 import linaDoor from './images/莉娜住处门口图片.jpg'
 import linaBadge from './images/莉娜工牌拍照图.jpg'
 
-export type MediaProps = { width?: number; height?: number }
+export type MediaProps = { width?: number; height?: number; contain?: boolean }
 
-const img = (src: string, alt: string) => () => (
+const img = (src: string, alt: string) => ({ width, height, contain }: MediaProps) => (
   <img
     src={src}
     alt={alt}
-    style={{ display: 'block', width: 'auto', height: 'auto', maxWidth: '100%', maxHeight: '100%' }}
+    style={{
+      display: 'block',
+      width: contain ? undefined : width ? `${width}px` : undefined,
+      height: 'auto',
+      maxWidth: contain ? '100%' : width ? 'none' : '100%',
+      maxHeight: contain ? '100%' : height ? 'none' : '100%',
+    }}
   />
 )
 
