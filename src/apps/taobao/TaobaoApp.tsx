@@ -355,6 +355,8 @@ function confirmOrder(addr: string, tag: string) {
     useStoryStore.getState().addFlags([F.eggTakeout])
     return
   }
+  // 下单前先判断：旧地址是否已下过单（避免被 once 触发器吞掉反馈）
+  const alreadyOld = tag === 'old' && useStoryStore.getState().flags.includes(F.orderOldPlaced)
   const order = useProfileStore
     .getState()
     .placeOrder(addr, tag, { name: product.name, price: product.price, emoji: product.emoji })
@@ -365,6 +367,16 @@ function confirmOrder(addr: string, tag: string) {
     useStoryStore.getState().scheduleSms(
       'rider',
       '【淘了个宝】您好，您填写的地址或电话号码好像不太对，请核对后重新下单',
+      6,
+      undefined,
+      order.id,
+    )
+  }
+  // 旧地址重复下单：once 触发器已失效、不会再推进剧情，这里补发一条骑手短信给反馈
+  if (alreadyOld) {
+    useStoryStore.getState().scheduleSms(
+      'rider',
+      '【淘了个宝】您好，您的奶茶订单已送达望春小区3栋2单元501。骑手反馈：房门开着，屋里是空的。奶茶放在门把手上了，请联系收货人确认~',
       6,
       undefined,
       order.id,

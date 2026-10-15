@@ -162,12 +162,12 @@ const size4: Trigger = {
   ],
 }
 
-/** 群聊庆祝消息刷完后，玩家主动选"要上厕所的赶紧去…"，2 秒后进最终结局 */
+/** 群聊庆祝消息刷完后，玩家主动选"要上厕所的赶紧去…"，3 秒后进最终结局 */
 const toiletGo: Trigger = {
   id: 'act6-toilet-go',
   on: 'toilet',
   when: (flags) => flags.includes(F.testDone),
-  effects: [{ kind: 'end', delaySec: 2 }],
+  effects: [{ kind: 'end', delaySec: 3 }],
 }
 
 /** 答错任意一轮 → 坏结局（回退到测试最开始） */
