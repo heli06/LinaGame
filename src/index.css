@@ -22,6 +22,16 @@ body {
   -webkit-user-select: text;
 }
 
+/* 小红书小工具容器（window.xhs 注入，main.tsx 挂 in-xhs 类）：
+   容器的悬浮返回按钮压在 WebView 左上角，与游戏内各 APP 的返回按钮重合。
+   容器内为整个手机界面顶部让位；--xhs-top-inset 为按钮直径+边距的估计值，真机实测可调。
+   safe-area 变量为沉浸式机型（WebView 顶到状态栏下）兜底，普通机型该值为 0。 */
+.in-xhs .phone-inner {
+  padding-top: calc(
+    var(--xhs-top-inset, 48px) + var(--safe-area-inset-top, env(safe-area-inset-top, 0px))
+  );
+}
+
 /* 隐藏滚动条但保留滚动 */
 .no-scrollbar::-webkit-scrollbar {
   display: none;

@@ -1,5 +1,6 @@
 import { create } from 'zustand'
-import { persist } from 'zustand/middleware'
+import { createJSONStorage, persist } from 'zustand/middleware'
+import { hybridStorage } from './hybridStorage'
 import type { ChatMsg, PendingMsg, ScheduledMsg } from '../story/types'
 import { F } from '../story/flags'
 
@@ -52,11 +53,19 @@ interface StoryState {
   setTestRound: (n: number) => void
 }
 
-/** 清空所有持久化数据并重开 */
+/** 全部持久化 store 的键（本地与容器 Storage 同名，便于一并清理） */
+const STORE_KEYS = ['lina-story', 'lina-profile', 'lina-phone', 'lina-chat']
+
+/** 清空所有持久化数据并重开（本地 + 容器 Storage 一并清理） */
 export function hardRestart() {
-  for (const k of Object.keys(localStorage)) {
-    if (k.startsWith('lina-')) localStorage.removeItem(k)
+  try {
+    for (const k of Object.keys(localStorage)) {
+      if (k.startsWith('lina-')) localStorage.removeItem(k)
+    }
+  } catch {
+    /* 浏览器存储不可用时忽略 */
   }
+  STORE_KEYS.forEach((k) => hybridStorage.removeItem(k))
   window.location.reload()
 }
 
@@ -145,6 +154,7 @@ export const useStoryStore = create<StoryState>()(
     {
       name: 'lina-story',
       version: 1,
+      storage: createJSONStorage(() => hybridStorage),
       partialize: (s) => ({
         started: s.started,
         flags: s.flags,

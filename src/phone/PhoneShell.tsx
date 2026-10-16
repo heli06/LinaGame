@@ -19,7 +19,7 @@ export default function PhoneShell() {
     <div className="phone-scope relative w-[min(390px,100vw)] h-[min(844px,100dvh)] overflow-hidden bg-night-1 shadow-[0_30px_80px_rgba(0,0,0,0.6)] md:rounded-[44px] md:border-[10px] md:border-[#1b1b1f]">
       {/* 壁纸层（APP 后面隐约可见） */}
       <div className="absolute inset-0 bg-gradient-to-b from-[#17233d] via-[#101b30] to-[#0b1220]" />
-      <div className="relative z-10 flex h-full flex-col">
+      <div className="phone-inner relative z-10 flex h-full flex-col">
         <StatusBar time={fmtClock(clockSec)} />
         <div className="relative flex-1 overflow-hidden">
           {currentApp ? <AppWindow key={sessionSeq} app={currentApp} /> : <HomeScreen />}

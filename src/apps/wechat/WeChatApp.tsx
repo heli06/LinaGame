@@ -238,7 +238,7 @@ function MeTab() {
       <div className="mt-3 rounded-xl bg-white px-5 py-4">
         <p className="text-[15px] font-semibold text-ink-1">游戏交流群</p>
         <button
-          onClick={() => copyText('1109840140', '已复制群号')}
+          onClick={() => copyText('1109840140', '游戏交流群')}
           className="mt-1 flex items-center gap-1 text-[13px] text-ink-2 active:opacity-60"
         >
           QQ 群号：1109840140

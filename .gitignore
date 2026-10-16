@@ -40,3 +40,9 @@ Thumbs.db
 
 # waoogame平台文件
 .waoogame/
+
+# 小工具打包产物（构建流程可再生成）
+lina-missing-minitool.zip
+
+# 第三方 skill 下载物（可随时重新下载）
+.skill/

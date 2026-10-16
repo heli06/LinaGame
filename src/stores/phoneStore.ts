@@ -1,5 +1,6 @@
 import { create } from 'zustand'
-import { persist } from 'zustand/middleware'
+import { createJSONStorage, persist } from 'zustand/middleware'
+import { hybridStorage } from './hybridStorage'
 import { CONV_APP } from '../story/flags'
 
 export interface Banner {
@@ -64,6 +65,7 @@ export const usePhoneStore = create<PhoneState>()(
     {
       name: 'lina-phone',
       version: 1,
+      storage: createJSONStorage(() => hybridStorage),
       partialize: (s) => ({
         currentApp: s.currentApp,
         sessionSeq: s.sessionSeq,

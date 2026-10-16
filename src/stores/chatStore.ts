@@ -1,5 +1,6 @@
 import { create } from 'zustand'
-import { persist } from 'zustand/middleware'
+import { createJSONStorage, persist } from 'zustand/middleware'
+import { hybridStorage } from './hybridStorage'
 import type { ChatMsg } from '../story/types'
 import { fmtClock, useStoryStore } from './storyStore'
 import { INITIAL_MSGS } from '../story/data/history'
@@ -44,6 +45,7 @@ export const useChatStore = create<ChatState>()(
     {
       name: 'lina-chat',
       version: 1,
+      storage: createJSONStorage(() => hybridStorage),
       partialize: (s) => ({ msgs: s.msgs }),
     },
   ),

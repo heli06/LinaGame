@@ -68,7 +68,7 @@ export default function EndPage() {
             <p className="text-[16px] font-semibold text-ink-1">赞赏作者</p>
             <img src={rewardQR} alt="赞赏码" className="mx-auto mt-3 w-60 rounded-lg" />
             <button
-              onClick={() => copyText('1109840140', '已复制群号')}
+              onClick={() => copyText('1109840140', '游戏交流群')}
               className="mx-auto mt-3 flex items-center gap-1 text-[13px] text-ink-2 active:opacity-60"
             >
               游戏交流群 QQ：1109840140

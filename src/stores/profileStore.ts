@@ -1,5 +1,6 @@
 import { create } from 'zustand'
-import { persist } from 'zustand/middleware'
+import { createJSONStorage, persist } from 'zustand/middleware'
+import { hybridStorage } from './hybridStorage'
 
 export interface Order {
   id: string
@@ -120,6 +121,7 @@ export const useProfileStore = create<ProfileState>()(
     {
       name: 'lina-profile',
       version: 1,
+      storage: createJSONStorage(() => hybridStorage),
       partialize: (s) => ({
         points: s.points,
         vip: s.vip,
