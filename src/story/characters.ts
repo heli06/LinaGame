@@ -14,7 +14,7 @@ export interface Character {
   hasMoments?: boolean
   /** 10 位虚拟手机号（避免与现实 11 位手机号撞号） */
   phone?: string
-  /** 微鸟号（微信 ID），玩家自己的为 dm_xu */
+  /** 微鸟号（平台 ID），玩家自己的为 dm_xu */
   wechatId?: string
 }
 

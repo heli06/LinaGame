@@ -543,7 +543,7 @@ function ServiceView() {
   const complained = flags.includes(F.complaintSent)
   const given = flags.includes(F.contactGiven)
 
-  /** 像微信预设选项一样，点一下把玩家自己的联系方式带入输入框 */
+  /** 像微鸟预设选项一样，点一下把玩家自己的联系方式带入输入框 */
   const autoFill = () => {
     setPhone(CHAR.me.phone ?? '')
     setWx(CHAR.me.wechatId ?? '')

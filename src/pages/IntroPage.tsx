@@ -3,7 +3,7 @@ import { Search } from 'lucide-react'
 import { useStoryStore } from '../stores/storyStore'
 
 const PARAGRAPHS = [
-  '你是许温泽，是一个微信桌游群的群主。',
+  '你是许温泽，是一个微鸟桌游群的群主。',
   '群里都是读研时打桌游认识的朋友，如今大家都工作三四年了。',
   '这个周末，大家约好来一场久违的线上跑团，你当DM。',
   '跑团时间约在晚上八点。可是有个名叫莉娜的群友，到点了都没有出现。',

@@ -3,6 +3,7 @@ import { RotateCcw } from 'lucide-react'
 import { hardRestart } from '../stores/storyStore'
 import rewardQR from '../assets/images/赞赏码.jpg'
 import { copyText } from '../utils/clipboard'
+import { isXhs } from '../utils/env'
 
 const LINES = [
   '莉娜星夜兼程，一路火花带闪电地回到了家',
@@ -47,16 +48,18 @@ export default function EndPage() {
           >
             <RotateCcw size={18} /> 重新体验一遍
           </button>
-          <button
-            onClick={() => setShowReward(true)}
-            className="mt-3 flex w-full items-center justify-center gap-2 rounded-2xl border border-amber-300/40 bg-amber-300/10 px-6 py-4 text-[16px] font-semibold text-amber-200 transition-all hover:bg-amber-300/20 active:scale-[0.98]"
-          >
-            赞赏作者
-          </button>
+          {!isXhs() && (
+            <button
+              onClick={() => setShowReward(true)}
+              className="mt-3 flex w-full items-center justify-center gap-2 rounded-2xl border border-amber-300/40 bg-amber-300/10 px-6 py-4 text-[16px] font-semibold text-amber-200 transition-all hover:bg-amber-300/20 active:scale-[0.98]"
+            >
+              赞赏作者
+            </button>
+          )}
           <p className="mt-4 text-center text-[11px] text-white/35">感谢游玩</p>
         </div>
       </div>
-      {showReward && (
+      {showReward && !isXhs() && (
         <div
           className="absolute inset-0 z-20 flex items-center justify-center bg-black/70 px-8"
           onClick={() => setShowReward(false)}

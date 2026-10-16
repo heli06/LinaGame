@@ -7,6 +7,7 @@ import { usePhoneStore } from '../../stores/phoneStore'
 import { CHAR } from '../../story/characters'
 import rewardQR from '../../assets/images/赞赏码.jpg'
 import { copyText } from '../../utils/clipboard'
+import { isXhs } from '../../utils/env'
 import { dispatch } from '../../story/engine'
 import Avatar from '../../components/Avatar'
 import ChatRoom from './ChatRoom'
@@ -205,7 +206,7 @@ function DiscoverTab() {
           onClick={() => ui.getState().set({ wechatView: 'official' })}
           className="flex w-full items-center gap-3 border-b border-black/5 px-4 py-3.5 text-left active:bg-black/5"
         >
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#3370FF]/15 text-[#3370FF]">
+          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-sky/15 text-sky">
             <MessageCircle size={18} />
           </span>
           <span className="flex-1 text-[15px] text-ink-1">订阅号 · 音浪科技生活号</span>
@@ -235,20 +236,22 @@ function MeTab() {
       >
         重新开始游戏（清空存档）
       </button>
-      <div className="mt-3 rounded-xl bg-white px-5 py-4">
-        <p className="text-[15px] font-semibold text-ink-1">游戏交流群</p>
-        <button
-          onClick={() => copyText('1109840140', '游戏交流群')}
-          className="mt-1 flex items-center gap-1 text-[13px] text-ink-2 active:opacity-60"
-        >
-          QQ 群号：1109840140
-          <span className="text-[11px] text-ink-3">（点击复制）</span>
-        </button>
-        <p className="mt-3 text-[15px] font-semibold text-ink-1">赞赏作者</p>
-        <div className="mt-3 flex justify-center">
-          <img src={rewardQR} alt="赞赏码" className="w-60 rounded-lg" />
+      {!isXhs() && (
+        <div className="mt-3 rounded-xl bg-white px-5 py-4">
+          <p className="text-[15px] font-semibold text-ink-1">游戏交流群</p>
+          <button
+            onClick={() => copyText('1109840140', '游戏交流群')}
+            className="mt-1 flex items-center gap-1 text-[13px] text-ink-2 active:opacity-60"
+          >
+            QQ 群号：1109840140
+            <span className="text-[11px] text-ink-3">（点击复制）</span>
+          </button>
+          <p className="mt-3 text-[15px] font-semibold text-ink-1">赞赏作者</p>
+          <div className="mt-3 flex justify-center">
+            <img src={rewardQR} alt="赞赏码" className="w-60 rounded-lg" />
+          </div>
         </div>
-      </div>
+      )}
       <p className="py-8 text-center text-[11px] text-ink-3">微鸟 8.0.49</p>
     </div>
   )
