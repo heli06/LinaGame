@@ -35,13 +35,15 @@ export default function ChatRoom() {
   }, [conv])
 
   // 自动滚到底部：新消息到达时；但若本次会话已通过搜索定位过则不打断
+  // 注意用容器自身的 scrollTo 而不是 scrollIntoView——后者会连带滚动所有可滚动的祖先（整个页面）
   useEffect(() => {
     if (scrollTo) {
       locatedRef.current = true
       return
     }
     if (locatedRef.current) return
-    bottomRef.current?.scrollIntoView({ behavior: 'smooth' })
+    const list = listRef.current
+    if (list) list.scrollTo({ top: list.scrollHeight, behavior: 'smooth' })
   }, [msgs.length, queue.length, scrollTo])
 
   // 搜索结果点击后，滚动到对应消息并高亮一下，结束后仅清高亮（不滚底）
@@ -49,7 +51,15 @@ export default function ChatRoom() {
     if (!scrollTo) return
     const el = listRef.current?.querySelector<HTMLElement>(`[data-mid="${scrollTo}"]`)
     if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'center' })
+      // 相对列表容器手动计算居中位置，避免 scrollIntoView 连带滚动外层页面
+      const list = listRef.current
+      if (list) {
+        const listRect = list.getBoundingClientRect()
+        const elRect = el.getBoundingClientRect()
+        const top =
+          list.scrollTop + (elRect.top - listRect.top) - list.clientHeight / 2 + elRect.height / 2
+        list.scrollTo({ top: Math.max(0, top), behavior: 'smooth' })
+      }
       setHighlight(scrollTo)
       const t = setTimeout(() => setHighlight(null), 1800)
       locatedRef.current = true
@@ -104,7 +114,7 @@ export default function ChatRoom() {
         {conv !== 'lina' && <span className="w-8" />}
       </header>
 
-      <div ref={listRef} className="flex-1 overflow-y-auto no-scrollbar px-3 py-2">
+      <div ref={listRef} className="flex-1 overflow-y-auto overscroll-contain no-scrollbar px-3 py-2">
         {msgs.map((m) => (
           <MsgRow key={m.id} msg={m} conv={conv} highlight={highlight === m.id} />
         ))}

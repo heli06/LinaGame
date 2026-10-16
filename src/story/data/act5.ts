@@ -98,7 +98,7 @@ const contactSubmit: Trigger = {
       msgs: [
         { conv: 'lina', from: 'lina', type: 'text', text: '尊敬的客户，我是音浪科技的技术人员，很抱歉我们的产品给您带来了不良体验。麻烦您详细描述遇到的问题，我将及时为您解决', delay: 3 },
         { conv: 'lina', from: 'lina', type: 'text', text: '等会儿不对啊', delay: 4 },
-        { conv: 'lina', from: 'lina', type: 'text', text: '卧槽怎么是你？？？', delay: 4.5 },
+        { conv: 'lina', from: 'lina', type: 'text', text: '咦怎么是你？？？', delay: 4.5 },
         { conv: 'lina', from: 'lina', type: 'text', text: '许温泽？！！你投诉我？？？！', delay: 5 },
       ],
     },
