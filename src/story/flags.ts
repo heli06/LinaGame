@@ -54,6 +54,8 @@ export const F = {
   badEnded: 'badEnded',
   eggGenshin: 'eggGenshin',
   eggTakeout: 'eggTakeout',
+  /** 已兑换「明星桌面壁纸」（莉娜加班废案照），仅用于积分商城展示状态 */
+  eggWallpaper: 'eggWallpaper',
 } as const
 
 export const APPS = {

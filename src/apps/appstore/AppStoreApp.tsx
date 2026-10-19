@@ -4,6 +4,7 @@ import { usePhoneStore } from '../../stores/phoneStore'
 import { useStoryStore } from '../../stores/storyStore'
 import { dispatch } from '../../story/engine'
 import { F } from '../../story/flags'
+import { isYinlangUnlocked } from '../../utils/unlock'
 
 const DECOR_APPS = [
   { name: '跳跳兔小游戏', size: '86MB', rating: 4.2, emoji: '🎮', desc: '一键跳一跳，吉星高照摇一摇' },
@@ -24,7 +25,8 @@ export default function AppStoreApp() {
   const [genProgress, setGenProgress] = useState(0)
 
   const download = () => {
-    if (!useStoryStore.getState().flags.includes(F.tutuFound)) {
+    // URL 带直达口令时跳过前置剧情限制，便于分享/自测
+    if (!useStoryStore.getState().flags.includes(F.tutuFound) && !isYinlangUnlocked()) {
       showToast('前面的世界以后再来探索吧')
       return
     }

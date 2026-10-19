@@ -11,6 +11,7 @@ import TestBadEndPage from './pages/TestBadEndPage'
 import GenshinEggPage from './pages/GenshinEggPage'
 import TakeoutEggPage from './pages/TakeoutEggPage'
 import { F } from './story/flags'
+import { isYinlangUnlocked } from './utils/unlock'
 
 export default function App() {
   const started = useStoryStore((s) => s.started)
@@ -23,11 +24,21 @@ export default function App() {
 
   // 直达真结局「预览」：?end=1 直接展示真结局页，且不写入存档（仅本次会话生效）
   const [previewEnding] = useState(() => !!new URLSearchParams(window.location.search).get('end'))
-  const effectiveStarted = started || previewEnding
-  const effectiveEnded = ended || previewEnding
+  // 直达音浪：URL 带口令时跳过开场与前置限制，直接进桌面并把音浪拉起来
+  const [unlockYinlang] = useState(isYinlangUnlocked)
+  const effectiveStarted = started || previewEnding || unlockYinlang
+  // 带直达口令时不看结局/彩蛋状态，直接把手机拉起来
+  const effectiveEnded = !unlockYinlang && (ended || previewEnding)
 
   // 记录挂载瞬间是否已进入游戏：刷新恢复出的 started 不会重复弹初始提示
   const startedAtMount = useRef(started)
+
+  useEffect(() => {
+    if (!unlockYinlang) return
+    const phone = usePhoneStore.getState()
+    phone.install('yinlang')
+    phone.openApp('yinlang')
+  }, [unlockYinlang])
 
   useEffect(() => {
     if (started) {
@@ -52,6 +63,8 @@ export default function App() {
     <div className="min-h-screen w-full bg-night-1 bg-gradient-to-b from-night-1 to-night-2 noise-bg flex items-center justify-center p-0 md:p-6">
       {!effectiveStarted ? (
         <IntroPage />
+      ) : unlockYinlang ? (
+        <PhoneShell />
       ) : eggGenshin ? (
         <GenshinEggPage />
       ) : eggTakeout ? (

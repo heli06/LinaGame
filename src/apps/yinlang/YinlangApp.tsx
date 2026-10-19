@@ -13,11 +13,13 @@ import {
 import { useUiStore } from '../../stores/uiStore'
 import { useProfileStore, type VipLevel } from '../../stores/profileStore'
 import { usePhoneStore } from '../../stores/phoneStore'
-import { useStoryStore, hardRestart } from '../../stores/storyStore'
+import { useStoryStore } from '../../stores/storyStore'
 import { dispatch } from '../../story/engine'
 import { F } from '../../story/flags'
 import { CHAR } from '../../story/characters'
 import { PerfumeAd, TaobaoAd } from '../../assets/svg/ad'
+import wallpaperImg from '../../assets/images/Lolita莉娜在工位加班图.jpg'
+import { isYinlangUnlocked } from '../../utils/unlock'
 
 /** 三档账号皮肤：普通(暗紫) → VIP(宝蓝) → SVIP(黑金流光)，等级越高越华丽 */
 const SKINS = {
@@ -67,8 +69,8 @@ function useSkin(): Skin {
 /** 音浪APP：激励视频赚积分、VIP/SVIP、投诉与专属客服 */
 export default function YinlangApp() {
   const view = useUiStore((s) => s.yinlangView)
-  // 每次重新进入音浪APP都先出开屏摇一摇广告，结束后才展示APP页面
-  const [splash, setSplash] = useState(true)
+  // 每次重新进入音浪APP都先出开屏摇一摇广告，结束后才展示APP页面；直达口令下跳过
+  const [splash, setSplash] = useState(!isYinlangUnlocked())
   if (splash) return <SplashAd onDone={() => setSplash(false)} />
   switch (view) {
     case 'points':
@@ -276,7 +278,7 @@ const GOODS = [
   { id: 'brush', name: '牙刷牙膏套装', emoji: '🪥', cost: 50, soldOut: true },
   { id: 'pizza', name: '达美茵披萨优惠券', emoji: '🍕', cost: 80, soldOut: true },
   { id: 'iphone', name: '苹果手机抽奖', emoji: '📱', cost: 200, soldOut: true },
-  { id: 'time', name: '时间穿越卡', emoji: '⏳', cost: 600, soldOut: false },
+  { id: 'wallpaper', name: '明星桌面壁纸', emoji: '🖼️', cost: 90, soldOut: false },
 ] as const
 
 type Good = (typeof GOODS)[number]
@@ -287,25 +289,32 @@ function PointsView() {
   const spendPoints = useProfileStore((s) => s.spendPoints)
   const showToast = usePhoneStore((s) => s.showToast)
   const skin = useSkin()
+  const owned = useStoryStore((s) => s.flags.includes(F.eggWallpaper))
+  const addFlags = useStoryStore((s) => s.addFlags)
+  const [preview, setPreview] = useState(false)
 
   const redeem = (g: Good) => {
     if (g.soldOut) {
       showToast('已抢光，试试其他商品吧')
       return
     }
-    if (g.id === 'time') {
-      if (points < 600) {
+    if (g.id === 'wallpaper') {
+      // 已收藏过就免费再看一次，避免重复扣积分
+      if (owned) {
+        setPreview(true)
+        return
+      }
+      if (!spendPoints(g.cost)) {
         showToast('积分不足，先去看激励视频吧')
         return
       }
-      spendPoints(600)
-      showToast('穿越卡已生效，正在为您选择时空坐标')
-      setTimeout(() => hardRestart(), 3000)
+      addFlags([F.eggWallpaper])
+      setPreview(true)
     }
   }
 
   return (
-    <div className={`flex h-full flex-col text-white ${skin.page}`}>
+    <div className={`relative flex h-full flex-col text-white ${skin.page}`}>
       <Head title="积分中心" back={() => ui.getState().set({ yinlangView: 'home' })} />
       <div className="flex-1 overflow-y-auto no-scrollbar p-6">
         <div className={`rounded-2xl p-5 shadow-xl ${skin.card}`}>
@@ -334,13 +343,35 @@ function PointsView() {
                   onClick={() => redeem(g)}
                   className="rounded-full bg-[#C026D3] bg-gradient-to-r from-[#C026D3] to-[#7C3AED] px-4 py-1.5 text-[13px] font-semibold text-white transition active:scale-95"
                 >
-                  兑换
+                  {g.id === 'wallpaper' && owned ? '查看' : '兑换'}
                 </button>
               </div>
             ))}
           </div>
         </div>
       </div>
+
+      {preview && (
+        <div className="absolute inset-0 z-50 flex flex-col items-center justify-center gap-5 bg-black/90 px-6 py-8">
+          <img
+            src={wallpaperImg}
+            alt="莉娜在工位加班的样子"
+            className="max-h-[52vh] w-auto rounded-2xl object-contain shadow-2xl ring-1 ring-white/15"
+          />
+          <div className="space-y-1 text-center text-[13px] leading-6 text-white/85">
+            <p className="text-[14px] font-semibold text-white">被你发现了。</p>
+            <p>这张本来是废案，莉娜在工位加班的样子。</p>
+            <p>谢谢你陪她走到这儿。</p>
+            <p className="text-white/55">别真的设成桌面哦，莉娜会不好意思的~</p>
+          </div>
+          <button
+            onClick={() => setPreview(false)}
+            className="w-full max-w-[260px] rounded-full bg-white/15 py-3 text-[14px] font-semibold text-white transition active:scale-[0.98]"
+          >
+            收下壁纸
+          </button>
+        </div>
+      )}
     </div>
   )
 }
