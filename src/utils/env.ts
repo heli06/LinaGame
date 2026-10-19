@@ -1,14 +1,17 @@
 /**
- * 是否运行在小红书小工具容器内。
- * 容器注入 window.xhs，且 main.tsx 在渲染前已将 <html> 挂上 in-xhs 类，
- * 这里两者任一成立即判定为容器环境（用于差异化展示、规避平台合规风险）。
+ * 是否运行在受管平台容器内（小红书小工具 / 幻光文游社区播放页）。
+ * - 小红书：注入 window.xhs，main.tsx 渲染前挂 in-xhs 类；
+ * - 幻光：注入 window.LumiMakerSdk，main.tsx 渲染前挂 in-lumi 类。
+ * 在任一容器内都隐藏「外部联系方式 / 赞赏码」等可能违反平台导流、支付规则的元素。
  */
-export const isXhs = (): boolean => {
-  if (typeof document !== 'undefined' && document.documentElement.classList.contains('in-xhs')) {
-    return true
+export const isHostedContainer = (): boolean => {
+  if (typeof document !== 'undefined') {
+    const cls = document.documentElement.classList
+    if (cls.contains('in-xhs') || cls.contains('in-lumi')) return true
   }
-  if (typeof window !== 'undefined' && (window as unknown as { xhs?: unknown }).xhs) {
-    return true
+  if (typeof window !== 'undefined') {
+    const w = window as unknown as { xhs?: unknown; LumiMakerSdk?: unknown }
+    if (w.xhs || w.LumiMakerSdk) return true
   }
   return false
 }

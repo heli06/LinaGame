@@ -49,7 +49,7 @@ export default function App() {
   }, [effectiveEnded, badEnded])
 
   return (
-    <div className="min-h-screen w-full bg-gradient-to-b from-night-1 to-night-2 noise-bg flex items-center justify-center p-0 md:p-6">
+    <div className="min-h-screen w-full bg-night-1 bg-gradient-to-b from-night-1 to-night-2 noise-bg flex items-center justify-center p-0 md:p-6">
       {!effectiveStarted ? (
         <IntroPage />
       ) : eggGenshin ? (

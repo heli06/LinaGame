@@ -32,6 +32,15 @@ body {
   );
 }
 
+/* 幻光文游社区播放页（window.LumiMakerSdk 注入，main.tsx 挂 in-lumi 类）：
+   播放页外壳同样可能在顶部/角落带有平台自己的返回、状态按钮，与游戏内各 APP 的
+   返回键重合。为整个手机界面顶部让位；--lumi-top-inset 为估计值，真机实测可调。 */
+.in-lumi .phone-inner {
+  padding-top: calc(
+    var(--lumi-top-inset, 48px) + var(--safe-area-inset-top, env(safe-area-inset-top, 0px))
+  );
+}
+
 /* 隐藏滚动条但保留滚动 */
 .no-scrollbar::-webkit-scrollbar {
   display: none;
@@ -72,4 +81,16 @@ textarea:focus {
 .animate-mapJump {
   animation: mapJump 0.45s cubic-bezier(0.22, 1, 0.36, 1);
   transform-origin: center;
+}
+
+/* 渐变兜底：Tailwind 默认把 --tw-gradient-*-position 输出为空值（`;`），
+   部分平台/压缩器会丢弃空的自定义属性，导致 from-/to- 渐变失效、
+   彩色底变白、白字不可见。这里显式给出非空的百分比默认值，
+   保证渐变在任何压缩策略下都能正常渲染。 */
+*,
+::before,
+::after {
+  --tw-gradient-from-position: 0%;
+  --tw-gradient-via-position: 50%;
+  --tw-gradient-to-position: 100%;
 }

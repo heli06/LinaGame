@@ -37,7 +37,7 @@ export default function ContactsApp() {
     const callDur = connected ? Math.max(0, sec - 4) : 0
 
     return (
-      <div className="relative flex h-full flex-col items-center bg-gradient-to-b from-[#26292F] via-[#1B1E24] to-[#121418]">
+      <div className="relative flex h-full flex-col items-center bg-[#26292F] bg-gradient-to-b from-[#26292F] via-[#1B1E24] to-[#121418]">
         <div className="mt-20 flex flex-col items-center">
           <Avatar id={calling} size={96} radius={20} />
           <p className="mt-5 text-[22px] font-semibold text-white">{CHAR[calling]?.name}</p>

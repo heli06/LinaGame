@@ -7,7 +7,7 @@ import { usePhoneStore } from '../../stores/phoneStore'
 import { CHAR } from '../../story/characters'
 import rewardQR from '../../assets/images/赞赏码.jpg'
 import { copyText } from '../../utils/clipboard'
-import { isXhs } from '../../utils/env'
+import { isHostedContainer } from '../../utils/env'
 import { dispatch } from '../../story/engine'
 import Avatar from '../../components/Avatar'
 import ChatRoom from './ChatRoom'
@@ -236,7 +236,7 @@ function MeTab() {
       >
         重新开始游戏（清空存档）
       </button>
-      {!isXhs() && (
+      {!isHostedContainer() && (
         <div className="mt-3 rounded-xl bg-white px-5 py-4">
           <p className="text-[15px] font-semibold text-ink-1">游戏交流群</p>
           <button

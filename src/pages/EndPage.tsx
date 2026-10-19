@@ -3,7 +3,7 @@ import { RotateCcw } from 'lucide-react'
 import { hardRestart } from '../stores/storyStore'
 import rewardQR from '../assets/images/赞赏码.jpg'
 import { copyText } from '../utils/clipboard'
-import { isXhs } from '../utils/env'
+import { isHostedContainer } from '../utils/env'
 
 const LINES = [
   '莉娜星夜兼程，一路火花带闪电地回到了家',
@@ -26,7 +26,7 @@ export default function EndPage() {
   const [showReward, setShowReward] = useState(false)
 
   return (
-    <div className="relative flex min-h-[min(844px,100dvh)] w-[min(390px,100vw)] flex-col justify-center overflow-hidden rounded-none bg-gradient-to-b from-[#1a1423] via-[#231a2e] to-[#2b1f33] px-8 noise-bg md:min-h-[720px] md:rounded-[44px] md:border-[10px] md:border-[#1b1b1f] md:shadow-[0_30px_80px_rgba(0,0,0,0.6)]">
+    <div className="relative flex min-h-[min(844px,100dvh)] w-[min(390px,100vw)] flex-col justify-center overflow-hidden rounded-none bg-[#1a1423] bg-gradient-to-b from-[#1a1423] via-[#231a2e] to-[#2b1f33] px-8 noise-bg md:min-h-[720px] md:rounded-[44px] md:border-[10px] md:border-[#1b1b1f] md:shadow-[0_30px_80px_rgba(0,0,0,0.6)]">
       <div className="pointer-events-none absolute -left-16 top-8 h-56 w-56 rounded-full bg-amber-400/15 blur-3xl" />
       <div className="pointer-events-none absolute -right-12 bottom-24 h-48 w-48 rounded-full bg-rose-400/10 blur-3xl" />
 
@@ -48,7 +48,7 @@ export default function EndPage() {
           >
             <RotateCcw size={18} /> 重新体验一遍
           </button>
-          {!isXhs() && (
+          {!isHostedContainer() && (
             <button
               onClick={() => setShowReward(true)}
               className="mt-3 flex w-full items-center justify-center gap-2 rounded-2xl border border-amber-300/40 bg-amber-300/10 px-6 py-4 text-[16px] font-semibold text-amber-200 transition-all hover:bg-amber-300/20 active:scale-[0.98]"
@@ -59,7 +59,7 @@ export default function EndPage() {
           <p className="mt-4 text-center text-[11px] text-white/35">感谢游玩</p>
         </div>
       </div>
-      {showReward && !isXhs() && (
+      {showReward && !isHostedContainer() && (
         <div
           className="absolute inset-0 z-20 flex items-center justify-center bg-black/70 px-8"
           onClick={() => setShowReward(false)}

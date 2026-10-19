@@ -46,3 +46,9 @@ lina-missing-minitool.zip
 
 # 第三方 skill 下载物（可随时重新下载）
 .skill/
+
+# lumimaker 平台身份记录（账号 / 作品 ID，环境相关）
+.lumimaker/
+
+# lumimaker 同步的编辑器 AI 技能（可重新生成）
+.workbuddy/

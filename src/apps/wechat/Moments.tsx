@@ -21,7 +21,7 @@ export default function Moments() {
 
       <div className="flex-1 overflow-y-auto no-scrollbar">
         {/* 封面 */}
-        <div className="relative h-44 bg-gradient-to-br from-[#2C3A59] via-[#1F2B45] to-[#141B2D]">
+        <div className="relative h-44 bg-[#2C3A59] bg-gradient-to-br from-[#2C3A59] via-[#1F2B45] to-[#141B2D]">
           <div className="absolute -bottom-6 right-4 flex items-end gap-3">
             <span className="text-[15px] font-semibold text-white drop-shadow">雷克萨</span>
             <Avatar id="me" size={60} radius={9} />

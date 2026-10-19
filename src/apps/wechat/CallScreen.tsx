@@ -20,7 +20,7 @@ export default function CallScreen() {
   }, [sec, ended])
 
   return (
-    <div className="relative flex h-full flex-col items-center bg-gradient-to-b from-[#282C34] via-[#1E2229] to-[#16181D]">
+    <div className="relative flex h-full flex-col items-center bg-[#282C34] bg-gradient-to-b from-[#282C34] via-[#1E2229] to-[#16181D]">
       <div className="mt-20 flex flex-col items-center">
         <Avatar id={target} size={92} radius={14} />
         <p className="mt-5 text-[22px] font-semibold text-white">{target === 'lina' ? '莉娜' : target}</p>

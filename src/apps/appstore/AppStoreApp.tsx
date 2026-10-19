@@ -87,9 +87,9 @@ export default function AppStoreApp() {
 
       <div className="flex-1 overflow-y-auto no-scrollbar p-3">
         {/* 音浪 大卡 */}
-        <div className="overflow-hidden rounded-2xl bg-gradient-to-br from-[#1A1030] via-[#241543] to-[#3A1D5C] p-4 text-white shadow-lg">
+        <div className="overflow-hidden rounded-2xl bg-[#1A1030] bg-gradient-to-br from-[#1A1030] via-[#241543] to-[#3A1D5C] p-4 text-white shadow-lg">
           <div className="flex items-center gap-3">
-            <span className="flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-[#7C3AED] to-[#C026D3] shadow-lg">
+            <span className="flex h-16 w-16 items-center justify-center rounded-2xl bg-[#7C3AED] bg-gradient-to-br from-[#7C3AED] to-[#C026D3] shadow-lg">
               <AudioWaveform size={30} className="text-white" />
             </span>
             <div className="flex-1">
@@ -126,7 +126,7 @@ export default function AppStoreApp() {
           {state === 'downloading' && (
             <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-white/15">
               <div
-                className="h-full rounded-full bg-gradient-to-r from-[#C026D3] to-[#FFC300] transition-all"
+                className="h-full rounded-full bg-[#C026D3] bg-gradient-to-r from-[#C026D3] to-[#FFC300] transition-all"
                 style={{ width: `${Math.min(100, progress)}%` }}
               />
             </div>
@@ -136,9 +136,9 @@ export default function AppStoreApp() {
           </p>
         </div>
 
-        <div className="mt-3 overflow-hidden rounded-2xl bg-gradient-to-br from-[#0E3A5C] via-[#14507F] to-[#1E6FB0] p-4 text-white shadow-lg">
+        <div className="mt-3 overflow-hidden rounded-2xl bg-[#0E3A5C] bg-gradient-to-br from-[#0E3A5C] via-[#14507F] to-[#1E6FB0] p-4 text-white shadow-lg">
           <div className="flex items-center gap-3">
-            <span className="flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-[#4CC3F0] to-[#2E8FD6] shadow-lg">
+            <span className="flex h-16 w-16 items-center justify-center rounded-2xl bg-[#4CC3F0] bg-gradient-to-br from-[#4CC3F0] to-[#2E8FD6] shadow-lg">
               <Gamepad2 size={30} className="text-white" />
             </span>
             <div className="flex-1">
@@ -175,7 +175,7 @@ export default function AppStoreApp() {
           {genState === 'downloading' && (
             <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-white/15">
               <div
-                className="h-full rounded-full bg-gradient-to-r from-[#4CC3F0] to-[#9BE7FF] transition-all"
+                className="h-full rounded-full bg-[#4CC3F0] bg-gradient-to-r from-[#4CC3F0] to-[#9BE7FF] transition-all"
                 style={{ width: `${Math.min(100, genProgress)}%` }}
               />
             </div>

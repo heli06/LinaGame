@@ -1,11 +1,16 @@
 {
-  "name": "lina-missing",
+  "name": "莉娜去哪儿了：线上跑团失联事件",
+  "slug": "lina-missing",
   "private": true,
-  "version": "1.0.0",
+  "version": "1.0.2",
+  "data_ver": "1",
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "dev:demo": "vite",
     "build": "tsc -b && vite build && node scripts/fix-classic-script.mjs",
+    "build:demo": "tsc -b && vite build && node scripts/fix-classic-script.mjs",
+    "validate": "node scripts/validate.mjs",
     "preview": "vite preview"
   },
   "dependencies": {
@@ -19,6 +24,7 @@
     "zustand": "^4.5.5"
   },
   "devDependencies": {
+    "@66rpg/lumimaker": "^0.1.56",
     "@types/react": "^18.3.12",
     "@types/react-dom": "^18.3.1",
     "@vitejs/plugin-react": "^4.3.4",

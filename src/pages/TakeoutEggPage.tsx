@@ -23,7 +23,7 @@ export default function TakeoutEggPage() {
     usePhoneStore.getState().goHome()
   }
   return (
-    <div className="relative flex min-h-[min(844px,100dvh)] w-[min(390px,100vw)] flex-col justify-center overflow-hidden rounded-none bg-gradient-to-b from-[#2a1d12] via-[#3a2a18] to-[#241a10] px-8 noise-bg md:min-h-[720px] md:rounded-[44px] md:border-[10px] md:border-[#1b1b1f] md:shadow-[0_30px_80px_rgba(0,0,0,0.6)]">
+    <div className="relative flex min-h-[min(844px,100dvh)] w-[min(390px,100vw)] flex-col justify-center overflow-hidden rounded-none bg-[#2a1d12] bg-gradient-to-b from-[#2a1d12] via-[#3a2a18] to-[#241a10] px-8 noise-bg md:min-h-[720px] md:rounded-[44px] md:border-[10px] md:border-[#1b1b1f] md:shadow-[0_30px_80px_rgba(0,0,0,0.6)]">
       <div className="pointer-events-none absolute -left-16 top-8 h-56 w-56 rounded-full bg-amber-400/15 blur-3xl" />
       <div className="relative z-10">
         <h1 className="mb-10 animate-fadeUp text-center text-[28px] font-bold text-amber-200 drop-shadow">

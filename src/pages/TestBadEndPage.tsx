@@ -43,7 +43,7 @@ export default function TestBadEndPage() {
   }
 
   return (
-    <div className="relative flex min-h-[min(844px,100dvh)] w-[min(390px,100vw)] flex-col justify-center overflow-hidden rounded-none bg-gradient-to-b from-[#1c1414] via-[#241a1a] to-[#2c1f1f] px-8 noise-bg md:min-h-[720px] md:rounded-[44px] md:border-[10px] md:border-[#1b1b1f] md:shadow-[0_30px_80px_rgba(0,0,0,0.6)]">
+    <div className="relative flex min-h-[min(844px,100dvh)] w-[min(390px,100vw)] flex-col justify-center overflow-hidden rounded-none bg-[#1c1414] bg-gradient-to-b from-[#1c1414] via-[#241a1a] to-[#2c1f1f] px-8 noise-bg md:min-h-[720px] md:rounded-[44px] md:border-[10px] md:border-[#1b1b1f] md:shadow-[0_30px_80px_rgba(0,0,0,0.6)]">
       <div className="pointer-events-none absolute -left-16 top-8 h-56 w-56 rounded-full bg-rose-500/15 blur-3xl" />
       <div className="pointer-events-none absolute -right-12 bottom-24 h-48 w-48 rounded-full bg-amber-400/10 blur-3xl" />
 

@@ -23,10 +23,10 @@ import { PerfumeAd, TaobaoAd } from '../../assets/svg/ad'
 const SKINS = {
   none: {
     page: 'bg-[#12101A]',
-    head: 'bg-gradient-to-b from-[#241543] to-[#12101A]',
+    head: 'bg-[#241543] bg-gradient-to-b from-[#241543] to-[#12101A]',
     bar: 'bg-[#181422]',
-    card: 'bg-gradient-to-br from-[#C026D3] to-[#7C3AED]',
-    btn: 'bg-gradient-to-r from-[#C026D3] to-[#7C3AED]',
+    card: 'bg-[#C026D3] bg-gradient-to-br from-[#C026D3] to-[#7C3AED]',
+    btn: 'bg-[#C026D3] bg-gradient-to-r from-[#C026D3] to-[#7C3AED]',
     chipActive: 'bg-[#C026D3] font-semibold',
     accent: 'text-[#C026D3]',
     soft: 'bg-[#7C3AED]/20 text-[#C4B5FD] ring-[#7C3AED]/40',
@@ -34,10 +34,10 @@ const SKINS = {
   },
   vip: {
     page: 'bg-[#0A1226]',
-    head: 'bg-gradient-to-b from-[#16294F] to-[#0A1226]',
+    head: 'bg-[#16294F] bg-gradient-to-b from-[#16294F] to-[#0A1226]',
     bar: 'bg-[#0E1B36]',
-    card: 'bg-gradient-to-br from-[#2563EB] to-[#1E40AF]',
-    btn: 'bg-gradient-to-r from-[#3B82F6] to-[#1D4ED8]',
+    card: 'bg-[#2563EB] bg-gradient-to-br from-[#2563EB] to-[#1E40AF]',
+    btn: 'bg-[#3B82F6] bg-gradient-to-r from-[#3B82F6] to-[#1D4ED8]',
     chipActive: 'bg-[#2563EB] font-semibold',
     accent: 'text-[#60A5FA]',
     soft: 'bg-[#2563EB]/20 text-[#93C5FD] ring-[#3B82F6]/40',
@@ -45,14 +45,14 @@ const SKINS = {
   },
   svip: {
     page: 'bg-[#0D0A03]',
-    head: 'bg-gradient-to-b from-[#2A1F08] to-[#0D0A03]',
+    head: 'bg-[#2A1F08] bg-gradient-to-b from-[#2A1F08] to-[#0D0A03]',
     bar: 'bg-[#171106]',
-    card: 'bg-gradient-to-br from-[#4A3608] to-[#191307] ring-1 ring-gold/60 shadow-[0_0_18px_rgba(255,195,0,0.28)]',
-    btn: 'bg-gradient-to-r from-[#FFC300] to-[#B8860B]',
-    chipActive: 'bg-gradient-to-r from-[#FFC300] to-[#B8860B] font-semibold text-[#1E1E1E]',
+    card: 'bg-[#4A3608] bg-gradient-to-br from-[#4A3608] to-[#191307] ring-1 ring-gold/60 shadow-[0_0_18px_rgba(255,195,0,0.28)]',
+    btn: 'bg-[#FFC300] bg-gradient-to-r from-[#FFC300] to-[#B8860B]',
+    chipActive: 'bg-[#FFC300] bg-gradient-to-r from-[#FFC300] to-[#B8860B] font-semibold text-[#1E1E1E]',
     accent: 'text-gold',
     soft: 'bg-gold/15 text-gold ring-gold/40',
-    bubble: 'bg-gradient-to-r from-[#FFC300] to-[#B8860B] text-[#1E1E1E]',
+    bubble: 'bg-[#FFC300] bg-gradient-to-r from-[#FFC300] to-[#B8860B] text-[#1E1E1E]',
   },
 } as const
 
@@ -119,7 +119,7 @@ function SplashAd({ onDone }: { onDone: () => void }) {
   return (
     <div
       onClick={toTaobao}
-      className="relative flex h-full w-full cursor-pointer flex-col items-center justify-center bg-gradient-to-b from-[#0b0b0b] to-black"
+      className="relative flex h-full w-full cursor-pointer flex-col items-center justify-center bg-[#0b0b0b] bg-gradient-to-b from-[#0b0b0b] to-black"
     >
       <TaobaoAd width={330} height={200} />
       <p className="mt-8 text-[14px] font-semibold text-white/80">双11提前购 · 全场5折起</p>
@@ -203,7 +203,7 @@ function Home() {
           </button>
           <button
             onClick={() => ui.getState().set({ yinlangView: 'vip' })}
-            className="rounded-2xl bg-gradient-to-br from-[#3A2E14] to-[#1E1A0E] p-4 text-left shadow-lg ring-1 ring-gold/40 transition active:scale-[0.97]"
+            className="rounded-2xl bg-[#3A2E14] bg-gradient-to-br from-[#3A2E14] to-[#1E1A0E] p-4 text-left shadow-lg ring-1 ring-gold/40 transition active:scale-[0.97]"
           >
             <Crown size={20} className="text-gold" />
             <p className="mt-2 text-[15px] font-bold text-gold">会员中心</p>
@@ -332,7 +332,7 @@ function PointsView() {
                 </span>
                 <button
                   onClick={() => redeem(g)}
-                  className="rounded-full bg-gradient-to-r from-[#C026D3] to-[#7C3AED] px-4 py-1.5 text-[13px] font-semibold text-white transition active:scale-95"
+                  className="rounded-full bg-[#C026D3] bg-gradient-to-r from-[#C026D3] to-[#7C3AED] px-4 py-1.5 text-[13px] font-semibold text-white transition active:scale-95"
                 >
                   兑换
                 </button>
@@ -397,7 +397,7 @@ function RewardView() {
         ) : (
           <button
             onClick={claim}
-            className="animate-popIn rounded-full bg-gradient-to-r from-[#C026D3] to-[#7C3AED] px-8 py-3 text-[15px] font-bold text-white shadow-lg active:scale-95"
+            className="animate-popIn rounded-full bg-[#C026D3] bg-gradient-to-r from-[#C026D3] to-[#7C3AED] px-8 py-3 text-[15px] font-bold text-white shadow-lg active:scale-95"
           >
             领取 +30 积分
           </button>
@@ -429,7 +429,7 @@ function VipView() {
     <div className={`flex h-full flex-col text-white ${useSkin().page}`}>
       <Head title="会员中心" back={() => ui.getState().set({ yinlangView: 'home' })} />
       <div className="flex-1 overflow-y-auto no-scrollbar p-4">
-        <div className="rounded-2xl bg-gradient-to-r from-[#3A3A3A] to-[#1E1E1E] p-5 ring-1 ring-white/10">
+        <div className="rounded-2xl bg-[#3A3A3A] bg-gradient-to-r from-[#3A3A3A] to-[#1E1E1E] p-5 ring-1 ring-white/10">
           <p className="text-[13px] font-semibold text-white/80">VIP 一天体验卡</p>
           <p className="mt-1 text-[11px] leading-4 text-white/50">广告加速通道 · 反馈优先处理</p>
           <div className="mt-3 flex items-center justify-between">
@@ -441,14 +441,14 @@ function VipView() {
             ) : (
               <button
                 onClick={() => redeem('vip', 30)}
-                className="rounded-full bg-gradient-to-r from-[#E0E0E0] to-[#BDBDB2] px-4 py-1.5 text-[13px] font-bold text-[#333] active:scale-95"
+                className="rounded-full bg-[#E0E0E0] bg-gradient-to-r from-[#E0E0E0] to-[#BDBDB2] px-4 py-1.5 text-[13px] font-bold text-[#333] active:scale-95"
               >
                 立即兑换
               </button>
             )}
           </div>
         </div>
-        <div className="mt-4 rounded-2xl bg-gradient-to-r from-[#5C4A16] to-[#2A1F08] p-5 ring-1 ring-gold/50 shadow-lg shadow-gold/10">
+        <div className="mt-4 rounded-2xl bg-[#5C4A16] bg-gradient-to-r from-[#5C4A16] to-[#2A1F08] p-5 ring-1 ring-gold/50 shadow-lg shadow-gold/10">
           <p className="flex items-center gap-1.5 text-[14px] font-bold text-gold">
             <Crown size={15} /> SVIP 一天体验卡
           </p>
@@ -460,7 +460,7 @@ function VipView() {
             ) : (
               <button
                 onClick={() => redeem('svip', 60)}
-                className="rounded-full bg-gradient-to-r from-[#FFC300] to-[#B8860B] px-4 py-1.5 text-[13px] font-bold text-[#1E1E1E] active:scale-95"
+                className="rounded-full bg-[#FFC300] bg-gradient-to-r from-[#FFC300] to-[#B8860B] px-4 py-1.5 text-[13px] font-bold text-[#1E1E1E] active:scale-95"
               >
                 立即兑换
               </button>
@@ -620,7 +620,7 @@ function ServiceView() {
             />
             <button
               onClick={giveContact}
-              className="w-full rounded-full bg-gradient-to-r from-[#FFC300] to-[#B8860B] py-2.5 text-[14px] font-bold text-[#1E1E1E] active:scale-[0.98]"
+              className="w-full rounded-full bg-[#FFC300] bg-gradient-to-r from-[#FFC300] to-[#B8860B] py-2.5 text-[14px] font-bold text-[#1E1E1E] active:scale-[0.98]"
             >
               发送给专属客服
             </button>
@@ -641,7 +641,7 @@ function maskPhone(p: string) {
 function LevelBadge({ level }: { level: VipLevel }) {
   if (level === 'svip')
     return (
-      <span className="rounded-sm bg-gradient-to-r from-[#FFC300] to-[#B8860B] px-1.5 py-px text-[10px] font-bold text-[#1E1E1E]">
+      <span className="rounded-sm bg-[#FFC300] bg-gradient-to-r from-[#FFC300] to-[#B8860B] px-1.5 py-px text-[10px] font-bold text-[#1E1E1E]">
         SVIP
       </span>
     )

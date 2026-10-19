@@ -83,7 +83,7 @@ export default function TaobaoApp() {
 
 function Head({ title, back }: { title: string; back?: () => void }) {
   return (
-    <header className="flex h-12 shrink-0 items-center gap-1 bg-gradient-to-b from-[#FF7043] to-[#F4511E] px-2 text-white">
+    <header className="flex h-12 shrink-0 items-center gap-1 bg-[#F4511E] bg-gradient-to-b from-[#FF7043] to-[#F4511E] px-2 text-white">
       {back && (
         <button onClick={back} className="p-1">
           <ChevronLeft size={24} />
@@ -100,7 +100,7 @@ function Home() {
   const orders = useProfileStore((s) => s.orders)
   return (
     <div className="flex h-full flex-col bg-[#F5F5F5]">
-      <header className="flex h-14 shrink-0 items-center gap-2 bg-gradient-to-b from-[#FF7043] to-[#F4511E] px-4 text-white">
+      <header className="flex h-14 shrink-0 items-center gap-2 bg-[#F4511E] bg-gradient-to-b from-[#FF7043] to-[#F4511E] px-4 text-white">
         <span className="text-[17px] font-bold italic">淘了个宝</span>
         <span className="rounded bg-white/20 px-1.5 py-0.5 text-[10px]">闪购</span>
         <div className="ml-auto flex items-center gap-1.5 rounded-full bg-white/95 px-3 py-1.5 text-[12px] text-ink-1">
@@ -109,7 +109,7 @@ function Home() {
         </div>
       </header>
       <div className="flex-1 overflow-y-auto no-scrollbar p-3">
-        <div className="mb-3 overflow-hidden rounded-xl bg-gradient-to-r from-[#FFB300] to-[#FF7043] p-4 text-white">
+        <div className="mb-3 overflow-hidden rounded-xl bg-[#FF7043] bg-gradient-to-r from-[#FFB300] to-[#FF7043] p-4 text-white">
           <p className="text-[15px] font-bold">闪购到家 · 最快30分钟</p>
           <p className="mt-1 text-[11px] opacity-85">深夜奶茶续命专列，骑手为您探路</p>
         </div>
@@ -145,7 +145,7 @@ function Home() {
 function ProductCard({ name, price, tag, emoji, onClick }: any) {
   return (
     <button onClick={onClick} className="overflow-hidden rounded-xl bg-white text-left shadow-sm transition active:scale-[0.97]">
-      <div className="flex h-28 items-center justify-center bg-gradient-to-br from-[#FFF3E0] to-[#FFE0B2] text-5xl">
+      <div className="flex h-28 items-center justify-center bg-[#FFF3E0] bg-gradient-to-br from-[#FFF3E0] to-[#FFE0B2] text-5xl">
         {emoji}
       </div>
       <div className="p-2.5">
@@ -168,7 +168,7 @@ function ProductView() {
     <div className="flex h-full flex-col bg-white">
       <Head title="商品详情" back={() => ui.getState().set({ taobaoView: 'home' })} />
       <div className="flex-1 overflow-y-auto no-scrollbar">
-        <div className="flex h-52 items-center justify-center bg-gradient-to-br from-[#FFF3E0] to-[#FFCC80] text-[110px]">{product.emoji}</div>
+        <div className="flex h-52 items-center justify-center bg-[#FFF3E0] bg-gradient-to-br from-[#FFF3E0] to-[#FFCC80] text-[110px]">{product.emoji}</div>
         <div className="p-4">
           <p className="flex items-baseline gap-2">
             <span className="text-[22px] font-bold text-[#F4511E]">¥{product.price}</span>
@@ -190,7 +190,7 @@ function ProductView() {
         <span className="text-[12px] text-ink-3">合计 ¥{(Number(product.price) * count).toFixed(1)}</span>
         <button
           onClick={() => ui.getState().set({ taobaoView: 'address' })}
-          className="flex-1 rounded-full bg-gradient-to-r from-[#FF7043] to-[#F4511E] py-3 text-[15px] font-semibold text-white shadow-md shadow-orange-300 active:scale-[0.98]"
+          className="flex-1 rounded-full bg-[#F4511E] bg-gradient-to-r from-[#FF7043] to-[#F4511E] py-3 text-[15px] font-semibold text-white shadow-md shadow-orange-300 active:scale-[0.98]"
         >
           选择地址下单
         </button>
@@ -337,7 +337,7 @@ function NewAddress() {
         </div>
         <button
           onClick={save}
-          className="mt-4 w-full rounded-full bg-gradient-to-r from-[#FF7043] to-[#F4511E] py-3 text-[15px] font-semibold text-white shadow-md active:scale-[0.98]"
+          className="mt-4 w-full rounded-full bg-[#F4511E] bg-gradient-to-r from-[#FF7043] to-[#F4511E] py-3 text-[15px] font-semibold text-white shadow-md active:scale-[0.98]"
         >
           保存并下单
         </button>

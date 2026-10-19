@@ -24,7 +24,7 @@ export default function IntroPage() {
   const done = shown >= PARAGRAPHS.length
 
   return (
-    <div className="relative flex min-h-[min(844px,100dvh)] w-[min(390px,100vw)] flex-col justify-center overflow-hidden rounded-none bg-gradient-to-b from-[#0B1220] via-[#101B30] to-[#111827] px-8 noise-bg md:min-h-[720px] md:rounded-[44px] md:border-[10px] md:border-[#1b1b1f] md:shadow-[0_30px_80px_rgba(0,0,0,0.6)]">
+    <div className="relative flex min-h-[min(844px,100dvh)] w-[min(390px,100vw)] flex-col justify-center overflow-hidden rounded-none bg-[#0B1220] bg-gradient-to-b from-[#0B1220] via-[#101B30] to-[#111827] px-8 noise-bg md:min-h-[720px] md:rounded-[44px] md:border-[10px] md:border-[#1b1b1f] md:shadow-[0_30px_80px_rgba(0,0,0,0.6)]">
       {/* 悬浮微光 */}
       <div className="pointer-events-none absolute -left-20 top-10 h-64 w-64 rounded-full bg-[#10AEFF]/10 blur-3xl" />
       <div className="pointer-events-none absolute -right-16 bottom-16 h-56 w-56 rounded-full bg-wechat-green/10 blur-3xl" />

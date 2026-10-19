@@ -58,7 +58,7 @@ export default function SmsApp() {
   // 会话列表
   return (
     <div className="flex h-full flex-col bg-[#F2F2F7]">
-      <header className="flex h-14 shrink-0 items-center justify-center bg-gradient-to-b from-[#4CAF50] to-[#388E3C] text-[16px] font-semibold text-white">
+      <header className="flex h-14 shrink-0 items-center justify-center bg-[#4CAF50] bg-gradient-to-b from-[#4CAF50] to-[#388E3C] text-[16px] font-semibold text-white">
         短信
       </header>
       <div className="flex-1 overflow-y-auto no-scrollbar">

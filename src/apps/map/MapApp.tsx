@@ -186,7 +186,7 @@ export default function MapApp() {
 
   return (
     <div className="flex h-full flex-col bg-[#F2F5F9]">
-      <header className="flex h-14 shrink-0 items-center gap-2 bg-gradient-to-b from-[#10AEFF] to-[#0288D1] px-2 text-white">
+      <header className="flex h-14 shrink-0 items-center gap-2 bg-[#10AEFF] bg-gradient-to-b from-[#10AEFF] to-[#0288D1] px-2 text-white">
         {query !== 'none' && (
           <button
             onClick={() => {
