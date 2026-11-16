@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { usePhoneStore } from '../stores/phoneStore'
 import { useStoryStore } from '../stores/storyStore'
 import { F } from '../story/flags'
+import { useRewardRetry } from '../utils/useRewardRetry'
 
 const LINES = [
   '你给自己点了一顿外卖，丰盛得很。',
@@ -22,6 +23,8 @@ export default function TakeoutEggPage() {
     useStoryStore.getState().removeFlags([F.eggTakeout])
     usePhoneStore.getState().goHome()
   }
+  const { run, busy, label } = useRewardRetry(back)
+
   return (
     <div className="relative flex min-h-[min(844px,100dvh)] w-[min(390px,100vw)] flex-col justify-center overflow-hidden rounded-none bg-[#2a1d12] bg-gradient-to-b from-[#2a1d12] via-[#3a2a18] to-[#241a10] px-8 noise-bg md:min-h-[720px] md:rounded-[44px] md:border-[10px] md:border-[#1b1b1f] md:shadow-[0_30px_80px_rgba(0,0,0,0.6)]">
       <div className="pointer-events-none absolute -left-16 top-8 h-56 w-56 rounded-full bg-amber-400/15 blur-3xl" />
@@ -38,10 +41,11 @@ export default function TakeoutEggPage() {
         </div>
         <div className={`mt-10 transition-opacity duration-700 ${done ? 'opacity-100' : 'opacity-0'}`}>
           <button
-            onClick={back}
-            className="flex w-full items-center justify-center gap-2 rounded-2xl border border-amber-300/40 bg-amber-300/10 px-6 py-4 text-[16px] font-semibold text-amber-200 transition-all hover:bg-amber-300/20 active:scale-[0.98]"
+            onClick={run}
+            disabled={busy}
+            className="flex w-full items-center justify-center gap-2 rounded-2xl border border-amber-300/40 bg-amber-300/10 px-6 py-4 text-[16px] font-semibold text-amber-200 transition-all hover:bg-amber-300/20 active:scale-[0.98] disabled:opacity-60"
           >
-            尝试回溯时间……
+            {label('尝试回溯时间……')}
           </button>
         </div>
       </div>

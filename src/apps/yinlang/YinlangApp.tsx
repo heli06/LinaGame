@@ -20,6 +20,7 @@ import { CHAR } from '../../story/characters'
 import { PerfumeAd, TaobaoAd } from '../../assets/svg/ad'
 import wallpaperImg from '../../assets/images/Lolita莉娜在工位加班图.jpg'
 import { isYinlangUnlocked } from '../../utils/unlock'
+import { isIqiyiContainer, playRewardAd } from '../../utils/rewardAd'
 
 /** 三档账号皮肤：普通(暗紫) → VIP(宝蓝) → SVIP(黑金流光)，等级越高越华丽 */
 const SKINS = {
@@ -107,8 +108,27 @@ function Head({ title, back }: { title: string; back: () => void }) {
  *  跳过按钮故意做得极小、几乎看不清、难以点中；点到广告则自动跳转淘了个宝。 */
 function SplashAd({ onDone }: { onDone: () => void }) {
   const [count, setCount] = useState(5)
+  const [adBusy, setAdBusy] = useState(false)
   const openApp = usePhoneStore((s) => s.openApp)
+  const showToast = usePhoneStore((s) => s.showToast)
   const toTaobao = () => openApp('taobao')
+  // 爱奇艺容器：点开屏广告改为看激励广告，看完（1001）直接跳过开屏进入音浪（不再跳假淘宝）；
+  // 其他环境保持原有剧情行为——点广告跳淘了个宝。
+  const onAdClick = async () => {
+    if (adBusy) return
+    if (!isIqiyiContainer()) {
+      toTaobao()
+      return
+    }
+    setAdBusy(true)
+    const result = await playRewardAd()
+    setAdBusy(false)
+    if (result.ok) {
+      onDone()
+      return
+    }
+    showToast(result.message ? `广告未完成：${result.message}` : '广告未完成，请重试')
+  }
   const big = useStoryStore((s) => s.flags.includes(F.skipBig))
   useEffect(() => {
     if (count <= 0) {
@@ -120,7 +140,7 @@ function SplashAd({ onDone }: { onDone: () => void }) {
   }, [count, onDone])
   return (
     <div
-      onClick={toTaobao}
+      onClick={onAdClick}
       className="relative flex h-full w-full cursor-pointer flex-col items-center justify-center bg-[#0b0b0b] bg-gradient-to-b from-[#0b0b0b] to-black"
     >
       <TaobaoAd width={330} height={200} />

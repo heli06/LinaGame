@@ -4,6 +4,7 @@ import { useStoryStore } from '../stores/storyStore'
 import { useChatStore } from '../stores/chatStore'
 import { usePhoneStore } from '../stores/phoneStore'
 import { useUiStore } from '../stores/uiStore'
+import { useRewardRetry } from '../utils/useRewardRetry'
 
 const LINES = [
   '兔兔按你给的地址跑了一趟，却扑了个空',
@@ -36,6 +37,7 @@ export default function BadEndPage() {
     usePhoneStore.getState().openApp('wechat')
     useUiStore.getState().set({ wechatView: 'chat', wechatConv: 'tutu' })
   }
+  const { run, busy, label } = useRewardRetry(retry)
 
   return (
     <div className="relative flex min-h-[min(844px,100dvh)] w-[min(390px,100vw)] flex-col justify-center overflow-hidden rounded-none bg-[#1c1414] bg-gradient-to-b from-[#1c1414] via-[#241a1a] to-[#2c1f1f] px-8 noise-bg md:min-h-[720px] md:rounded-[44px] md:border-[10px] md:border-[#1b1b1f] md:shadow-[0_30px_80px_rgba(0,0,0,0.6)]">
@@ -55,10 +57,11 @@ export default function BadEndPage() {
         </div>
         <div className={`mt-10 transition-opacity duration-700 ${done ? 'opacity-100' : 'opacity-0'}`}>
           <button
-            onClick={retry}
-            className="flex w-full items-center justify-center gap-2 rounded-2xl border border-rose-300/40 bg-rose-300/10 px-6 py-4 text-[16px] font-semibold text-rose-200 transition-all hover:bg-rose-300/20 active:scale-[0.98]"
+            onClick={run}
+            disabled={busy}
+            className="flex w-full items-center justify-center gap-2 rounded-2xl border border-rose-300/40 bg-rose-300/10 px-6 py-4 text-[16px] font-semibold text-rose-200 transition-all hover:bg-rose-300/20 active:scale-[0.98] disabled:opacity-60"
           >
-            <RotateCcw size={18} /> 尝试回溯时间……
+            <RotateCcw size={18} /> {label('尝试回溯时间……')}
           </button>
         </div>
       </div>

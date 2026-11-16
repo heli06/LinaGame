@@ -4,6 +4,7 @@ import { hardRestart } from '../stores/storyStore'
 import rewardQR from '../assets/images/赞赏码.jpg'
 import { copyText } from '../utils/clipboard'
 import { isHostedContainer } from '../utils/env'
+import { useRewardRetry } from '../utils/useRewardRetry'
 
 const LINES = [
   '莉娜星夜兼程，一路火花带闪电地回到了家',
@@ -24,6 +25,7 @@ export default function EndPage() {
   }, [shown])
   const done = shown >= LINES.length
   const [showReward, setShowReward] = useState(false)
+  const { run, busy, label } = useRewardRetry(hardRestart)
 
   return (
     <div className="relative flex min-h-[min(844px,100dvh)] w-[min(390px,100vw)] flex-col justify-center overflow-hidden rounded-none bg-[#1a1423] bg-gradient-to-b from-[#1a1423] via-[#231a2e] to-[#2b1f33] px-8 noise-bg md:min-h-[720px] md:rounded-[44px] md:border-[10px] md:border-[#1b1b1f] md:shadow-[0_30px_80px_rgba(0,0,0,0.6)]">
@@ -43,10 +45,11 @@ export default function EndPage() {
         </div>
         <div className={`mt-10 transition-opacity duration-700 ${done ? 'opacity-100' : 'opacity-0'}`}>
           <button
-            onClick={hardRestart}
-            className="flex w-full items-center justify-center gap-2 rounded-2xl border border-amber-300/40 bg-amber-300/10 px-6 py-4 text-[16px] font-semibold text-amber-200 transition-all hover:bg-amber-300/20 active:scale-[0.98]"
+            onClick={run}
+            disabled={busy}
+            className="flex w-full items-center justify-center gap-2 rounded-2xl border border-amber-300/40 bg-amber-300/10 px-6 py-4 text-[16px] font-semibold text-amber-200 transition-all hover:bg-amber-300/20 active:scale-[0.98] disabled:opacity-60"
           >
-            <RotateCcw size={18} /> 重新体验一遍
+            <RotateCcw size={18} /> {label('重新体验一遍')}
           </button>
           {!isHostedContainer() && (
             <button
