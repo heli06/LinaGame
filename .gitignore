@@ -4,6 +4,7 @@ node_modules/
 # 构建产物
 dist/
 dist-ssr/
+dist-iqiyi/
 
 # 日志
 logs/
@@ -41,8 +42,11 @@ Thumbs.db
 # waoogame平台文件
 .waoogame/
 
-# 小工具打包产物（构建流程可再生成）
+# 平台打包产物（构建流程可再生成）
 lina-missing-minitool.zip
+lina-missing-iqiyi-v1.0.3.zip
+iqiyi-guide.zip
+iqiyi-template.zip
 
 # 第三方 skill 下载物（可随时重新下载）
 .skill/

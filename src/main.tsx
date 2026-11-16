@@ -15,6 +15,15 @@ if (typeof window !== 'undefined' && (window as unknown as { LumiMakerSdk?: unkn
   document.documentElement.classList.add('in-lumi')
 }
 
+// 爱奇艺轻互动：iqiyi.js 注入 window.iqiyi 且 Bridge 可用时挂标记类，
+// 供 isHostedContainer() 隐藏导流内容（顶部让位需在真机联调时按实际 UI 调整）
+if (
+  typeof window !== 'undefined' &&
+  typeof (window as unknown as { iqiyi?: { nativeCallback?: unknown } }).iqiyi?.nativeCallback === 'function'
+) {
+  document.documentElement.classList.add('in-iqiyi')
+}
+
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
     <App />

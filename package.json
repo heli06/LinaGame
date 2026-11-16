@@ -10,7 +10,9 @@
     "dev:demo": "vite",
     "build": "tsc -b && vite build && node scripts/fix-classic-script.mjs",
     "build:demo": "tsc -b && vite build && node scripts/fix-classic-script.mjs",
+    "build:iqiyi": "tsc -b && vite build --config vite.config.iqiyi.ts && node scripts/fix-classic-script.mjs dist-iqiyi && node scripts/fix-iqiyi-package.mjs dist-iqiyi",
     "validate": "node scripts/validate.mjs",
+    "validate:iqiyi": "node scripts/validate-iqiyi.mjs",
     "preview": "vite preview"
   },
   "dependencies": {
