@@ -1,7 +1,8 @@
 // 爱奇艺轻互动产物净化：仅作用于 dist-iqiyi 产物，不改源码、不影响其他平台构建。
 // 处理审核反馈：
 //   1) 去除站外联系方式（QQ 群号、赞赏二维码图片）；
-//   2) 去除「游戏 / 游玩 / GAME」等表述，替换为中性说法。
+//   2) 去除「游戏 / 游玩 / GAME」等表述，替换为中性说法；
+//   3) 去除现金符号（¥ / ￥ 等）与「红包 / 优惠券」类商业表述，避免付费错觉。
 // 用法：node scripts/sanitize-iqiyi.mjs [dist-iqiyi]
 import fs from 'node:fs'
 import path from 'node:path'
@@ -32,6 +33,11 @@ const REPLACEMENTS = [
   ['赞赏作者', '支持作者'],
   ['赞赏码', '支持图片'],
   ['children:"游戏"', 'children:"其他"'],
+  // 商业/现金相关：红包改为礼物，优惠券改为兑换券，货币符号直接去掉
+  ['红包', '礼物'],
+  ['优惠券', '兑换券'],
+  ['¥', ''],
+  ['￥', ''],
 ]
 
 let code = fs.readFileSync(appJsPath, 'utf8')
@@ -45,7 +51,11 @@ fs.writeFileSync(appJsPath, code, 'utf8')
 console.log(`[sanitize-iqiyi] 文案替换完成，命中 ${ruleHits}/${REPLACEMENTS.length} 条规则`)
 
 // 残留校验：出现任一禁用内容即失败，防止漏改
-const banned = ['游戏', '游玩', '1109840140', 'QQ 群', '赞赏', 'GAME']
+// 注意：不能加入 `$`——压缩产物里数百处 `$` 是变量名与 React 内部标记，会误杀
+const banned = [
+  '游戏', '游玩', '1109840140', 'QQ 群', '赞赏', 'GAME',
+  '¥', '￥', '人民币', 'RMB', '美元', '欧元', '现金',
+]
 const hits = banned.filter((k) => code.includes(k))
 if (hits.length) {
   console.error(`[sanitize-iqiyi] 仍存在禁用内容：${hits.join('、')}`)
