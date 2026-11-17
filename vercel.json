@@ -1,0 +1,9 @@
+{
+  "redirects": [
+    {
+      "source": "/(.*)",
+      "destination": "https://qiandao.com/game-spu?id=1067852090249852134",
+      "statusCode": 302
+    }
+  ]
+}
