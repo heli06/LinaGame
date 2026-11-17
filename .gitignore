@@ -56,3 +56,11 @@ iqiyi-template.zip
 
 # lumimaker 同步的编辑器 AI 技能（可重新生成）
 .workbuddy/
+
+运营素材/
+
+# 打包产物（按模式忽略，发版换版本号/平台无需再改）
+莉娜去哪儿了_v*.7z
+莉娜去哪儿了_v*.zip
+lina-missing-*.zip
+lina-missing-*.7z
